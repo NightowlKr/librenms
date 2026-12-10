@@ -46,15 +46,27 @@ class DeviceResource extends JsonApiResource
             Field::boolean('isAlertingEnabled', 'disable_notify', inverted: true)->filterable(),
             Field::attribute('lastPolledAt', 'last_polled')->sortable(),
             Field::attribute('lastPollDuration', 'last_polled_timetaken'),
-            Field::attribute('lastDiscoveredAt', 'last_discovered'),
+            Field::attribute('lastDiscoveredAt', 'last_discovered')->sortable(),
             Field::attribute('lastDiscoveryDuration', 'last_discovered_timetaken'),
             Field::attribute('createdAt', 'inserted')->sortable(),
         ];
     }
 
     /**
+     * @return array<string, Field>
+     */
+    public function filters(Request $request): array
+    {
+        return array_merge(
+            parent::filters($request),
+            [
+                'deviceGroupId' => Field::attribute('deviceGroupId', 'groups.id'),
+            ]
+        );
+    }
+
+    /**
      * Ports is a to-many relationship, it has a related link but may not be included.
-     *
      * @return array<string, string>
      */
     protected function toRelationshipLinks(Request $request): array
