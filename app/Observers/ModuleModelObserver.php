@@ -26,27 +26,23 @@
 namespace App\Observers;
 
 use Illuminate\Database\Eloquent\Model as Eloquent;
-use Illuminate\Log\Logger;
 use Illuminate\Support\Facades\Log;
 use LibreNMS\Util\Debug;
 use Psr\Log\LoggerInterface;
 
-class ModuleModelObserver
+readonly class ModuleModelObserver
 {
-    private readonly LoggerInterface $logger;
-
     public function __construct(
-        ?Logger $logger = null,
+        private LoggerInterface $logger,
     ) {
-        $this->logger = $logger ?? Log::channel('stdout');
     }
 
     /**
      * Install observers to output +, -, U for models being created, deleted, and updated
      *
-     * @param  string|Eloquent  $model  The model name including namespace
+     * @param  class-string<Eloquent>  $model  The model name including namespace
      */
-    public static function observe($model, string $name = ''): void
+    public static function observe(string $model, string $name = ''): void
     {
         static $observed_models = []; // keep track of observed models so we don't duplicate output
         $class = ltrim($model, '\\');
@@ -56,7 +52,7 @@ class ModuleModelObserver
         }
 
         if (! in_array($class, $observed_models)) {
-            $model::observe(new static());
+            $model::observe(static::class);
             $observed_models[] = $class;
         }
     }

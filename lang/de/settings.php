@@ -1,6 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 return [
+    'title' => 'Einstellungen',
     'readonly' => 'Ist in config.php konfiguriert. Zur Aktivierung entfernen Sie den Eintrag aus der config.php.',
     'groups' => [
         'alerting' => 'Alarmierung',
@@ -17,6 +20,8 @@ return [
         'alerting' => [
             'general' => ['name' => 'Generelle Alarmeinstellungen'],
             'email' => ['name' => 'E-Mail Optionen'],
+            'rules' => ['name' => 'Standard-Einstellungen für Alarmregeln'],
+            'scheduled-maintenance' => ['name' => 'Geplante Wartungsarbeiten'],
         ],
         'auth' => [
             'general' => ['name' => 'Generelle Authentifizierungseinstellungen'],
@@ -543,9 +548,6 @@ return [
             'description' => 'Dateinamensuffix',
             'help' => 'Dies ist sehr wichtig da Gerätenamen in NfSen auf 21 Zeichen limitiert sind. Dies bedeutet das es problematisch werden kann full domain names zu kürzen, daher wird unnützes gewöhnlich entfernt.',
         ],
-        'nmap' => [
-            'description' => 'Pfad zu nmap',
-        ],
         'own_hostname' => [
             'description' => 'LibreNMS hostname',
             'help' => 'Sollte auf den hostname/ip des LibreNMS Servers gesetzt werden',
@@ -580,8 +582,11 @@ return [
                 'help' => 'Aktiviere PeeringDB lookup (Daten werden mit daily.sh heruntergeladen)',
             ],
         ],
-        'ping' => [
-            'description' => 'Pfad zu ping',
+        'poller_modules' => [
+            'packages' => [
+                'description' => 'Pakete',
+                'help' => 'Sammelt installierte Software-Pakete per SNMP aus der HOST-RESOURCES-MIB (hrSWInstalledTable). Bei aktivem Unix-Agent hat dieser Vorrang.',
+            ],
         ],
         'ports_fdb_purge' => [
             'description' => 'Port FDB Einträge älter als',
@@ -779,9 +784,6 @@ return [
                 'description' => 'Definiere die minimale Graphen Höhe',
                 'help' => 'Minimale Graphen Höhe (Standard: 300)',
             ],
-        ],
-        'whois' => [
-            'description' => 'Pfad zu whois',
         ],
     ],
     'twofactor' => [

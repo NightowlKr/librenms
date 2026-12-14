@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 return [
     'title' => 'Configurações',
     'readonly' => 'Definido em config.php, remova de config.php para habilitar.',
@@ -615,8 +617,8 @@ return [
             'cisco-cef' => [
                 'description' => 'Cisco CEF',
             ],
-            'cisco-mac-accounting' => [
-                'description' => 'Cisco MAC Accounting',
+            'mac-accounting' => [
+                'description' => 'MAC Accounting',
             ],
             'cisco-otv' => [
                 'description' => 'Cisco OTV',
@@ -895,6 +897,10 @@ return [
                 'description' => 'Manutenção programada não afeta disponibilidade',
                 'help' => 'Desativa a criação de interrupções e a diminuição da disponibilidade para dispositivos em modo de manutenção.',
             ],
+        ],
+        'graph_stat_percentile_disable' => [
+            'description' => 'Desativar percentual para gráficos de estatísticas globalmente',
+            'help' => 'Desativa a exibição dos valores e linhas percentuais para gráficos que exibem esses',
         ],
         'graphs' => [
             'port_speed_zoom' => [
@@ -1317,9 +1323,6 @@ return [
             'description' => 'Sufixo do Nome do Arquivo',
             'help' => 'Isso é muito importante, pois os nomes dos dispositivos no NfSen são limitados a 21 caracteres. Isso significa que nomes de domínio completos para dispositivos podem ser muito problemáticos para encaixar, então, geralmente, esse pedaço é removido.',
         ],
-        'nmap' => [
-            'description' => 'Caminho para nmap',
-        ],
         'no_proxy' => [
             'description' => 'Exceções de Proxy',
             'help' => 'Defina isso como fallback se a variável de ambiente no_proxy não estiver disponível. Lista separada por vírgulas de IPs, hosts ou domínios a serem ignorados.',
@@ -1420,10 +1423,6 @@ return [
         'ping' => [
             'description' => 'Caminho para ping',
         ],
-        'ping_rrd_step' => [
-            'description' => 'Frequência de Ping',
-            'help' => 'Com que frequência executar. Valor padrão para todos os nós. Aviso! Se você mudar isso, você deve fazer mudanças adicionais. Verifique os documentos de Fast Ping.',
-        ],
         'poller_modules' => [
             'unix-agent' => [
                 'description' => 'Agente Unix',
@@ -1458,7 +1457,7 @@ return [
             'ucd-mib' => [
                 'description' => 'Mib Ucd',
             ],
-            'ipSystemStats' => [
+            'ip-system-stats' => [
                 'description' => 'ipSystemStats',
             ],
             'ports' => [
@@ -1497,8 +1496,8 @@ return [
             'slas' => [
                 'description' => 'Rastreamento de Acordo de Nível de Serviço',
             ],
-            'cisco-mac-accounting' => [
-                'description' => 'Cisco MAC Accounting',
+            'mac-accounting' => [
+                'description' => 'MAC Accounting',
             ],
             'cipsec-tunnels' => [
                 'description' => 'Túneis Cipsec',
@@ -1585,7 +1584,7 @@ return [
                 'description' => 'URL',
                 'help' => 'A URL do Prometheus Push Gateway para enviar dados',
             ],
-            'Job' => [
+            'job' => [
                 'description' => 'Tarefa',
                 'help' => 'Etiqueta de tarefa para métricas exportadas',
             ],
@@ -1631,10 +1630,6 @@ return [
             ],
         ],
         'reporting' => [
-            'error' => [
-                'description' => 'Enviar Relatórios de Erros',
-                'help' => 'Envia determinados erros para o LibreNMS para análise e correção',
-            ],
             'usage' => [
                 'description' => 'Enviar Relatórios de Uso',
                 'help' => 'Envia relatório de uso e versão para o LibreNMS. Para excluir estatísticas anônimas, visite a página Sobre. Você pode visualizar estatísticas em https://stats.librenms.org',
@@ -1642,10 +1637,6 @@ return [
             'dump_errors' => [
                 'description' => 'Despejar erros de depuração (Poderá corromper sua instalação)',
                 'help' => 'Despejar erros que normalmente são ocultados para que você, como desenvolvedor, possa encontrar e corrigir possíveis problemas.',
-            ],
-            'throttle' => [
-                'description' => 'Limitar Relatórios de Erros',
-                'help' => 'Relatórios serão enviados apenas a determinado quantidade de segundos. Sem isso, se você tiver um erro em um código comum, os relatórios podem sair fora do controle. Defina como 0 para desativar a limitação.',
             ],
         ],
         'route_purge' => [
@@ -2005,10 +1996,6 @@ return [
                 'description' => 'Definir a altura mínima do gráfico',
                 'help' => 'Altura mínima do gráfico (padrão: 300)',
             ],
-            'graph_stat_percentile_disable' => [
-                'description' => 'Desativar percentual para gráficos de estatísticas globalmente',
-                'help' => 'Desativa a exibição dos valores e linhas percentuais para gráficos que exibem esses',
-            ],
         ],
         'device_display_default' => [
             'description' => 'Nome de Exibição do Dispositivo',
@@ -2032,24 +2019,23 @@ return [
             'description' => 'Exibir dependências dos dispositivos no mapa de localização',
             'help' => 'Exibir links entre dispositivos no mapa de localização com base nas dependências dos pais',
         ],
-        'whois' => [
-            'description' => 'Caminho para whois',
-        ],
-        'smokeping.integration' => [
-            'description' => 'Habilitar',
-            'help' => 'Habilitar integração com Smokeping',
-        ],
-        'smokeping.dir' => [
-            'description' => 'Caminho para rrds',
-            'help' => 'Caminho completo para os RRDs do Smokeping',
-        ],
-        'smokeping.pings' => [
-            'description' => 'Pings',
-            'help' => 'Número de pings configurados no Smokeping',
-        ],
-        'smokeping.url' => [
-            'description' => 'URL para smokeping',
-            'help' => 'URL completa para a GUI do smokeping',
+        'smokeping' => [
+            'integration' => [
+                'description' => 'Habilitar',
+                'help' => 'Habilitar integração com Smokeping',
+            ],
+            'dir' => [
+                'description' => 'Caminho para rrds',
+                'help' => 'Caminho completo para os RRDs do Smokeping',
+            ],
+            'pings' => [
+                'description' => 'Pings',
+                'help' => 'Número de pings configurados no Smokeping',
+            ],
+            'url' => [
+                'description' => 'URL para smokeping',
+                'help' => 'URL completa para a GUI do smokeping',
+            ],
         ],
     ],
     'twofactor' => [

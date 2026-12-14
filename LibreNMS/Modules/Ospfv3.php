@@ -36,11 +36,13 @@ use App\Observers\ModuleModelObserver;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use LibreNMS\DB\SyncsModels;
+use LibreNMS\Enum\PollingMethodType;
 use LibreNMS\Interfaces\Data\DataStorageInterface;
+use LibreNMS\Interfaces\Models\Keyable;
 use LibreNMS\Interfaces\Module;
 use LibreNMS\OS;
-use LibreNMS\Polling\ModuleStatus;
 use LibreNMS\RRD\RrdDefinition;
+use LibreNMS\Traits\RequiresPollingMethod;
 use LibreNMS\Util\IP;
 use LibreNMS\Util\IPv4;
 use SnmpQuery;
@@ -48,6 +50,7 @@ use SnmpQuery;
 class Ospfv3 implements Module
 {
     use SyncsModels;
+    use RequiresPollingMethod;
 
     /**
      * @inheritDoc
@@ -57,9 +60,12 @@ class Ospfv3 implements Module
         return ['ports', 'vrf'];
     }
 
-    public function shouldDiscover(OS $os, ModuleStatus $status): bool
+    /**
+     * @return PollingMethodType[]
+     */
+    public function pollingMethods(Device $device): array
     {
-        return $status->isEnabledAndDeviceUp($os->getDevice());
+        return [PollingMethodType::Snmp];
     }
 
     /**
@@ -96,40 +102,35 @@ class Ospfv3 implements Module
             return;
         }
 
-        $this->syncModels($os->getDevice(), 'ospfv3Instances', $instances);
+        $this->syncVrfContextModels($os->getDevice(), 'ospfv3Instances', $instances);
         Log::info(' (Total processes: ' . $instances->count() . ')');
 
         ModuleModelObserver::observe(Ospfv3Area::class, 'Areas');
         $ospf_areas = $instances->map(fn (Ospfv3Instance $instance) => SnmpQuery::context($instance->context_name)
             ->hideMib()->enumStrings()
             ->walk('OSPFV3-MIB::ospfv3AreaTable')
-            ->mapTable(fn ($ospf_area, $ospfv3AreaId) => $this->createArea($ospfv3AreaId, $instance, $ospf_area)))->flatten(); // flatten one level
+            ->mapTable(fn ($ospf_area, $ospfv3AreaId): Ospfv3Area => $this->createArea($ospfv3AreaId, $instance, $ospf_area)))->flatten(); // flatten one level
 
-        $ospf_areas = $this->syncModels($os->getDevice(), 'ospfv3Areas', $ospf_areas);
+        $ospf_areas = $this->syncVrfContextModels($os->getDevice(), 'ospfv3Areas', $ospf_areas);
         Log::info(' (Total areas: ' . $ospf_areas->count() . ')');
 
         ModuleModelObserver::observe(Ospfv3Port::class, 'Ports');
         $ospf_ports = $instances->map(fn (Ospfv3Instance $instance) => SnmpQuery::context($instance->context_name)
             ->hideMib()->enumStrings()
             ->walk('OSPFV3-MIB::ospfv3IfTable')
-            ->mapTable(fn ($ospf_port, $ospfv3IfIndex, $ospfv3IfInstId) => $this->createPort($ospfv3IfIndex, $ospfv3IfInstId, $instance, $ospf_areas, $ospf_port)))->flatten(); // flatten one level
+            ->mapTable(fn ($ospf_port, $ospfv3IfIndex, $ospfv3IfInstId): Ospfv3Port => $this->createPort($ospfv3IfIndex, $ospfv3IfInstId, $instance, $ospf_areas, $ospf_port)))->flatten(); // flatten one level
 
-        $this->syncModels($os->getDevice(), 'ospfv3Ports', $ospf_ports);
+        $this->syncVrfContextModels($os->getDevice(), 'ospfv3Ports', $ospf_ports);
         Log::info(' (Total ports: ' . $ospf_ports->count() . ')');
 
         ModuleModelObserver::observe(Ospfv3Nbr::class, 'Neighbors');
         $ospf_neighbors = $instances->map(fn (Ospfv3Instance $instance) => SnmpQuery::context($instance->context_name)
             ->hideMib()->enumStrings()
             ->walk('OSPFV3-MIB::ospfv3NbrTable')
-            ->mapTable(fn ($ospf_nbr, $ospfv3NbrIfIndex, $ospfv3NbrIfInstId, $ospfv3NbrRtrId) => $this->createNeighbor($ospfv3NbrIfIndex, $ospfv3NbrIfInstId, $ospfv3NbrRtrId, $instance, $ospf_nbr)))->flatten(); // flatten one level
+            ->mapTable(fn ($ospf_nbr, $ospfv3NbrIfIndex, $ospfv3NbrIfInstId, $ospfv3NbrRtrId): Ospfv3Nbr => $this->createNeighbor($ospfv3NbrIfIndex, $ospfv3NbrIfInstId, $ospfv3NbrRtrId, $instance, $ospf_nbr)))->flatten(); // flatten one level
 
-        $this->syncModels($os->getDevice(), 'ospfv3Nbrs', $ospf_neighbors);
+        $this->syncVrfContextModels($os->getDevice(), 'ospfv3Nbrs', $ospf_neighbors);
         Log::info(' (Total neighbors: ' . $ospf_neighbors->count() . ')');
-    }
-
-    public function shouldPoll(OS $os, ModuleStatus $status): bool
-    {
-        return $status->isEnabledAndDeviceUp($os->getDevice());
     }
 
     /**
@@ -138,7 +139,7 @@ class Ospfv3 implements Module
     public function poll(OS $os, DataStorageInterface $datastore): void
     {
         $device = $os->getDevice();
-        $instances = $device->ospfv3Instances;
+        $instances = $device->ospfv3Instances->whereIn('context_name', $device->getVrfContexts());
 
         if ($instances->isEmpty()) {
             return;
@@ -164,13 +165,13 @@ class Ospfv3 implements Module
         $ospf_areas = $instances->map(fn (Ospfv3Instance $instance) => SnmpQuery::context($instance->context_name)
             ->hideMib()->walk([
                 'OSPFV3-MIB::ospfv3AreaScopeLsaCount',
-            ])->mapTable(fn ($ospf_area, $ospfv3AreaId) =>
+            ])->mapTable(fn ($ospf_area, $ospfv3AreaId): Ospfv3Area =>
                 // create new without full data
                 $this->createArea($ospfv3AreaId, $instance, $ospf_area)))->flatten();
 
         // fill data in new areas
-        Ospfv3Area::creating($this->fetchAndFillArea(...));
-        $ospf_areas = $this->syncModels($device, 'ospfv3Areas', $ospf_areas);
+        $this->fillNew($device->ospfv3Areas, $ospf_areas, $this->fetchAndFillArea(...));
+        $ospf_areas = $this->syncVrfContextModels($device, 'ospfv3Areas', $ospf_areas);
         ModuleModelObserver::done();
 
         // Ports
@@ -183,10 +184,10 @@ class Ospfv3 implements Module
                 'OSPFV3-MIB::ospfv3IfType',
                 'OSPFV3-MIB::ospfv3IfMetricValue',
                 'OSPFV3-MIB::ospfv3IfAreaId',
-            ])->mapTable(fn ($ospf_port, $ospfv3IfIndex, $ospfv3IfInstId) => $this->createPort($ospfv3IfIndex, $ospfv3IfInstId, $instance, $ospf_areas, $ospf_port)))->flatten();
+            ])->mapTable(fn ($ospf_port, $ospfv3IfIndex, $ospfv3IfInstId): Ospfv3Port => $this->createPort($ospfv3IfIndex, $ospfv3IfInstId, $instance, $ospf_areas, $ospf_port)))->flatten();
 
-        Ospfv3Port::creating($this->fetchAndFillPort(...));
-        $this->syncModels($device, 'ospfv3Ports', $ospf_ports);
+        $this->fillNew($device->ospfv3Ports, $ospf_ports, $this->fetchAndFillPort(...));
+        $this->syncVrfContextModels($device, 'ospfv3Ports', $ospf_ports);
         ModuleModelObserver::done();
 
         // Neighbors
@@ -196,10 +197,10 @@ class Ospfv3 implements Module
             ->walk([
                 'OSPFV3-MIB::ospfv3NbrState',
                 'OSPFV3-MIB::ospfv3NbrAddress',
-            ])->mapTable(fn ($ospf_nbr, $ospfv3NbrIfIndex, $ospfv3NbrIfInstId, $ospfv3NbrRtrId) => $this->createNeighbor($ospfv3NbrIfIndex, $ospfv3NbrIfInstId, $ospfv3NbrRtrId, $instance, $ospf_nbr)))->flatten();
+            ])->mapTable(fn ($ospf_nbr, $ospfv3NbrIfIndex, $ospfv3NbrIfInstId, $ospfv3NbrRtrId): Ospfv3Nbr => $this->createNeighbor($ospfv3NbrIfIndex, $ospfv3NbrIfInstId, $ospfv3NbrRtrId, $instance, $ospf_nbr)))->flatten();
 
-        Ospfv3Nbr::creating($this->fetchAndFillNeighbor(...));
-        $this->syncModels($device, 'ospfv3Nbrs', $ospf_neighbors);
+        $this->fillNew($device->ospfv3Nbrs, $ospf_neighbors, $this->fetchAndFillNeighbor(...));
+        $this->syncVrfContextModels($device, 'ospfv3Nbrs', $ospf_neighbors);
         ModuleModelObserver::done();
 
         // Create device-wide statistics RRD
@@ -216,7 +217,7 @@ class Ospfv3 implements Module
             'neighbours' => $ospf_neighbors->count(),
         ];
 
-        $datastore->put($os->getDeviceArray(), 'ospf-statistics', ['rrd_def' => $rrd_def], $fields);
+        $datastore->put($os->getDeviceArray(), 'ospfv3-statistics', ['rrd_def' => $rrd_def], $fields);
     }
 
     public function dataExists(Device $device): bool
@@ -264,6 +265,9 @@ class Ospfv3 implements Module
         ];
     }
 
+    /**
+     * @param  array<string, mixed>  $ospf_nbr
+     */
     protected function parseNeighborAddress(array $ospf_nbr): IP|string
     {
         if (empty($ospf_nbr['ospfv3NbrAddress'])) {
@@ -275,6 +279,23 @@ class Ospfv3 implements Module
         return IP::fromHexString($ip_raw, true)
             ?? IP::parse($ip_raw, true)
             ?? $ip_raw;
+    }
+
+    /**
+     * Fill full data only for models that do not exist in the database yet
+     *
+     * @template T of Keyable
+     *
+     * @param  Collection<int, T>  $existing
+     * @param  Collection<int, T>  $models
+     * @param  callable(T): void  $fill
+     */
+    private function fillNew(Collection $existing, Collection $models, callable $fill): void
+    {
+        $existing_keys = $existing->map(fn (Keyable $model): int|string => $model->getCompositeKey())->flip();
+
+        $models->reject(fn (Keyable $model) => $existing_keys->has($model->getCompositeKey()))
+            ->each(fn ($model) => $fill($model));
     }
 
     /**
@@ -291,6 +312,9 @@ class Ospfv3 implements Module
         return $ospf_area;
     }
 
+    /**
+     * @param  array<string, mixed>  $data
+     */
     private function createPort(int $ospfv3IfIndex, int $ospfv3IfInstId, Ospfv3Instance $instance, Collection $ospf_areas, array $data): Ospfv3Port
     {
         $ospf_port = new Ospfv3Port($data);
@@ -313,7 +337,7 @@ class Ospfv3 implements Module
         }
 
         $ospf_port->ospfv3_area_id = $ospf_areas
-            ->firstWhere(fn (Ospfv3Area $area) => $area->context_name == $ospf_port->context_name
+            ->firstWhere(fn (Ospfv3Area $area): bool => $area->context_name == $ospf_port->context_name
                 && $area->ospfv3AreaId == $ospf_port->ospfv3IfAreaId)?->id;
 
         return $ospf_port;
@@ -343,7 +367,7 @@ class Ospfv3 implements Module
 
     public function fetchAndFillArea(Ospfv3Area $area): void
     {
-        $area->fill(SnmpQuery::context($area->context_name)
+        $ospf_area = SnmpQuery::context($area->context_name)
             ->hideMib()->enumStrings()->get([
                 'OSPFV3-MIB::ospfv3AreaImportAsExtern.' . $area->ospfv3AreaId,
                 'OSPFV3-MIB::ospfv3AreaSpfRuns.' . $area->ospfv3AreaId,
@@ -359,7 +383,11 @@ class Ospfv3 implements Module
                 'OSPFV3-MIB::ospfv3AreaNssaTranslatorStabInterval.' . $area->ospfv3AreaId,
                 'OSPFV3-MIB::ospfv3AreaNssaTranslatorEvents.' . $area->ospfv3AreaId,
                 'OSPFV3-MIB::ospfv3AreaTEEnabled.' . $area->ospfv3AreaId,
-            ])->valuesByIndex()[$area->ospfv3AreaId] ?? []);
+            ])->valuesByIndex()["$area->ospfv3AreaId"] ?? [];
+
+        $ospf_area['ospfv3AreaScopeLsaCksumSum'] ??= 0;
+
+        $area->fill($ospf_area);
     }
 
     public function fetchAndFillPort(Ospfv3Port $port): void
@@ -385,7 +413,11 @@ class Ospfv3 implements Module
                 "OSPFV3-MIB::ospfv3IfTEDisabled.$port->ospfv3IfIndex.$port->ospfv3IfInstId",
             ])->valuesByIndex()["$port->ospfv3IfIndex.$port->ospfv3IfInstId"] ?? [];
 
-        $ospf_port['ospfv3IfBackupDesignatedRouter'] ??= '';  // missing on some devices
+        // Missing on some devices
+        $ospf_port['ospfv3IfRtrPriority'] ??= 1;
+        $ospf_port['ospfv3IfDesignatedRouter'] ??= '';
+        $ospf_port['ospfv3IfDemand'] ??= '';
+        $ospf_port['ospfv3IfBackupDesignatedRouter'] ??= '';
 
         $port->fill($ospf_port);
         $port->port_id = (int) PortCache::getIdFromIfIndex($port->ospfv3IfIndex, $port->device_id); // this was skipped in initial poll
@@ -393,7 +425,7 @@ class Ospfv3 implements Module
 
     public function fetchAndFillNeighbor(Ospfv3Nbr $nbr): void
     {
-        $nbr->fill(SnmpQuery::context($nbr->context_name)
+        $ospf_nbr = SnmpQuery::context($nbr->context_name)
             ->hideMib()->enumStrings()->get([
                 "OSPFV3-MIB::ospfv3NbrAddressType.$nbr->ospfv3NbrIfIndex.$nbr->ospfv3NbrIfInstId.$nbr->ospfv3NbrRtrId",
                 "OSPFV3-MIB::ospfv3NbrOptions.$nbr->ospfv3NbrIfIndex.$nbr->ospfv3NbrIfInstId.$nbr->ospfv3NbrRtrId",
@@ -405,8 +437,12 @@ class Ospfv3 implements Module
                 "OSPFV3-MIB::ospfv3NbrRestartHelperStatus.$nbr->ospfv3NbrIfIndex.$nbr->ospfv3NbrIfInstId.$nbr->ospfv3NbrRtrId",
                 "OSPFV3-MIB::ospfv3NbrRestartHelperAge.$nbr->ospfv3NbrIfIndex.$nbr->ospfv3NbrIfInstId.$nbr->ospfv3NbrRtrId",
                 "OSPFV3-MIB::ospfv3NbrRestartHelperExitReason.$nbr->ospfv3NbrIfIndex.$nbr->ospfv3NbrIfInstId.$nbr->ospfv3NbrRtrId",
-            ])->valuesByIndex()["$nbr->ospfv3NbrIfIndex.$nbr->ospfv3NbrIfInstId.$nbr->ospfv3NbrRtrId"] ?? []);
+            ])->valuesByIndex()["$nbr->ospfv3NbrIfIndex.$nbr->ospfv3NbrIfInstId.$nbr->ospfv3NbrRtrId"] ?? [];
 
+        // Missing on some devices
+        $ospf_nbr['ospfv3NbrHelloSuppressed'] ??= '';
+
+        $nbr->fill($ospf_nbr);
         $nbr->port_id = PortCache::getIdFromIp($nbr->ospfv3NbrAddress, $nbr->context_name); // this was skipped in initial poll
     }
 }

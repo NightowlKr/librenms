@@ -9,8 +9,10 @@ use LibreNMS\Util\Html;
 
 class LocationController extends Controller
 {
-    public function index()
+    public function index(): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
     {
+        $this->authorize('viewAny', Location::class);
+
         $data = [
             'maps_config' => [
                 'engine' => LibrenmsConfig::get('geoloc.engine'),
@@ -40,15 +42,13 @@ class LocationController extends Controller
     /**
      * Update the specified resource in storage.
      *
-     * @param  Request  $request
-     * @param  Location  $location
      * @return \Illuminate\Http\JsonResponse
      *
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
     public function update(Request $request, Location $location)
     {
-        $this->authorize('admin', $request->user());
+        $this->authorize('update', $location);
 
         $this->validate($request, [
             'lat' => 'required|numeric|max:90|min:-90',
@@ -65,14 +65,13 @@ class LocationController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  Location  $location
      * @return \Illuminate\Http\JsonResponse
      *
      * @throws \Exception
      */
     public function destroy(Request $request, Location $location)
     {
-        $this->authorize('admin', $request->user());
+        $this->authorize('delete', $location);
 
         $location->delete();
 

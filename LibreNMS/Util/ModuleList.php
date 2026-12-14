@@ -29,16 +29,17 @@ namespace LibreNMS\Util;
 use App\Facades\LibrenmsConfig;
 use App\Models\Device;
 use Illuminate\Support\Facades\Log;
+use LibreNMS\Enum\PollingMethodType;
 use LibreNMS\Enum\ProcessType;
 use LibreNMS\Polling\ModuleStatus;
 
-class ModuleList
+readonly class ModuleList
 {
     /**
      * @param  array<string, bool|array<string>>  $overrides
      */
     public function __construct(
-        public readonly array $overrides = [],
+        public array $overrides = [],
     ) {
     }
 
@@ -48,7 +49,7 @@ class ModuleList
     public static function fromUserOverrides(array $overrides): self
     {
         $modules = [];
-        $flattened = array_merge(...array_map(fn ($item) => explode(',', $item), $overrides));
+        $flattened = array_merge(...array_map(fn (string $item): array => explode(',', $item), $overrides));
 
         foreach ($flattened as $module) {
             $enabled = true;
@@ -80,7 +81,7 @@ class ModuleList
     public function printOverrides(ProcessType $type): void
     {
         if ($this->hasOverride()) {
-            $modules = array_map(fn ($module, $status) => $module . (is_array($status) ? '(' . implode(',', $status) . ')' : ''), array_keys($this->overrides), array_values($this->overrides));
+            $modules = array_map(fn ($module, $status): string => $module . (is_array($status) ? '(' . implode(',', $status) . ')' : ''), array_keys($this->overrides), array_values($this->overrides));
 
             Log::debug(sprintf('Override %s modules: %s', $type->name, implode(', ', $modules)));
         }
@@ -92,8 +93,8 @@ class ModuleList
     public function modulesWithStatus(ProcessType $type, Device $device): array
     {
         $default_modules = match ($type) {
-            ProcessType::poller => LibrenmsConfig::get('poller_modules', []),
-            ProcessType::discovery => LibrenmsConfig::get('discovery_modules', []),
+            ProcessType::Poller => LibrenmsConfig::get('poller_modules', []),
+            ProcessType::Discovery => LibrenmsConfig::get('discovery_modules', []),
         };
 
         $modules_with_overrides = empty($this->overrides)
@@ -109,25 +110,44 @@ class ModuleList
         return ['core' => new ModuleStatus(true)] + $module_status;
     }
 
-    private function moduleStatus(ProcessType $type, string $module_name, Device $device): ModuleStatus
+    public function moduleStatus(ProcessType $type, string $module_name, Device $device): ModuleStatus
     {
         $override = $this->overrides[$module_name] ?? null;
 
         return match ($type) {
-            ProcessType::discovery => new ModuleStatus(
+            ProcessType::Discovery => new ModuleStatus(
                 LibrenmsConfig::get("discovery_modules.$module_name"),
                 LibrenmsConfig::get("os.{$device->os}.discovery_modules.$module_name"),
                 $device->getAttrib("discover_$module_name"),
                 $override == null ? null : true,
                 is_array($override) ? $override : null,
+                $this->methodSetting($module_name, $device),
             ),
-            ProcessType::poller => new ModuleStatus(
+            ProcessType::Poller => new ModuleStatus(
                 LibrenmsConfig::get("poller_modules.$module_name"),
                 LibrenmsConfig::get("os.{$device->os}.poller_modules.$module_name"),
                 $device->getAttrib("poll_$module_name"),
                 $override == null ? null : true,
                 is_array($override) ? $override : null,
+                $this->methodSetting($module_name, $device),
             ),
         };
+    }
+
+    /**
+     * True when a non-SNMP method auto-enables the module, otherwise null.
+     */
+    public function methodSetting(string $module_name, Device $device): ?bool
+    {
+        if ($module_name === 'packages') {
+            return null; // the module settings control when inventory is collected
+        }
+
+        $methods = array_filter(
+            Module::fromName($module_name)->pollingMethods($device),
+            fn (PollingMethodType $method): bool => $method !== PollingMethodType::Snmp,
+        );
+
+        return $device->polling()->anyEnabled($methods) ?: null;
     }
 }

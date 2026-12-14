@@ -33,28 +33,39 @@ class UserPref extends BaseModel
     public $timestamps = false;
     public $incrementing = false;
     protected $table = 'users_prefs';
-    /** @var array */
-    protected $primaryKey = ['user_id', 'pref'];
+    protected $primaryKey = 'user_id';
+    /** @var string[] */
+    protected array $compositeKey = ['user_id', 'pref'];
     protected $fillable = ['user_id', 'pref', 'value'];
 
     // ---- Helper Functions ----
     public static function getPref(User $user, $pref)
     {
-        if ($user->relationLoaded('preferences')) {
-            return optional($user->preferences->firstWhere('pref', $pref))->value;
+        if (! $user->relationLoaded('preferences')) {
+            if (! $user->exists) {
+                return null;
+            }
+
+            $user->load('preferences');
         }
 
-        return $user->preferences()->where('pref', $pref)->value('value');
+        return $user->preferences->firstWhere('pref', $pref)?->value;
     }
 
     public static function setPref(User $user, $pref, $value)
     {
-        return UserPref::updateOrCreate(['user_id' => $user->user_id, 'pref' => $pref], ['value' => $value]);
+        $result = UserPref::updateOrCreate(['user_id' => $user->user_id, 'pref' => $pref], ['value' => $value]);
+        $user->unsetRelation('preferences');
+
+        return $result;
     }
 
     public static function forgetPref(User $user, $pref)
     {
-        return $user->preferences()->where('pref', $pref)->delete();
+        $deleted = $user->preferences()->where('pref', $pref)->delete();
+        $user->unsetRelation('preferences');
+
+        return $deleted;
     }
 
     // ---- Accessors/Mutators ----
@@ -62,14 +73,14 @@ class UserPref extends BaseModel
     public function getValueAttribute($value)
     {
         $decoded = json_decode((string) $value, true);
-        if (json_last_error() == JSON_ERROR_NONE) {
+        if (json_last_error() === JSON_ERROR_NONE) {
             return $decoded;
         }
 
         return $value;
     }
 
-    public function setValueAttribute($value)
+    public function setValueAttribute($value): void
     {
         if (is_array($value)) {
             $this->attributes['value'] = json_encode($value);
@@ -87,7 +98,7 @@ class UserPref extends BaseModel
 
     // ---- Define Relationships ----
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<\App\Models\User, $this>
+     * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo
     {
@@ -102,28 +113,10 @@ class UserPref extends BaseModel
      */
     protected function setKeysForSaveQuery($query)
     {
-        /** @var array */
-        $keys = $this->getKeyName();
-
-        foreach ($keys as $keyName) {
-            $query->where($keyName, '=', $this->getKeyForSaveQuery($keyName));
+        foreach ($this->compositeKey as $keyName) {
+            $query->where($keyName, '=', $this->original[$keyName] ?? $this->getAttribute($keyName));
         }
 
         return $query;
-    }
-
-    /**
-     * Get the primary key value for a save query. (no primary key)
-     *
-     * @param  mixed  $keyName
-     * @return mixed
-     */
-    protected function getKeyForSaveQuery($keyName = null)
-    {
-        if (is_null($keyName)) {
-            $keyName = $this->getKeyName();
-        }
-
-        return $this->original[$keyName] ?? $this->getAttribute($keyName);
     }
 }

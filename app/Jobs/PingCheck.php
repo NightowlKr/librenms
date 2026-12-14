@@ -38,19 +38,22 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
-use LibreNMS\Data\Source\Fping;
-use LibreNMS\Data\Source\FpingResponse;
-use LibreNMS\Enum\AvailabilitySource;
+use LibreNMS\Data\Source\Icmp\Fping;
+use LibreNMS\Data\Source\Icmp\FpingResponse;
+use LibreNMS\Enum\PollingMethodType;
 
 class PingCheck implements ShouldQueue
 {
-    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+    use Dispatchable;
+    use InteractsWithQueue;
+    use Queueable;
+    use SerializesModels;
 
     /** @var Collection<string, Device> List of devices keyed by hostname */
     private Collection $devices;
 
     // working data for loop
-    /** @var Collection */
+    /** @var Collection<int, \Illuminate\Database\Eloquent\Collection<int, Device>> */
     private Collection $deferred;
     /** @var Collection<int, Collection<int, bool>> device id, parent devices */
     private Collection $waiting_on;
@@ -71,8 +74,6 @@ class PingCheck implements ShouldQueue
 
     /**
      * Execute the job.
-     *
-     * @return void
      */
     public function handle(): void
     {
@@ -82,8 +83,10 @@ class PingCheck implements ShouldQueue
 
         Log::info('Processing hosts in this order : ' . implode(', ', $ordered_hostname_list));
 
-        // bulk ping and send FpingResponse's to recordData as they come in
-        app()->make(Fping::class)->bulkPing($ordered_hostname_list, $this->handleResponse(...));
+        // bulk ping and send FpingResponse to recordData as they come in
+        app()->make(Fping::class)->bulkPing($ordered_hostname_list, function (FpingResponse $response): void {
+            $this->handleResponse($response);
+        });
 
         // check for any left over devices
         if ($this->deferred->isNotEmpty()) {
@@ -101,13 +104,15 @@ class PingCheck implements ShouldQueue
 
     /**
      * Get an ordered list of hostnames that we need to ping starting from devices with no parents
+     *
+     * @param  Collection<string, Device>  $devices
      */
     private function orderHostnames(Collection $devices): array
     {
         $ordered_device_list = new Collection;
 
         // start with root nodes (no parents)
-        [$current_tier_devices, $pending_children] = $devices->keyBy('device_id')->partition(fn (Device $d) => $d->parents_count === 0);
+        [$current_tier_devices, $pending_children] = $devices->keyBy('device_id')->partition(fn (Device $d): bool => $d->parents_count === 0);
 
         // recurse down until no children are found
         while ($current_tier_devices->isNotEmpty()) {
@@ -128,6 +133,8 @@ class PingCheck implements ShouldQueue
 
     /**
      * Fetch and cache all devices that we need to process
+     *
+     * @return Collection<string, Device>
      */
     private function fetchDevices(): Collection
     {
@@ -136,8 +143,9 @@ class PingCheck implements ShouldQueue
         }
 
         $query = Device::canPing()
-            ->select(['devices.device_id', 'hostname', 'overwrite_ip', 'status', 'status_reason', 'last_ping', 'last_ping_timetaken'])
+            ->select(['devices.device_id', 'hostname', 'overwrite_ip', 'status', 'status_reason'])
             ->with([
+                'pollingMethods',
                 'parents' => function ($q): void {
                     $q->canPing()->select('devices.device_id');
                 },
@@ -161,7 +169,7 @@ class PingCheck implements ShouldQueue
      */
     public function handleResponse(FpingResponse $response): void
     {
-        Log::debug("Attempting to record data for $response->host");
+        Log::debug("Received response for $response->host");
 
         $device = $this->devices->get($response->host);
 
@@ -178,11 +186,16 @@ class PingCheck implements ShouldQueue
             }
         }
 
-        // mark up only if snmp is not down too
-        $changed = app(SetDeviceAvailability::class)->execute($device, $response->success(), AvailabilitySource::ICMP, true);
+        // update ICMP polling method state
+        $icmpMethod = $device->pollingMethod(PollingMethodType::Icmp);
+        if ($icmpMethod !== null) {
+            $icmpMethod->last_check_successful = $response->isAlive();
+            $icmpMethod->last_check_message = $response->isAlive() ? null : (string) $response;
+            $icmpMethod->save(); // only written when the result changed
+        }
 
-        // save last_ping_timetaken and rrd data
-        $response->saveStats($device);
+        // mark up only if other availability methods are not down too
+        $changed = app(SetDeviceAvailability::class)->execute($device);
 
         // mark as processed
         $this->processed->put($device->device_id, true);
@@ -193,7 +206,7 @@ class PingCheck implements ShouldQueue
             Log::debug("Device $device->hostname changed status to $type, running alerts");
 
             if (count($waiting_on) === 0) {
-                Action::execute(RunAlertRulesAction::class, $device);
+                Action::execute(RunAlertRulesAction::class, device: $device);
             } else {
                 Log::debug('Alerts Deferred');
 
@@ -242,7 +255,7 @@ class PingCheck implements ShouldQueue
                     if ($alert_child) {
                         Log::debug("Deferred device $child_id triggered by $device_id");
 
-                        Action::execute(RunAlertRulesAction::class, $this->devices->get($child_id));
+                        Action::execute(RunAlertRulesAction::class, device: $this->devices->firstWhere('device_id', $child_id));
                         $this->deferred->pull($child_id);
                     }
                 }

@@ -1,7 +1,7 @@
 <?php
 
-$class = 'pressure';
-$unit = '';
-$unit_long = 'kPa';
+declare(strict_types=1);
+
+$class = LibreNMS\Enum\SensorType::Pressure;
 
 require 'includes/html/graphs/device/sensor.inc.php';

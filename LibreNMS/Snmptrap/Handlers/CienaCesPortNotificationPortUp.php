@@ -29,6 +29,7 @@
 namespace LibreNMS\Snmptrap\Handlers;
 
 use App\Models\Device;
+use LibreNMS\Enum\IfOperStatus;
 use LibreNMS\Enum\Severity;
 use LibreNMS\Interfaces\SnmptrapHandler;
 use LibreNMS\Snmptrap\Trap;
@@ -38,12 +39,8 @@ class CienaCesPortNotificationPortUp implements SnmptrapHandler
     /**
      * Handle snmptrap.
      * Data is pre-parsed and delivered as a Trap.
-     *
-     * @param  Device  $device
-     * @param  Trap  $trap
-     * @return void
      */
-    public function handle(Device $device, Trap $trap)
+    public function handle(Device $device, Trap $trap): void
     {
         $chassis = CienaCesPortNotificationUtils::getCienaChassis($trap);
         $shelf = CienaCesPortNotificationUtils::getCienaShelf($trap);
@@ -52,7 +49,7 @@ class CienaCesPortNotificationPortUp implements SnmptrapHandler
         $trap->log("Port up on Chassis: $chassis Shelf: $shelf Slot: $slot Port: $port", Severity::Ok);
 
         $librePort = $device->ports()->where('ifIndex', $port)->first();
-        $librePort->ifOperStatus = 'up';
+        $librePort->ifOperStatus = IfOperStatus::Up;
         $librePort->save();
     }
 }

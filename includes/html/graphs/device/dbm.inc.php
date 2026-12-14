@@ -1,7 +1,7 @@
 <?php
 
-$class = 'dBm';
-$unit = 'dBm';
-$unit_long = 'dBm';
+declare(strict_types=1);
+
+$class = LibreNMS\Enum\SensorType::Dbm;
 
 require 'includes/html/graphs/device/sensor.inc.php';

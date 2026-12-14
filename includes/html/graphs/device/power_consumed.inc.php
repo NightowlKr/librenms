@@ -1,7 +1,7 @@
 <?php
 
-$class = 'power_consumed';
-$unit = 'kWh';
-$unit_long = 'Kilowatt Hour';
+declare(strict_types=1);
+
+$class = LibreNMS\Enum\SensorType::PowerConsumed;
 
 require 'includes/html/graphs/device/sensor.inc.php';

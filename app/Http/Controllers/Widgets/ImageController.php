@@ -60,13 +60,18 @@ class ImageController extends WidgetController
             $data['image_url'] .= '?' . mt_rand();
         }
 
+        // only link to http(s) or relative urls, never javascript: or other schemes
+        if (! preg_match('#^(?:https?://|[^:]*(?:[/?\#]|$))#i', (string) $data['target_url'])) {
+            $data['target_url'] = null;
+        }
+
         return view('widgets.generic-image', $data);
     }
 
     public function getSettings($settingsView = false): array
     {
         if (is_null($this->settings)) {
-            parent::getSettings();
+            $this->settings = parent::getSettings();
             if (! empty($this->settings['image_title'])) {
                 $this->settings['title'] = $this->settings['image_title'];
             }

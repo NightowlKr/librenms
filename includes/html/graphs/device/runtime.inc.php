@@ -1,6 +1,6 @@
 <?php
 
-$class = 'runtime';
-$unit = 'Min';
-$unit_long = 'Minutes';
+declare(strict_types=1);
+
+$class = LibreNMS\Enum\SensorType::Runtime;
 require 'includes/html/graphs/device/sensor.inc.php';

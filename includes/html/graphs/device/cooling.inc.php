@@ -1,7 +1,7 @@
 <?php
 
-$class = 'cooling';
-$unit = '';
-$unit_long = 'W';
+declare(strict_types=1);
+
+$class = LibreNMS\Enum\SensorType::Cooling;
 
 require 'includes/html/graphs/device/sensor.inc.php';

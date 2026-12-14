@@ -1,4 +1,7 @@
 os: iosxe
+nvd:
+    vendor: cisco
+    product: ios_xe
 group: cisco
 text: 'Cisco IOS-XE'
 type: network
@@ -9,11 +12,15 @@ over:
     - { graph: device_mempool, text: 'Memory Usage' }
 icon: cisco
 mib_dir: cisco
+ignore_vlans:
+    - 1002
+    - 1003
+    - 1004
+    - 1005
 poller_modules:
     cisco-ace-serverfarms: true
     cisco-ace-loadbalancer: true
     cisco-cef: true
-    cisco-mac-accounting: true
     cisco-remote-access-monitor: true
     slas: true
     cisco-ipsec-flow-monitor: true
@@ -27,11 +34,8 @@ poller_modules:
 discovery_modules:
     cisco-cef: true
     slas: true
-    cisco-mac-accounting: true
     cisco-otv: true
     cisco-pw: true
-    vrf: true
-    cisco-vrf-lite: true
     cisco-qfp: true
     xdsl: true
 discovery:

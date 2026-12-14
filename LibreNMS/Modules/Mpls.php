@@ -31,16 +31,18 @@ namespace LibreNMS\Modules;
 use App\Models\Device;
 use App\Observers\ModuleModelObserver;
 use LibreNMS\DB\SyncsModels;
+use LibreNMS\Enum\PollingMethodType;
 use LibreNMS\Interfaces\Data\DataStorageInterface;
 use LibreNMS\Interfaces\Discovery\MplsDiscovery;
 use LibreNMS\Interfaces\Module;
 use LibreNMS\Interfaces\Polling\MplsPolling;
 use LibreNMS\OS;
-use LibreNMS\Polling\ModuleStatus;
+use LibreNMS\Traits\RequiresPollingMethod;
 
 class Mpls implements Module
 {
     use SyncsModels;
+    use RequiresPollingMethod;
 
     /**
      * @inheritDoc
@@ -50,16 +52,22 @@ class Mpls implements Module
         return ['ports', 'vrf'];
     }
 
-    public function shouldDiscover(OS $os, ModuleStatus $status): bool
+    /**
+     * @return PollingMethodType[]
+     */
+    public function pollingMethods(Device $device): array
     {
-        return $status->isEnabledAndDeviceUp($os->getDevice()) && $os instanceof MplsDiscovery;
+        return [PollingMethodType::Snmp];
+    }
+
+    public function shouldDiscover(OS $os): bool
+    {
+        return $this->hasAvailableMethod($os) && $os instanceof MplsDiscovery;
     }
 
     /**
      * Discover this module. Heavier processes can be run here
      * Run infrequently (default 4 times a day)
-     *
-     * @param  OS  $os
      */
     public function discover(OS $os): void
     {
@@ -98,17 +106,15 @@ class Mpls implements Module
         }
     }
 
-    public function shouldPoll(OS $os, ModuleStatus $status): bool
+    public function shouldPoll(OS $os): bool
     {
-        return $status->isEnabledAndDeviceUp($os->getDevice()) && $os instanceof MplsPolling;
+        return $this->hasAvailableMethod($os) && $os instanceof MplsPolling;
     }
 
     /**
      * Poll data for this module and update the DB / RRD.
      * Try to keep this efficient and only run if discovery has indicated there is a reason to run.
      * Run frequently (default every 5 minutes)
-     *
-     * @param  OS  $os
      */
     public function poll(OS $os, DataStorageInterface $datastore): void
     {
@@ -120,7 +126,7 @@ class Mpls implements Module
                 $lsps = $this->syncModels($device, 'mplsLsps', $os->pollMplsLsps());
             }
 
-            if ($device->mplsLspPaths()->exists()) {
+            if (isset($lsps) && $device->mplsLspPaths()->exists()) {
                 ModuleModelObserver::observe(\App\Models\MplsLspPath::class, 'MPLS LSP Paths');
                 $paths = $this->syncModels($device, 'mplsLspPaths', $os->pollMplsPaths($lsps));
                 ModuleModelObserver::done();
@@ -138,25 +144,25 @@ class Mpls implements Module
                 ModuleModelObserver::done();
             }
 
-            if ($device->mplsSaps()->exists() && isset($svcs)) {
+            if (isset($svcs) && $device->mplsSaps()->exists()) {
                 ModuleModelObserver::observe(\App\Models\MplsSap::class, 'MPLS SAPs');
                 $this->syncModels($device, 'mplsSaps', $os->pollMplsSaps($svcs));
                 ModuleModelObserver::done();
             }
 
-            if ($device->mplsSdpBinds()->exists() && isset($sdps, $svcs)) {
+            if (isset($sdps, $svcs) && $device->mplsSdpBinds()->exists()) {
                 ModuleModelObserver::observe(\App\Models\MplsSdpBind::class, 'MPLS SDP Bindings');
                 $this->syncModels($device, 'mplsSdpBinds', $os->pollMplsSdpBinds($sdps, $svcs));
                 ModuleModelObserver::done();
             }
 
-            if ($device->mplsTunnelArHops()->exists()) {
+            if (isset($paths) && $device->mplsTunnelArHops()->exists()) {
                 ModuleModelObserver::observe(\App\Models\MplsTunnelArHop::class, 'MPLS Tunnel Active Routing Hops');
                 $this->syncModels($device, 'mplsTunnelArHops', $os->pollMplsTunnelArHops($paths));
                 ModuleModelObserver::done();
             }
 
-            if ($device->mplsTunnelCHops()->exists()) {
+            if (isset($paths) && $device->mplsTunnelCHops()->exists()) {
                 ModuleModelObserver::observe(\App\Models\MplsTunnelCHop::class, 'MPLS Tunnel Constrained Shortest Path First Hops');
                 $this->syncModels($device, 'mplsTunnelCHops', $os->pollMplsTunnelCHops($paths));
                 ModuleModelObserver::done();

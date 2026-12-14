@@ -37,18 +37,17 @@ $refresh = request()->input('refresh', 30);
                                 id="date_range" name="date_range"
                                 start="{{ $from }}"
                                 end="{{ $to }}"
-                                output-format="timestamp"
                                 class="form-control tw:min-w-64"
                                 x-on:date-range-changed="refreshOutagesGrid"
                             ></x-date-range-picker>
                         </div>
-                        <button type="button" id="apply-filters" class="btn btn-default">{{ __('Filter') }}</button>
+                        <button type="button" id="apply-filters" class="btn btn-default">{{ __('Update URL') }}</button>
                     </form>
                 </template>
 
                 <div class="table-responsive">
                     <table id="outages" class="table table-hover table-condensed table-striped"
-                           data-url="{{ route('table.outages') }}">
+                           data-url="{{ route('table.outages') }}" data-export-url="{{ route('table.outages.export') }}">
                         <thead>
                         <tr>
                             <th data-column-id="status" data-sortable="false" data-visible-in-selection="false"></th>
@@ -73,11 +72,14 @@ $refresh = request()->input('refresh', 30);
         outages_grid.bootgrid('reload');
     }
 
-    var outages_grid = $("#outages").bootgrid({
+    var outages_grid = bootgridWithExport($("#outages"), {
         ajax: true,
         rowCount: [50, 100, 250, -1],
         templates: {
             search: ""
+        },
+        labels: {
+            infos: "Showing @{{ctx.start}} to @{{ctx.end}}"
         },
         post: function ()
         {
@@ -96,8 +98,8 @@ $refresh = request()->input('refresh', 30);
             return {
                 device: document.getElementById('device').value,
                 status: document.getElementById('status').value,
-                to: range.end?.toISOString(),
-                from: range.start?.toISOString(),
+                to: LibreNMS.Date.toBackend(range.end),
+                from: LibreNMS.Date.toBackend(range.start),
             };
         },
     }).on("loaded.rs.jquery.bootgrid", function() {

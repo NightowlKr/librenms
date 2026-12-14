@@ -22,6 +22,14 @@
     </div>
 </div>
 
+<div class="form-group @if($errors->has('phone')) has-error @endif">
+    <label for="phone" class="control-label col-sm-3">{{ __('Phone') }}</label>
+    <div class="col-sm-9">
+        <input type="text" class="form-control" id="phone" name="phone" value="{{ old('phone', $user->phone) }}">
+        <span class="help-block">{{ $errors->first('phone') }}</span>
+    </div>
+</div>
+
 <div class="form-group @if($errors->has('descr')) has-error @endif">
     <label for="descr" class="control-label col-sm-3">{{ __('Description') }}</label>
     <div class="col-sm-9">
@@ -34,9 +42,9 @@
     <div class="form-group @if($errors->has('roles')) has-error @endif">
         <label for="level" class="control-label col-sm-3">{{ __('Roles') }}</label>
         <div class="col-sm-9">
-            <select class="form-control" id="roles" name="roles[]" multiple @cannot('manage', \Spatie\Permission\Models\Role::class) readonly @endcannot>
+            <select class="form-control" id="roles" name="roles[]" multiple @cannot('role.update') readonly @endcannot>
                 @foreach(\Spatie\Permission\Models\Role::query()->get() as $role)
-                    <option value="{{ $role->name }}" @if(collect(old('roles', $user->getRoleNames()))->contains($role->name)) selected @endif>{{ __($role->name) }}</option>
+                    <option value="{{ $role->name }}" @if(collect(old('roles', $user->getRoleNames()))->contains($role->name)) selected @endif>{{ $role->name }}</option>
                 @endforeach
             </select>
             <span class="help-block">{{ $errors->first('roles') }}</span>
@@ -56,23 +64,21 @@
     </div>
 </div>
 
-@if($user->canSetPassword(auth()->user()))
-    <div class="form-group @if($errors->hasAny(['old_password', 'new_password', 'new_password_confirmation'])) has-error @endif">
-        <label for="password" class="control-label col-sm-3">{{ __('Password') }}</label>
-        <div class="col-sm-9">
-            @if(auth()->user()->cannot('admin') || auth()->user()->is($user))
-                <input type="password" class="form-control" id="old_password" name="old_password" placeholder="{{ __('Current Password') }}">
-            @endif
-            <input type="password" autocomplete="off" class="form-control" id="new_password" name="new_password" placeholder="{{ __('New Password') }}">
-            <input type="password" autocomplete="off" class="form-control" id="new_password_confirmation" name="new_password_confirmation" placeholder="{{ __('Confirm Password') }}">
-            <span class="help-block">
-                @foreach($errors->get('*password*') as $error)
-                    {{ implode(' ', $error) }}
-                @endforeach
-            </span>
-        </div>
+<div class="form-group @if($errors->hasAny(['old_password', 'new_password', 'new_password_confirmation'])) has-error @endif">
+    <label for="password" class="control-label col-sm-3">{{ __('Password') }}</label>
+    <div class="col-sm-9">
+        @if(auth()->user()->cannot('update', $user) || auth()->user()->is($user))
+            <input type="password" class="form-control" id="old_password" name="old_password" placeholder="{{ __('Current Password') }}">
+        @endif
+        <input type="password" autocomplete="off" class="form-control" id="new_password" name="new_password" placeholder="{{ __('New Password') }}">
+        <input type="password" autocomplete="off" class="form-control" id="new_password_confirmation" name="new_password_confirmation" placeholder="{{ __('Confirm Password') }}">
+        <span class="help-block">
+            @foreach($errors->get('*password*') as $error)
+                {{ implode(' ', $error) }}
+            @endforeach
+        </span>
     </div>
-@endif
+</div>
 
 @if(\LibreNMS\Authentication\LegacyAuth::get()->canUpdatePasswords())
 <div class="form-group @if($errors->has('can_modify_passwd')) has-error @endif">

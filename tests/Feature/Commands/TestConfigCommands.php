@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * TestSetConfigCommand.php
  *
@@ -42,6 +44,7 @@ final class TestConfigCommands extends InMemoryDbTestCase
         $this->assertCliSets('allow_entity_sensor.amperes', 'false');
 
         // set inside
+        LibrenmsConfig::set('auth_ldap_groups', []);
         $this->assertCliGets('auth_ldap_groups.somegroup', null);
         $this->artisan('config:set', ['setting' => 'auth_ldap_groups.somegroup', 'value' => '{"roles": ["banana"]}'])->assertExitCode(0);
         $this->assertCliGets('auth_ldap_groups.somegroup', ['roles' => ['banana']]);
@@ -50,14 +53,20 @@ final class TestConfigCommands extends InMemoryDbTestCase
             ->assertExitCode(0);
 
         // test append
-        $community = LibrenmsConfig::get('snmp.community');
-        $this->assertCliGets('snmp.community', $community);
-        $community[] = 'extra_community';
-        $this->artisan('config:set', ['setting' => 'snmp.community.+', 'value' => 'extra_community'])->assertExitCode(0);
-        $this->assertCliGets('snmp.community', $community);
+        $transports = LibrenmsConfig::get('snmp.transports');
+        $this->assertCliGets('snmp.transports', $transports);
+        $transports[] = 'extra_transport';
+        $this->artisan('config:set', ['setting' => 'snmp.transports.+', 'value' => 'extra_transport'])->assertExitCode(0);
+        $this->assertCliGets('snmp.transports', $transports);
 
         // os bool
         $this->assertCliSets('os.ios.rfc1628_compat', true);
+
+        // os config highlighting
+        $this->assertCliSets('os.ios.config_highlighting', 'cisco-config');
+
+        // os name containing digits
+        $this->assertCliSets('os.airos-af60.polling.selected_ports', true);
 
         // os array
         $this->assertCliSets('os.netonix.bad_iftype', ['ethernet', 'psuedowire']);
@@ -74,6 +83,20 @@ final class TestConfigCommands extends InMemoryDbTestCase
             ->assertExitCode(0);
     }
 
+    public function testRemoveUndefinedSetting(): void
+    {
+        LibrenmsConfig::persist('snmpwalk', '/usr/bin/snmpwalk-custom');
+
+        // setting a value is not allowed
+        $this->artisan('config:set', ['setting' => 'snmpwalk', 'value' => '/usr/bin/snmpwalk'])
+            ->assertExitCode(2);
+
+        $this->artisan('config:set', ['setting' => 'snmpwalk'])
+            ->expectsConfirmation(trans('commands.config:set.confirm', ['setting' => 'snmpwalk']), 'yes')
+            ->assertExitCode(0);
+        $this->assertDatabaseMissing('config', ['config_name' => 'snmpwalk']);
+    }
+
     public function testInvalidSetting(): void
     {
         // non-existent setting
@@ -81,7 +104,7 @@ final class TestConfigCommands extends InMemoryDbTestCase
             ->assertExitCode(2);
 
         // invalid type
-        $this->artisan('config:set', ['setting' => 'alert_rule.interval', 'value' => 'string', '--no-ansi' => true])
+        $this->artisan('config:set', ['setting' => 'alert_rule.default_operation_step_duration', 'value' => 'string', '--no-ansi' => true])
             ->expectsOutput(trans('settings.validate.integer', ['value' => '"string"']))
             ->assertExitCode(2);
 
@@ -103,11 +126,7 @@ final class TestConfigCommands extends InMemoryDbTestCase
             ->assertExitCode(2);
     }
 
-    /**
-     * @param  string  $setting
-     * @param  mixed  $expected
-     */
-    private function assertCliSets(string $setting, $expected): void
+    private function assertCliSets(string $setting, string|bool|array $expected): void
     {
         $this->assertCliGets($setting, null);
         $this->artisan('config:set', ['setting' => $setting, 'value' => json_encode($expected)])->assertExitCode(0);
@@ -119,7 +138,6 @@ final class TestConfigCommands extends InMemoryDbTestCase
     }
 
     /**
-     * @param  string  $setting
      * @param  mixed  $expected
      */
     private function assertCliGets(string $setting, $expected): void
@@ -136,5 +154,39 @@ final class TestConfigCommands extends InMemoryDbTestCase
         $command->assertExitCode(0)
             ->expectsOutput(is_string($expected) ? $expected : json_encode($expected, JSON_PRETTY_PRINT))
             ->assertExitCode(0);
+    }
+
+    public function testCustomMacroSetting(): void
+    {
+        $this->artisan('config:set', ['setting' => 'alert.macros.rule.my_custom_macro', 'value' => 'ABS(%sensors.sensor_current)'])
+            ->assertExitCode(0);
+
+        $this->assertEquals('ABS(%sensors.sensor_current)', LibrenmsConfig::get('alert.macros.rule.my_custom_macro'));
+        $this->assertEquals('ABS(%sensors.sensor_current)', LibrenmsConfig::get('alert.macros.rule')['my_custom_macro']);
+
+        // Test validation rejects non-string values
+        $this->artisan('config:set', ['setting' => 'alert.macros.rule.my_custom_macro', 'value' => '["invalid"]'])
+            ->assertExitCode(2);
+
+        // Erase custom macro
+        $this->artisan('config:set', ['setting' => 'alert.macros.rule.my_custom_macro'])
+            ->expectsQuestion(trans('commands.config:set.confirm', ['setting' => 'alert.macros.rule.my_custom_macro']), true)
+            ->assertExitCode(0);
+
+        $this->assertNull(LibrenmsConfig::get('alert.macros.rule.my_custom_macro'));
+    }
+
+    public function testCustomDeviceTypeSetting(): void
+    {
+        $this->artisan('config:set', ['setting' => 'device_types.my_type', 'value' => 'star'])
+            ->assertExitCode(0);
+
+        $this->assertEquals('star', LibrenmsConfig::get('device_types.my_type'));
+        $this->assertEquals('star', LibrenmsConfig::get('device_types')['my_type']);
+        $this->assertEquals('network-wired', LibrenmsConfig::get('device_types.network'));
+
+        // Test validation rejects non-string values
+        $this->artisan('config:set', ['setting' => 'device_types.my_type', 'value' => '["invalid"]'])
+            ->assertExitCode(2);
     }
 }

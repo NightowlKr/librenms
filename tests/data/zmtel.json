@@ -834,7 +834,6 @@
         "discovery": {
             "processors": [
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 768,
                     "processor_oid": ".1.3.6.1.2.1.25.3.3.1.2.768",
                     "processor_index": "768",
@@ -945,8 +944,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.3.19.0",
                     "sensor_index": "pCID.0",
                     "sensor_type": "zmtel",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Physical Cell ID",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 36,
@@ -970,8 +971,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.3.11.0",
                     "sensor_index": "rsrp0.0",
                     "sensor_type": "zmtel",
+                    "sensor_source": "yaml",
                     "sensor_descr": "RSRP0",
                     "group": "Reference Signal Received Power",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": -95,
@@ -995,8 +998,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.3.12.0",
                     "sensor_index": "rsrp1.0",
                     "sensor_type": "zmtel",
+                    "sensor_source": "yaml",
                     "sensor_descr": "RSRP1",
                     "group": "Reference Signal Received Power",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": -94,
@@ -1020,8 +1025,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.3.13.0",
                     "sensor_index": "rsrq.0",
                     "sensor_type": "zmtel",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Reference Signal Received Quality",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": -9,
@@ -1045,8 +1052,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.3.14.0",
                     "sensor_index": "rssi.0",
                     "sensor_type": "zmtel",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Received Signal Strength Indicator",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": -54,
@@ -1070,8 +1079,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.3.18.0",
                     "sensor_index": "txPower.0",
                     "sensor_type": "zmtel",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Tx Power",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -1095,8 +1106,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.3.10.0",
                     "sensor_index": "bandwidth.0",
                     "sensor_type": "zmtel",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Bandwidth",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 20000,
@@ -1120,8 +1133,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.3.8.0",
                     "sensor_index": "dlFrequency.0",
                     "sensor_type": "zmtel",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Download",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 3512500,
@@ -1145,8 +1160,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.3.9.0",
                     "sensor_index": "ulFrequency.0",
                     "sensor_type": "zmtel",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Upload",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 3512500,
@@ -1170,8 +1187,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.3.16.0",
                     "sensor_index": "cinr0.0",
                     "sensor_type": "zmtel",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Carrier to Interference 0",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 26,
@@ -1195,8 +1214,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.3.17.0",
                     "sensor_index": "cinr1.0",
                     "sensor_type": "zmtel",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Carrier to Interference 1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 26,
@@ -1220,8 +1241,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.3.15.0",
                     "sensor_index": "sinr.0",
                     "sensor_type": "zmtel",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Signal to Interference",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 26,
@@ -1245,8 +1268,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.3.6.0",
                     "sensor_index": "dlMCS.0",
                     "sensor_type": "dlMCS",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Download",
                     "group": "Modulation Scheme",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 28,
@@ -1270,8 +1295,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.2.9.0",
                     "sensor_index": "firewall.0",
                     "sensor_type": "firewall",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Firewall Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -1295,8 +1322,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.3.7.0",
                     "sensor_index": "ulMCS.0",
                     "sensor_type": "ulMCS",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Upload",
                     "group": "Modulation Scheme",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 22,
@@ -1320,8 +1349,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.4.1.0",
                     "sensor_index": "wanMode.0",
                     "sensor_type": "wanMode",
+                    "sensor_source": "yaml",
                     "sensor_descr": "WAN Mode",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -1345,8 +1376,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.38595.10.4.2.0",
                     "sensor_index": "wanType.0",
                     "sensor_type": "wanType",
+                    "sensor_source": "yaml",
                     "sensor_descr": "WAN type",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -1368,469 +1401,402 @@
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs0-qpsk-tbs0",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs1-qpsk-tbs1",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs2-qpsk-tbs2",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs3-qpsk-tbs3",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs4-qpsk-tbs4",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs5-qpsk-tbs5",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs6-qpsk-tbs6",
-                    "state_draw_graph": 1,
                     "state_value": 6,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs7-qpsk-tbs7",
-                    "state_draw_graph": 1,
                     "state_value": 7,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs8-qpsk-tbs8",
-                    "state_draw_graph": 1,
                     "state_value": 8,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs9-qpsk-tbs9",
-                    "state_draw_graph": 1,
                     "state_value": 9,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs10-16qam-tbs9",
-                    "state_draw_graph": 1,
                     "state_value": 10,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs11-16qam-tbs10",
-                    "state_draw_graph": 1,
                     "state_value": 11,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs12-16qam-tbs11",
-                    "state_draw_graph": 1,
                     "state_value": 12,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs13-16qam-tbs12",
-                    "state_draw_graph": 1,
                     "state_value": 13,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs14-16qam-tbs13",
-                    "state_draw_graph": 1,
                     "state_value": 14,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs15-16qam-tbs14",
-                    "state_draw_graph": 1,
                     "state_value": 15,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs16-16qam-tbs15",
-                    "state_draw_graph": 1,
                     "state_value": 16,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs17-64qam-tbs15",
-                    "state_draw_graph": 1,
                     "state_value": 17,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs19-64qam-tbs17",
-                    "state_draw_graph": 1,
                     "state_value": 19,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs21-64qam-tbs19",
-                    "state_draw_graph": 1,
                     "state_value": 21,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs22-64qam-tbs20",
-                    "state_draw_graph": 1,
                     "state_value": 22,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs23-64qam-tbs21",
-                    "state_draw_graph": 1,
                     "state_value": 23,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs24-64qam-tbs22",
-                    "state_draw_graph": 1,
                     "state_value": 24,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs25-64qam-tbs23",
-                    "state_draw_graph": 1,
                     "state_value": 25,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs26-64qam-tbs24",
-                    "state_draw_graph": 1,
                     "state_value": 26,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs27-64qam-tbs25",
-                    "state_draw_graph": 1,
                     "state_value": 27,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs28-64qam-tbs26",
-                    "state_draw_graph": 1,
                     "state_value": 28,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs29-qpsk-reserved",
-                    "state_draw_graph": 1,
                     "state_value": 29,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs30-16qam-reserved",
-                    "state_draw_graph": 1,
                     "state_value": 30,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "dlMCS",
                     "state_descr": "mcs31-64qam-reserved",
-                    "state_draw_graph": 1,
                     "state_value": 31,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "firewall",
                     "state_descr": "disabled",
-                    "state_draw_graph": 0,
                     "state_value": 0,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "firewall",
                     "state_descr": "enabled",
-                    "state_draw_graph": 0,
                     "state_value": 1,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs0-qpsk-tbs0",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs1-qpsk-tbs1",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs2-qpsk-tbs2",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs3-qpsk-tbs3",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs4-qpsk-tbs4",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs5-qpsk-tbs5",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs6-qpsk-tbs6",
-                    "state_draw_graph": 1,
                     "state_value": 6,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs7-qpsk-tbs7",
-                    "state_draw_graph": 1,
                     "state_value": 7,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs8-qpsk-tbs8",
-                    "state_draw_graph": 1,
                     "state_value": 8,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs9-qpsk-tbs9",
-                    "state_draw_graph": 1,
                     "state_value": 9,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs10-16qam-tbs9",
-                    "state_draw_graph": 1,
                     "state_value": 10,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs11-16qam-tbs10",
-                    "state_draw_graph": 1,
                     "state_value": 11,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs12-16qam-tbs11",
-                    "state_draw_graph": 1,
                     "state_value": 12,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs13-16qam-tbs12",
-                    "state_draw_graph": 1,
                     "state_value": 13,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs14-16qam-tbs13",
-                    "state_draw_graph": 1,
                     "state_value": 14,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs15-16qam-tbs14",
-                    "state_draw_graph": 1,
                     "state_value": 15,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs16-16qam-tbs15",
-                    "state_draw_graph": 1,
                     "state_value": 16,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs17-64qam-tbs15",
-                    "state_draw_graph": 1,
                     "state_value": 17,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs19-64qam-tbs17",
-                    "state_draw_graph": 1,
                     "state_value": 19,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs21-64qam-tbs19",
-                    "state_draw_graph": 1,
                     "state_value": 21,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs22-64qam-tbs20",
-                    "state_draw_graph": 1,
                     "state_value": 22,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs23-64qam-tbs21",
-                    "state_draw_graph": 1,
                     "state_value": 23,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs24-64qam-tbs22",
-                    "state_draw_graph": 1,
                     "state_value": 24,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs25-64qam-tbs23",
-                    "state_draw_graph": 1,
                     "state_value": 25,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs26-64qam-tbs24",
-                    "state_draw_graph": 1,
                     "state_value": 26,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs27-64qam-tbs25",
-                    "state_draw_graph": 1,
                     "state_value": 27,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs28-64qam-tbs26",
-                    "state_draw_graph": 1,
                     "state_value": 28,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs29-qpsk-reserved",
-                    "state_draw_graph": 1,
                     "state_value": 29,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs30-16qam-reserved",
-                    "state_draw_graph": 1,
                     "state_value": 30,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "ulMCS",
                     "state_descr": "mcs31-64qam-reserved",
-                    "state_draw_graph": 1,
                     "state_value": 31,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "wanMode",
                     "state_descr": "NAT",
-                    "state_draw_graph": 0,
                     "state_value": 0,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "wanMode",
                     "state_descr": "Router",
-                    "state_draw_graph": 0,
                     "state_value": 1,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "wanMode",
                     "state_descr": "Router",
-                    "state_draw_graph": 0,
                     "state_value": 2,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "wanType",
                     "state_descr": "DHCP",
-                    "state_draw_graph": 0,
                     "state_value": 0,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "wanType",
                     "state_descr": "Static",
-                    "state_draw_graph": 0,
                     "state_value": 1,
                     "state_generic_value": 0
                 }

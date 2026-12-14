@@ -1,6 +1,7 @@
 #!/usr/bin/env php
 <?php
 
+use App\Facades\DeviceCache;
 use App\Facades\LibrenmsConfig;
 use App\Models\Device;
 use Illuminate\Support\Str;
@@ -10,7 +11,6 @@ use LibreNMS\Util\Number;
 $install_dir = realpath(__DIR__ . '/..');
 chdir($install_dir);
 
-$init_modules = [];
 require $install_dir . '/includes/init.php';
 $options = getopt('dh:e:', ['help']);
 
@@ -20,7 +20,7 @@ LibrenmsConfig::set('influxdbv2.enable', false);
 LibrenmsConfig::set('nographite', true);
 LibrenmsConfig::set('kafka.enable', false);
 
-function print_help()
+function print_help(): void
 {
     echo "-h <device id> | <device hostname wildcard>  Poll single device, wildcard hostname, or comma separated list\n";
     echo "-e <percentage>                              Enable/disable selected ports polling for devices which would benefit <percentage> from a change\n";
@@ -106,12 +106,12 @@ foreach ($devices as &$device) {
     // It also has to save more than 1 s, or we might enable it for devices with i.e. 100ms vs 50ms, which isn't needed.
     $device['set'] = 'none';
     if (isset($enable_sel_value) && $device['diff_perc'] < ($enable_sel_value * -1) && $device['diff_sec'] < -1) {
-        set_dev_attrib($device, 'selected_ports', 'true');
+        DeviceCache::get((int) $device['device_id'])->setAttrib('selected_ports', 'true');
         $device['set'] = 'true';
         $set_count++;
     }
     if (isset($enable_sel_value) && $device['diff_perc'] > $enable_sel_value && $device['diff_sec'] > 1) {
-        set_dev_attrib($device, 'selected_ports', 'false');
+        DeviceCache::get((int) $device['device_id'])->setAttrib('selected_ports', 'false');
         $device['set'] = 'false';
         $set_count++;
     }

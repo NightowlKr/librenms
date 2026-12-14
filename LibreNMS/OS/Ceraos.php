@@ -29,6 +29,7 @@ namespace LibreNMS\OS;
 use App\Models\Device;
 use Illuminate\Support\Str;
 use LibreNMS\Device\WirelessSensor;
+use LibreNMS\Enum\WirelessSensorType;
 use LibreNMS\Interfaces\Discovery\OSDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessErrorsDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessFrequencyDiscovery;
@@ -53,8 +54,8 @@ class Ceraos extends OS implements OSDiscovery, WirelessXpiDiscovery, WirelessFr
 
         // update location lat/lng
         if ($device->location) {
-            $device->location->lat = $multi_get_array[0]['MWRM-UNIT-MIB::genEquipUnitLatitude'] ?? $device->location->lat;
-            $device->location->lng = $multi_get_array[0]['MWRM-UNIT-MIB::genEquipUnitLongitude'] ?? $device->location->lng;
+            $device->location->lat = ($data[0]['MWRM-UNIT-MIB::genEquipUnitLatitude'] ?? null) ?: $device->location->lat;
+            $device->location->lng = ($data[0]['MWRM-UNIT-MIB::genEquipUnitLongitude'] ?? null) ?: $device->location->lng;
             $device->location->save();
         }
 
@@ -69,9 +70,12 @@ class Ceraos extends OS implements OSDiscovery, WirelessXpiDiscovery, WirelessFr
         $device->features = $num_radios . ' radios in unit';
     }
 
-    public function discoverWirelessXpi()
+    /**
+     * @return WirelessSensor[]
+     */
+    public function discoverWirelessXpi(): array
     {
-        $ifNames = $this->getCacheByIndex('ifName', 'IF-MIB');
+        $ifNames = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
 
         $sensors = [];
         $divisor = 100;
@@ -79,12 +83,12 @@ class Ceraos extends OS implements OSDiscovery, WirelessXpiDiscovery, WirelessFr
         $xpi = SnmpQuery::walk('MWRM-RADIO-MIB::genEquipRadioStatusXPI')->valuesByIndex();
         foreach ($xpi as $index => $data) {
             $sensors[] = new WirelessSensor(
-                'xpi',
+                WirelessSensorType::Xpi,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.2281.10.7.1.1.5.' . $index,
                 'ceraos',
                 $index,
-                $ifNames[$index],
+                ($ifNames[$index] ?? ''),
                 $data['MWRM-RADIO-MIB::genEquipRadioStatusXPI'] / $divisor,
                 1,
                 $divisor
@@ -94,7 +98,10 @@ class Ceraos extends OS implements OSDiscovery, WirelessXpiDiscovery, WirelessFr
         return $sensors;
     }
 
-    public function discoverWirelessFrequency()
+    /**
+     * @return WirelessSensor[]
+     */
+    public function discoverWirelessFrequency(): array
     {
         $sensors = [];
         // MWRM-RADIO-MIB::genEquipRfuCfgTxFreq
@@ -103,7 +110,7 @@ class Ceraos extends OS implements OSDiscovery, WirelessXpiDiscovery, WirelessFr
         foreach ($tx as $index => $data) {
             $TxRadio++;
             $sensors[] = new WirelessSensor(
-                'frequency',
+                WirelessSensorType::Frequency,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.2281.10.5.2.1.3.' . $index,
                 'Ceraos-tx-radio ' . $TxRadio,
@@ -120,7 +127,7 @@ class Ceraos extends OS implements OSDiscovery, WirelessXpiDiscovery, WirelessFr
         foreach ($rx as $index => $data) {
             $RxRadio++;
             $sensors[] = new WirelessSensor(
-                'frequency',
+                WirelessSensorType::Frequency,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.2281.10.5.2.1.4.' . $index,
                 'Ceraos-rx-radio ' . $RxRadio,
@@ -139,23 +146,23 @@ class Ceraos extends OS implements OSDiscovery, WirelessXpiDiscovery, WirelessFr
      * Discover wireless rate. This is in bps. Type is rate.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessRate()
+    public function discoverWirelessRate(): array
     {
-        $ifNames = $this->getCacheByIndex('ifName', 'IF-MIB');
+        $ifNames = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
 
         $sensors = [];
 
         $tx = SnmpQuery::walk('MWRM-RADIO-MIB::genEquipRadioMRMCCurrTxBitrate')->valuesByIndex();
         foreach ($tx as $index => $data) {
             $sensors[] = new WirelessSensor(
-                'rate',
+                WirelessSensorType::Rate,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.2281.10.7.4.1.1.7.' . $index,
                 'ceraos-tx',
                 $index,
-                $ifNames[$index] . ' TX Bitrate',
+                ($ifNames[$index] ?? '') . ' TX Bitrate',
                 $data['MWRM-RADIO-MIB::genEquipRadioMRMCCurrTxBitrate'],
                 1000
             );
@@ -164,12 +171,12 @@ class Ceraos extends OS implements OSDiscovery, WirelessXpiDiscovery, WirelessFr
         $rx = SnmpQuery::walk('MWRM-RADIO-MIB::genEquipRadioMRMCCurrRxBitrate')->valuesByIndex();
         foreach ($rx as $index => $data) {
             $sensors[] = new WirelessSensor(
-                'rate',
+                WirelessSensorType::Rate,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.2281.10.7.4.1.1.11.' . $index,
                 'ceraos-rx',
                 $index,
-                $ifNames[$index] . ' RX Bitrate',
+                ($ifNames[$index] ?? '') . ' RX Bitrate',
                 $data['MWRM-RADIO-MIB::genEquipRadioMRMCCurrRxBitrate'],
                 1000
             );
@@ -182,23 +189,23 @@ class Ceraos extends OS implements OSDiscovery, WirelessXpiDiscovery, WirelessFr
      * Discover wireless bit errors.  This is in total bits. Type is errors.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessErrors()
+    public function discoverWirelessErrors(): array
     {
-        $ifNames = $this->getCacheByIndex('ifName', 'IF-MIB');
+        $ifNames = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
 
         $sensors = [];
 
         $mse = SnmpQuery::walk('MWRM-RADIO-MIB::genEquipRadioStatusDefectedBlocks')->valuesByIndex();
         foreach ($mse as $index => $data) {
             $sensors[] = new WirelessSensor(
-                'errors',
+                WirelessSensorType::Errors,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.2281.10.7.1.1.3.' . $index,
                 'ceraos',
                 $index,
-                $ifNames[$index] . ' Defected Blocks',
+                ($ifNames[$index] ?? '') . ' Defected Blocks',
                 $data['MWRM-RADIO-MIB::genEquipRadioStatusDefectedBlocks']
             );
         }
@@ -210,11 +217,11 @@ class Ceraos extends OS implements OSDiscovery, WirelessXpiDiscovery, WirelessFr
      * Discover wireless MSE. Mean square error value in dB. Type is mse.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessMse()
+    public function discoverWirelessMse(): array
     {
-        $ifNames = $this->getCacheByIndex('ifName', 'IF-MIB');
+        $ifNames = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
 
         $sensors = [];
         $divisor = 100;
@@ -222,12 +229,12 @@ class Ceraos extends OS implements OSDiscovery, WirelessXpiDiscovery, WirelessFr
         $mse = SnmpQuery::walk('MWRM-RADIO-MIB::genEquipRadioStatusMSE')->valuesByIndex();
         foreach ($mse as $index => $data) {
             $sensors[] = new WirelessSensor(
-                'mse',
+                WirelessSensorType::Mse,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.2281.10.7.1.1.2.' . $index,
                 'ceraos',
                 $index,
-                $ifNames[$index],
+                ($ifNames[$index] ?? ''),
                 $data['MWRM-RADIO-MIB::genEquipRadioStatusMSE'] / $divisor,
                 1,
                 $divisor
@@ -241,23 +248,23 @@ class Ceraos extends OS implements OSDiscovery, WirelessXpiDiscovery, WirelessFr
      * Discover wireless tx or rx power. This is in dBm. Type is power.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessPower()
+    public function discoverWirelessPower(): array
     {
-        $ifNames = $this->getCacheByIndex('ifName', 'IF-MIB');
+        $ifNames = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
 
         $sensors = [];
 
         $tx = SnmpQuery::walk('MWRM-RADIO-MIB::genEquipRfuStatusTxLevel')->valuesByIndex();
         foreach ($tx as $index => $data) {
             $sensors[] = new WirelessSensor(
-                'power',
+                WirelessSensorType::Power,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.2281.10.5.1.1.3.' . $index,
                 'ceraos-tx',
                 $index,
-                $ifNames[$index] . ' TX',
+                ($ifNames[$index] ?? '') . ' TX',
                 $data['MWRM-RADIO-MIB::genEquipRfuStatusTxLevel']
             );
         }
@@ -265,12 +272,12 @@ class Ceraos extends OS implements OSDiscovery, WirelessXpiDiscovery, WirelessFr
         $main_rx = SnmpQuery::walk('MWRM-RADIO-MIB::genEquipRfuStatusRxLevel')->valuesByIndex();
         foreach ($main_rx as $index => $data) {
             $sensors[] = new WirelessSensor(
-                'power',
+                WirelessSensorType::Power,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.2281.10.5.1.1.2.' . $index,
                 'ceraos-main-rx',
                 $index,
-                $ifNames[$index] . ' RX Main',
+                ($ifNames[$index] ?? '') . ' RX Main',
                 $data['MWRM-RADIO-MIB::genEquipRfuStatusRxLevel']
             );
         }
@@ -278,12 +285,12 @@ class Ceraos extends OS implements OSDiscovery, WirelessXpiDiscovery, WirelessFr
         $div_rx = SnmpQuery::walk('MWRM-RADIO-MIB::genEquipRfuStatusRxLevelDiversity')->valuesByIndex();
         foreach ($div_rx as $index => $data) {
             $sensors[] = new WirelessSensor(
-                'power',
+                WirelessSensorType::Power,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.2281.10.5.1.1.10.' . $index,
                 'ceraos-diversity-rx',
                 $index,
-                $ifNames[$index] . ' RX Diversity',
+                ($ifNames[$index] ?? '') . ' RX Diversity',
                 $data['MWRM-RADIO-MIB::genEquipRfuStatusRxLevelDiversity']
             );
         }
@@ -291,35 +298,47 @@ class Ceraos extends OS implements OSDiscovery, WirelessXpiDiscovery, WirelessFr
         return $sensors;
     }
 
-    private function fetchHardware()
+    private function fetchHardware(): string|false|null
     {
         $sysObjectID = $this->getDevice()->sysObjectID;
 
         if (Str::contains($sysObjectID, '.2281.1.10')) {
             return 'IP10 Family';
-        } elseif (Str::contains($sysObjectID, '.2281.1.20.1.1.2')) {
+        }
+        if (Str::contains($sysObjectID, '.2281.1.20.1.1.2')) {
             return 'IP-20A 1RU';
-        } elseif (Str::contains($sysObjectID, '.2281.1.20.1.1.4')) {
+        }
+        if (Str::contains($sysObjectID, '.2281.1.20.1.1.4')) {
             return 'IP-20 Evolution LH 1RU';
-        } elseif (Str::contains($sysObjectID, '.2281.1.20.1.1')) {
+        }
+        if (Str::contains($sysObjectID, '.2281.1.20.1.1')) {
             return 'IP-20N 1RU';
-        } elseif (Str::contains($sysObjectID, '.2281.1.20.1.2.2')) {
+        }
+        if (Str::contains($sysObjectID, '.2281.1.20.1.2.2')) {
             return 'IP-20A 2RU';
-        } elseif (Str::contains($sysObjectID, '.2281.1.20.1.2.4')) {
+        }
+        if (Str::contains($sysObjectID, '.2281.1.20.1.2.4')) {
             return 'IP-20 Evolution 2RU';
-        } elseif (Str::contains($sysObjectID, '.2281.1.20.1.2')) {
+        }
+        if (Str::contains($sysObjectID, '.2281.1.20.1.2')) {
             return 'IP-20N 2RU';
-        } elseif (Str::contains($sysObjectID, '.2281.1.20.1.3.1')) {
+        }
+        if (Str::contains($sysObjectID, '.2281.1.20.1.3.1')) {
             return 'IP-20G';
-        } elseif (Str::contains($sysObjectID, '.2281.1.20.1.3.2')) {
+        }
+        if (Str::contains($sysObjectID, '.2281.1.20.1.3.2')) {
             return 'IP-20GX';
-        } elseif (Str::contains($sysObjectID, '.2281.1.20.2.2.2')) {
+        }
+        if (Str::contains($sysObjectID, '.2281.1.20.2.2.2')) {
             return 'IP-20S';
-        } elseif (Str::contains($sysObjectID, '.2281.1.20.2.2.3')) {
+        }
+        if (Str::contains($sysObjectID, '.2281.1.20.2.2.3')) {
             return 'IP-20E (hardware release 1)';
-        } elseif (Str::contains($sysObjectID, '.2281.1.20.2.2.4')) {
+        }
+        if (Str::contains($sysObjectID, '.2281.1.20.2.2.4')) {
             return 'IP-20E (hardware release 2)';
-        } elseif (Str::contains($sysObjectID, '.2281.1.20.2.2')) {
+        }
+        if (Str::contains($sysObjectID, '.2281.1.20.2.2')) {
             return 'IP-20C';
         }
 

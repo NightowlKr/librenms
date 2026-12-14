@@ -26,8 +26,10 @@
 
 namespace LibreNMS\OS;
 
+use App\Facades\PortCache;
 use App\Models\Device;
 use LibreNMS\Device\WirelessSensor;
+use LibreNMS\Enum\WirelessSensorType;
 use LibreNMS\Interfaces\Discovery\OSDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessApCountDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessClientsDiscovery;
@@ -67,14 +69,14 @@ class Arubaos extends OS implements
      * Discover wireless client counts. Type is clients.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessClients()
+    public function discoverWirelessClients(): array
     {
         $oid = '.1.3.6.1.4.1.14823.2.2.1.1.3.2.0'; // WLSX-SWITCH-MIB::wlsxSwitchTotalNumStationsAssociated.0
 
         return [
-            new WirelessSensor('clients', $this->getDeviceId(), $oid, 'arubaos', 1, 'Client Count'),
+            new WirelessSensor(WirelessSensorType::Clients, $this->getDeviceId(), $oid, 'arubaos', 1, 'Client Count'),
         ];
     }
 
@@ -106,7 +108,7 @@ class Arubaos extends OS implements
         // If AP count is less than twice the default critical threshold,
         // then set the critical threshold to roughly half the current AP count.
         if ($apCount < $low_limit_const * 2) {
-            $low_limit = round($apCount / 2, 0, PHP_ROUND_HALF_DOWN);
+            $low_limit = round($apCount / 2, 0, \RoundingMode::HalfTowardsZero);
         }
         // If AP count is less than the default warning hreshold,
         // then don't bother setting thresholds.
@@ -122,7 +124,7 @@ class Arubaos extends OS implements
         }
 
         return [
-            new WirelessSensor('ap-count', $this->getDeviceId(), $oid, 'arubaos', 1, 'AP Count', $apCount, 1, 1, 'sum', null, null, $low_limit, null, $low_warn),
+            new WirelessSensor(WirelessSensorType::ApCount, $this->getDeviceId(), $oid, 'arubaos', 1, 'AP Count', $apCount, 1, 1, 'sum', null, null, $low_limit, null, $low_warn),
         ];
     }
 
@@ -132,42 +134,41 @@ class Arubaos extends OS implements
      *
      * @return array Sensors
      */
-    public function discoverWirelessFrequency()
+    public function discoverWirelessFrequency(): array
     {
         // instant
-        return $this->discoverInstantRadio('frequency', 'aiRadioChannel');
+        return $this->discoverInstantRadio(WirelessSensorType::Frequency, 'aiRadioChannel');
     }
 
     /**
      * Discover wireless noise floor. This is in dBm/Hz. Type is noise-floor.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
-     *
-     * @return array
      */
-    public function discoverWirelessNoiseFloor()
+    public function discoverWirelessNoiseFloor(): array
     {
         // instant
-        return $this->discoverInstantRadio('noise-floor', 'aiRadioNoiseFloor');
+        return $this->discoverInstantRadio(WirelessSensorType::NoiseFloor, 'aiRadioNoiseFloor');
     }
 
     /**
      * Discover wireless tx or rx power. This is in dBm. Type is power.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
-     *
-     * @return array
      */
-    public function discoverWirelessPower()
+    public function discoverWirelessPower(): array
     {
         // instant
-        return $this->discoverInstantRadio('power', 'aiRadioTransmitPower', 'Radio %s: Tx Power');
+        return $this->discoverInstantRadio(WirelessSensorType::Power, 'aiRadioTransmitPower', 'Radio %s: Tx Power');
     }
 
-    protected function decodeChannel($channel)
+    protected function decodeChannel($channel): int
     {
         return Number::cast($channel) & 255; // mask off the channel width information
     }
 
-    private function discoverInstantRadio($type, $oid, $desc = 'Radio %s')
+    /**
+     * @return WirelessSensor[]
+     */
+    private function discoverInstantRadio(WirelessSensorType $type, string $oid, string $desc = 'Radio %s'): array
     {
         $data = SnmpQuery::numeric()->walk("AI-AP-MIB::$oid")->groupByIndex(1); // group by radio index
 
@@ -176,7 +177,7 @@ class Arubaos extends OS implements
             $value = reset($entry);
             $oid = key($entry);
 
-            if ($type == 'frequency') {
+            if ($type === WirelessSensorType::Frequency) {
                 $value = WirelessSensor::channelToFrequency($this->decodeChannel($value));
             }
 
@@ -200,10 +201,10 @@ class Arubaos extends OS implements
      *
      * @return array Sensors
      */
-    public function discoverWirelessUtilization()
+    public function discoverWirelessUtilization(): array
     {
         // instant
-        return $this->discoverInstantRadio('utilization', 'aiRadioUtilization64');
+        return $this->discoverInstantRadio(WirelessSensorType::Utilization, 'aiRadioUtilization64');
     }
 
     /**
@@ -213,8 +214,21 @@ class Arubaos extends OS implements
      * @param  array  $sensors  Array of sensors needed to be polled
      * @return array of polled data
      */
-    public function pollWirelessFrequency(array $sensors)
+    public function pollWirelessFrequency(array $sensors): array
     {
         return $this->pollWirelessChannelAsFrequency($sensors, $this->decodeChannel(...));
+    }
+
+    /**
+     * Bridge ports may only be reported in the context of the VLAN the MAC address is in.
+     * Unknown bridge ports are not ifIndexes.
+     */
+    protected function fdbPortId(int|string $bridgePort, int|string $vlan): ?int
+    {
+        // VLAN 0 means the table has no VLANs, so there is no context to walk
+        $vlanContext = $vlan ? (string) $vlan : '';
+        $ifIndex = $this->bridgePortIfIndexes($vlanContext)[$bridgePort] ?? $this->bridgePortIfIndexes()[$bridgePort] ?? null;
+
+        return PortCache::getIdFromIfIndex($ifIndex, $this->getDeviceId()) ?? 0;
     }
 }

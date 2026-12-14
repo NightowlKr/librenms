@@ -27,6 +27,7 @@
 namespace LibreNMS\OS;
 
 use LibreNMS\Device\WirelessSensor;
+use LibreNMS\Enum\WirelessSensorType;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessClientsDiscovery;
 use LibreNMS\OS;
 
@@ -36,9 +37,9 @@ class Deliberant extends OS implements WirelessClientsDiscovery
      * Discover wireless client counts. Type is clients.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessClients()
+    public function discoverWirelessClients(): array
     {
         $device = $this->getDeviceArray();
         $clients_data = snmpwalk_cache_oid($device, 'dlbDot11IfAssocNodeCount', [], 'DLB-802DOT11-EXT-MIB');
@@ -46,7 +47,7 @@ class Deliberant extends OS implements WirelessClientsDiscovery
         $sensors = [];
         foreach ($clients_data as $index => $entry) {
             $sensors[] = new WirelessSensor(
-                'clients',
+                WirelessSensorType::Clients,
                 $device['device_id'],
                 '.1.3.6.1.4.1.32761.3.5.1.2.1.1.16.' . $index,
                 'deliberant',

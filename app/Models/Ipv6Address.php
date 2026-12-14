@@ -27,12 +27,16 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use LibreNMS\Interfaces\Models\Keyable;
 
 class Ipv6Address extends PortRelatedModel implements Keyable
 {
+    use HasFactory;
+
     public $timestamps = false;
     protected $primaryKey = 'ipv6_address_id';
     protected $fillable = [
@@ -62,6 +66,18 @@ class Ipv6Address extends PortRelatedModel implements Keyable
     public function deviceViaPort(): HasOneThrough
     {
         return $this->hasOneThrough(Device::class, Port::class, 'port_id', 'device_id', 'port_id', 'device_id');
+    }
+
+    /**
+     * Addresses on ports the user can reach, see applyAccessRule().
+     *
+     * @param  Builder<Ipv6Address>  $query
+     * @return Builder<Ipv6Address>
+     */
+    protected function scopeHasAccess(Builder $query, User $user): Builder
+    {
+        return $this->applyAccessRule($query, $user, fn (Builder $query): Builder => \Permissions::canAccessAllPorts($user) ? $query : $query
+            ->whereIn($this->qualifyColumn('port_id'), Port::query()->reachableBy($user)->select('ports.port_id')));
     }
 
     public function getCompositeKey(): string

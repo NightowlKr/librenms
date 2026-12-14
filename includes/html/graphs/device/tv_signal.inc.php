@@ -1,7 +1,7 @@
 <?php
 
-$class = 'tv_signal';
-$unit = 'dBmV';
-$unit_long = 'dBmV';
+declare(strict_types=1);
+
+$class = LibreNMS\Enum\SensorType::TvSignal;
 
 require 'includes/html/graphs/device/sensor.inc.php';

@@ -18,19 +18,23 @@
 namespace LibreNMS\OS;
 
 use LibreNMS\Device\WirelessSensor;
+use LibreNMS\Enum\WirelessSensorType;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessApCountDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessClientsDiscovery;
 use LibreNMS\OS\Shared\Zyxel;
 
 class Zyxelwlc extends Zyxel implements WirelessApCountDiscovery, WirelessClientsDiscovery
 {
+    /**
+     * @return WirelessSensor[]
+     */
     public function discoverWirelessClients()
     {
         $oid = '.1.3.6.1.4.1.890.1.15.3.3.1.4.0'; //    ZYXEL-ES-CAPWAP::capwapTotalStation
         $total_station = (int) snmp_get($this->getDeviceArray(), '.1.3.6.1.4.1.890.1.15.3.3.1.4.0', '-Ovq'); //    ZYXEL-ES-CAPWAP::capwapTotalStation
 
         $sensors[] = new WirelessSensor(
-            'clients',
+            WirelessSensorType::Clients,
             $this->getDeviceId(),
             $oid,
             'zyxelwlc',
@@ -42,7 +46,10 @@ class Zyxelwlc extends Zyxel implements WirelessApCountDiscovery, WirelessClient
         return $sensors;
     }
 
-    public function discoverWirelessApCount()
+    /**
+     * @return WirelessSensor[]
+     */
+    public function discoverWirelessApCount(): array
     {
         $oid = '.1.3.6.1.4.1.890.1.15.3.3.1.1.0'; //  ZYXEL-ES-CAPWAP::capwapOnlineAP
         $number_ap = (int) snmp_get($this->getDeviceArray(), '.11.3.6.1.4.1.890.1.15.3.3.1.1.0', '-Ovq'); // ZYXEL-ES-CAPWAP::capwapOnlineAP
@@ -59,7 +66,7 @@ class Zyxelwlc extends Zyxel implements WirelessApCountDiscovery, WirelessClient
 
         return [
             new WirelessSensor(
-                'ap-count',
+                WirelessSensorType::ApCount,
                 $this->getDeviceId(),
                 $oid,
                 'zyxelwlc',

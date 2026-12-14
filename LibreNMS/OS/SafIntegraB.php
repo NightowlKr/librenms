@@ -27,6 +27,7 @@
 namespace LibreNMS\OS;
 
 use LibreNMS\Device\WirelessSensor;
+use LibreNMS\Enum\WirelessSensorType;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessFrequencyDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessMseDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessPowerDiscovery;
@@ -45,14 +46,14 @@ class SafIntegraB extends OS implements
      * Discover wireless frequency.  This is in MHz. Type is frequency.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessFrequency()
+    public function discoverWirelessFrequency(): array
     {
         return [
             // SAF-INTEGRAB-MIB::integraBradioTxFrequency
             new WirelessSensor(
-                'frequency',
+                WirelessSensorType::Frequency,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.7571.100.1.1.7.1.2.2.0',
                 'saf-integrab-tx',
@@ -64,7 +65,7 @@ class SafIntegraB extends OS implements
             ),
             // SAF-INTEGRAB-MIB::integraBradioRxFrequency
             new WirelessSensor(
-                'frequency',
+                WirelessSensorType::Frequency,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.7571.100.1.1.7.1.2.7.0',
                 'saf-integrab-rx',
@@ -81,14 +82,14 @@ class SafIntegraB extends OS implements
      * Discover wireless MSE. Mean square error value *10 in dB.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessMse()
+    public function discoverWirelessMse(): array
     {
         return [
             // SAF-INTEGRAB-MIB::integraBmodemMse
             new WirelessSensor(
-                'mse',
+                WirelessSensorType::Mse,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.7571.100.1.1.7.1.3.2.0',
                 'saf-integrab-modem',
@@ -105,14 +106,14 @@ class SafIntegraB extends OS implements
      * Discover wireless tx or rx power. This is in dBm. Type is power.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessPower()
+    public function discoverWirelessPower(): array
     {
         return [
             // SAF-INTEGRAB-MIB::integraBradioTxPower
             new WirelessSensor(
-                'power',
+                WirelessSensorType::Power,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.7571.100.1.1.7.1.2.1.0',
                 'saf-integrab-tx',
@@ -121,7 +122,7 @@ class SafIntegraB extends OS implements
             ),
             // SAF-INTEGRAB-MIB::integraBradioRxLevel
             new WirelessSensor(
-                'power',
+                WirelessSensorType::Power,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.7571.100.1.1.7.1.2.3.0',
                 'saf-integrab-rx-level',
@@ -135,14 +136,14 @@ class SafIntegraB extends OS implements
      * Discover wireless rate. This is in bps. Type is rate.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessRate()
+    public function discoverWirelessRate(): array
     {
         return [
             // SAF-INTEGRAB-MIB::integraBmodemRxCapacity
             new WirelessSensor(
-                'rate',
+                WirelessSensorType::Rate,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.7571.100.1.1.7.1.3.10.0',
                 'saf-integrab-rx',
@@ -153,7 +154,7 @@ class SafIntegraB extends OS implements
             ),
             // SAF-INTEGRAB-MIB::integraBmodemTxCapacity
             new WirelessSensor(
-                'rate',
+                WirelessSensorType::Rate,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.7571.100.1.1.7.1.3.11.0',
                 'saf-integrab-tx',
@@ -169,14 +170,14 @@ class SafIntegraB extends OS implements
      * Discover wireless quality.  This is a percent. Type is quality.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessQuality()
+    public function discoverWirelessQuality(): array
     {
         return [
             // SAF-INTEGRAB-MIB::integraBmodemSignalQuality
             new WirelessSensor(
-                'quality',
+                WirelessSensorType::Quality,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.7571.100.1.1.7.1.3.14.0',
                 'saf-integrab-quality',
