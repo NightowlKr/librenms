@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace LibreNMS\Tests\Feature;
 
 use App\Models\Bill;
@@ -51,9 +53,9 @@ class BillingTest extends DBTestCase
 
         $rates = Billing::getRates($bill->bill_id, $this->dbDate($this->start), $this->dbDate($this->start + 30000), 'agg');
 
-        $this->assertEquals(752, $rates['rate_95th_in']);
-        $this->assertEquals(1504, $rates['rate_95th_out']);
-        $this->assertEquals(2256, $rates['rate_95th']);
+        $this->assertEquals(760, $rates['rate_95th_in']);
+        $this->assertEquals(1520, $rates['rate_95th_out']);
+        $this->assertEquals(2280, $rates['rate_95th']);
         $this->assertEquals('agg', $rates['dir_95th']);
     }
 

@@ -37,6 +37,7 @@ use Illuminate\Support\Facades\Log;
 use LibreNMS\Enum\PollingMethodType;
 use LibreNMS\Enum\SensorType;
 use LibreNMS\Enum\Severity;
+use LibreNMS\Exceptions\IpmiConnectionFailed;
 use LibreNMS\Exceptions\SnmpConnectionException;
 use LibreNMS\Interfaces\Data\WriteInterface;
 use LibreNMS\Interfaces\Discovery\SensorsDiscovery;
@@ -81,9 +82,10 @@ class Sensors implements Module, RemovesMethodData, SupportsSubmodules
     }
 
     /**
-     * Each available method replaces its sensors, the sensors of a method that is not available are kept.
+     * Each available method replaces its sensors of the selected classes, the sensors of a method that is not available are kept.
      * IPMI and the unix agent report no sensors when their tool is not responding, their sensors are kept then too,
-     * as are SNMP sensors when the device did not answer.
+     * as are the sensors of a method that throws because the device did not answer.
+     * The OS keeps the sensors of an SNMP source that throws, see OS::discoverSensors().
      */
     public function discover(OS $os): void
     {
@@ -100,23 +102,21 @@ class Sensors implements Module, RemovesMethodData, SupportsSubmodules
 
             Log::info($method->label() . ':');
             try {
-                $discovered = $source->discoverSensors();
-            } catch (SnmpConnectionException $e) {
+                $reported = $source->discoverSensors($types);
+            } catch (SnmpConnectionException|IpmiConnectionFailed $e) {
                 Log::warning('Device did not answer, ' . $method->label() . ' sensors were not updated: ' . $e->getMessage());
 
                 continue;
             }
 
-            if ($discovered->isEmpty() && $method !== PollingMethodType::Snmp) {
+            if ($reported->isEmpty() && $method !== PollingMethodType::Snmp) {
                 Log::info('No sensors reported, keeping the existing sensors');
                 continue;
             }
 
             $pollerType = self::pollerType($method);
-            foreach ($discovered as $sensor) {
-                if (in_array($sensor->sensor_class, $classes)) {
-                    $collector->discover($sensor->setAttribute('poller_type', $pollerType));
-                }
+            foreach ($reported->whereIn('sensor_class', $classes) as $sensor) {
+                $collector->discover($sensor->setAttribute('poller_type', $pollerType));
             }
 
             foreach ($types as $type) {
@@ -217,7 +217,7 @@ class Sensors implements Module, RemovesMethodData, SupportsSubmodules
 
         return array_filter([
             'sensors' => $sensors->values()->all(),
-            'state_indexes' => $states->map(fn ($state) => (array) $state)->values()->all(),
+            'state_indexes' => $states->map(fn ($state): array => (array) $state)->values()->all(),
         ]);
     }
 
@@ -277,7 +277,7 @@ class Sensors implements Module, RemovesMethodData, SupportsSubmodules
     private function convertValue(Sensor $sensor, mixed $raw): int|float|string|null
     {
         if ($sensor->sensor_class == 'state' && ! is_numeric($raw)) {
-            $state = $sensor->translations->first(fn (StateTranslation $state) => strcasecmp((string) $state->state_descr, (string) $raw) == 0);
+            $state = $sensor->translations->first(fn (StateTranslation $state): bool => strcasecmp((string) $state->state_descr, (string) $raw) == 0);
             $raw = $state === null ? $raw : $state->state_value;
         }
 
@@ -323,7 +323,7 @@ class Sensors implements Module, RemovesMethodData, SupportsSubmodules
 
     private function logStateChange(Sensor $sensor, int|float|string|null $value, int|float|string|null $previous): void
     {
-        $describe = fn ($state) => ($sensor->translations->firstWhere('state_value', $state)->state_descr ?? '#unamed state#') . " ($state)";
+        $describe = fn ($state): string => ($sensor->translations->firstWhere('state_value', $state)->state_descr ?? '#unamed state#') . " ($state)";
         $class = $sensor->classDescr();
 
         Eventlog::log("$class sensor $sensor->sensor_descr has changed from {$describe($previous)} to {$describe($value)}", $sensor->device_id, $class, Severity::Notice, $sensor->sensor_id);

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace LibreNMS\Tests\Feature\Graphing;
 
 use App\Data\Graphing\DataSeries;
@@ -95,6 +97,20 @@ class RrdGraphRenderingTest extends TestCase
         $graph = (new GraphFactory)->graphFor(new GraphParameters([
             'type' => 'port_bits', 'id' => $port->port_id, 'graph_type' => 'png',
             'previous' => $previous ? 'yes' : 'no', 'port_speed_zoom' => $speedZoom, 'to' => time() + 3600,
+        ]));
+
+        $this->assertStringStartsWith(self::PNG_HEADER, $graph->render()->data);
+    }
+
+    public function test_it_draws_the_traffic_of_ports_of_several_devices(): void
+    {
+        $ports = Port::factory()->count(2)->for(Device::factory())->create()->push(Port::factory()->for(Device::factory())->create());
+        foreach ($ports as $port) {
+            $this->createRrd($port->device, "port-id$port->port_id.rrd", ['INOCTETS', 'OUTOCTETS']);
+        }
+
+        $graph = (new GraphFactory)->graphFor(new GraphParameters([
+            'type' => 'multiport_bits', 'id' => $ports->pluck('port_id')->implode(','), 'graph_type' => 'png', 'previous' => 'yes',
         ]));
 
         $this->assertStringStartsWith(self::PNG_HEADER, $graph->render()->data);

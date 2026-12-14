@@ -13,6 +13,7 @@ use App\Http\Controllers\AlertTemplateController;
 use App\Http\Controllers\AlertTransportController;
 use App\Http\Controllers\AlertTransportGroupController;
 use App\Http\Controllers\ApiAccessController;
+use App\Http\Controllers\ApiV1SpecificationController;
 use App\Http\Controllers\AppsController;
 use App\Http\Controllers\Auth;
 use App\Http\Controllers\Auth\SocialiteController;
@@ -29,6 +30,7 @@ use App\Http\Controllers\DevicesController;
 use App\Http\Controllers\FaultsController;
 use App\Http\Controllers\FirstRunController;
 use App\Http\Controllers\GraphController;
+use App\Http\Controllers\GraphAnnotationsController;
 use App\Http\Controllers\GraphDataController;
 use App\Http\Controllers\GraphsPageController;
 use App\Http\Controllers\Install;
@@ -87,6 +89,7 @@ use App\Http\Controllers\WidgetSettingsController;
 use App\Http\Controllers\WirelessSensorController;
 use App\Http\Controllers\ZiggyRoutesController;
 use App\Http\Middleware\AuthenticateGraph;
+use App\Http\Middleware\EnsureApiV1Enabled;
 use Illuminate\Support\Facades\Auth as AuthFacade;
 use Illuminate\Support\Facades\Route;
 
@@ -141,6 +144,7 @@ Route::middleware(['auth'])->group(function (): void {
     Route::get('device-dependencies', [DeviceDependencyController::class, 'index'])->name('device-dependencies.index');
     Route::post('device-groups/{device_group}/rediscover', [DeviceGroupController::class, 'rediscover'])->name('device-groups.rediscover');
     Route::get('graph-data', GraphDataController::class)->name('graph.data');
+    Route::get('graph-annotations', GraphAnnotationsController::class)->name('graph.annotations');
     Route::get('graphs/{path?}', GraphsPageController::class)->where('path', '.*')->name('graphs');
     Route::any('inventory', App\Http\Controllers\InventoryController::class)->middleware('saved-filter:inventory')->name('inventory');
     Route::get('inventory/purge', [App\Http\Controllers\InventoryController::class, 'purge'])->name('inventory.purge');
@@ -235,6 +239,11 @@ Route::middleware(['auth'])->group(function (): void {
         Route::patch('api-access/{id}', [ApiAccessController::class, 'update'])->name('api-access.update')->whereNumber('id');
         Route::post('api-access/{id}/reset', [ApiAccessController::class, 'reset'])->name('api-access.reset')->whereNumber('id');
         Route::delete('api-access/{id}', [ApiAccessController::class, 'destroy'])->name('api-access.destroy')->whereNumber('id');
+
+        Route::prefix('api-docs/v1')->name('api-docs.v1.')->middleware(EnsureApiV1Enabled::class)->group(function (): void {
+            Route::view('/', 'api-docs.v1')->name('index');
+            Route::get('openapi.json', ApiV1SpecificationController::class)->name('specification');
+        });
     });
     Route::resource('users', UserController::class);
     Route::prefix('users/{user}/permissions')->name('users.permissions.')->group(function (): void {
@@ -594,6 +603,7 @@ Route::middleware(['auth'])->group(function (): void {
             Route::post('graylog', Table\GraylogController::class)->name('table.graylog');
             Route::post('inventory', Table\InventoryController::class)->name('table.inventory');
             Route::get('inventory/export', [Table\InventoryController::class, 'export'])->name('table.inventory.export');
+            Route::post('ipv6-nd', Table\Ipv6NdTableController::class)->name('table.ipv6-nd');
             Route::post('location', Table\LocationController::class)->name('table.location');
             Route::get('location/export', [Table\LocationController::class, 'export'])->name('table.location.export');
             Route::post('mempools', Table\MempoolsController::class)->name('table.mempools');

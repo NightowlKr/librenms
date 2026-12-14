@@ -17,7 +17,7 @@ use App\Data\Graphing\GraphParameters;
 use App\Facades\DeviceCache;
 use App\Facades\LibrenmsConfig;
 use App\Graphs\GraphFactory;
-use App\Http\Resources\Device as DeviceResource;
+use App\Http\Resources\Api\V0\DeviceResource as DeviceResource;
 use App\Models\Alert;
 use App\Models\AlertFault;
 use App\Models\AlertLog;
@@ -855,7 +855,7 @@ function get_graph_by_portgroup(Request $request)
     }
 
     return api_get_graph($request, [
-        'type' => 'multiport_bits_separate',
+        'type' => 'multiport_bits',
         'id' => $if_list,
     ]);
 }
@@ -1026,7 +1026,7 @@ function list_available_health_graphs(Illuminate\Http\Request $request)
                 ->where('sensor_deleted', 0)
                 ->distinct()
                 ->pluck('sensor_class')
-                ->map(fn ($sensor_class) => ['desc' => ucfirst((string) $sensor_class), 'name' => 'device_' . $sensor_class])
+                ->map(fn ($sensor_class): array => ['desc' => ucfirst((string) $sensor_class), 'name' => 'device_' . $sensor_class])
                 ->all();
 
             $extraTypes = [
@@ -1052,7 +1052,7 @@ function list_available_health_graphs(Illuminate\Http\Request $request)
 
         $graphs = $sensor_id
             ? $query->where($id_field, $sensor_id)->get()->toArray()
-            : $query->get()->map(fn ($graph) => ['sensor_id' => $graph->{$id_field}, 'desc' => $graph->{$descr_field}])->all();
+            : $query->get()->map(fn ($graph): array => ['sensor_id' => $graph->{$id_field}, 'desc' => $graph->{$descr_field}])->all();
 
         return api_success($graphs, 'graphs');
     });
@@ -1499,8 +1499,6 @@ function add_edit_alert_template(Illuminate\Http\Request $request)
 
         return api_error(400, $message);
     }
-
-    $template_newid = 0;
     $create = true;
 
     $name = strip_tags((string) $vars['name']);
@@ -1651,7 +1649,7 @@ function api_default_transport_targets(): array
 {
     $single = \App\Models\AlertTransport::where('is_default', true)
         ->pluck('transport_id')
-        ->map(static fn ($id) => (int) $id)
+        ->map(static fn ($id): int => (int) $id)
         ->all();
 
     return [$single, []];
@@ -1849,7 +1847,7 @@ function add_edit_rule(Illuminate\Http\Request $request)
         $legacyIntervalSec = Time::durationToSeconds((string) ($data['interval'] ?? 0));
         $legacyMute = filter_var($data['mute'] ?? false, FILTER_VALIDATE_BOOLEAN);
         [$defaultSingles, $defaultGroups] = api_default_transport_targets();
-        $legacyTransports = array_map(static fn ($id) => (string) $id, $defaultSingles);
+        $legacyTransports = array_map(static fn ($id): string => (string) $id, $defaultSingles);
         foreach ($defaultGroups as $gid) {
             $legacyTransports[] = 'g' . $gid;
         }
@@ -2160,7 +2158,7 @@ function list_oxidized(Illuminate\Http\Request $request)
 {
     $return = [];
     $devices = Device::query()
-        ->with('attribs')
+        ->with(['attribs', 'location'])
         ->where('disabled', 0)
         ->hasAccess($request->user())
         ->when($request->route('hostname'), fn ($query, $hostname) => $query->where('hostname', $hostname))
@@ -2200,7 +2198,7 @@ function list_oxidized(Illuminate\Http\Request $request)
                 if ($field_type == 'sysname') {
                     $value = $device->sysName; // fix typo in previous code forcing users to use sysname instead of sysName
                 } elseif ($field_type == 'location') {
-                    $value = $device->location->location;
+                    $value = $device->location?->location;
                 } else {
                     $value = $device->$field_type;
                 }

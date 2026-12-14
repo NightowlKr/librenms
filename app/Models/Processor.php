@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use LibreNMS\Interfaces\Models\HasMetrics;
 use LibreNMS\Interfaces\Models\Keyable;
 use LibreNMS\Util\Number;
+use LibreNMS\Util\Rewrite;
 
 /**
  * @property int $hrDeviceIndex
@@ -60,7 +61,7 @@ class Processor extends DeviceRelatedModel implements HasMetrics, Keyable
     protected function hrDeviceIndex(): Attribute
     {
         return Attribute::make(
-            set: fn ($value) => (int) $value,
+            set: fn ($value): int => (int) $value,
         );
     }
 
@@ -78,14 +79,14 @@ class Processor extends DeviceRelatedModel implements HasMetrics, Keyable
     protected function processorOid(): Attribute
     {
         return Attribute::make(
-            set: fn (?string $value) => $value === null ? null : '.' . ltrim($value, '.'),
+            set: fn (?string $value): ?string => $value === null ? null : '.' . ltrim($value, '.'),
         );
     }
 
     protected function processorType(): Attribute
     {
         return Attribute::make(
-            set: fn (?string $value) => substr((string) $value, 0, 16),
+            set: fn (?string $value): string => substr((string) $value, 0, 16),
         );
     }
 
@@ -113,9 +114,7 @@ class Processor extends DeviceRelatedModel implements HasMetrics, Keyable
      */
     public function getFormattedDescription(): string
     {
-        $descr = str_replace(['GenuineIntel:', 'AuthenticAMD:', 'Intel(R)', 'CPU', '(R)', '(tm)'], '', $this->processor_descr);
-
-        return trim(preg_replace('/ {2,}/', ' ', $descr));
+        return Rewrite::processorDescr($this->processor_descr);
     }
 
     public function getCompositeKey(): string
