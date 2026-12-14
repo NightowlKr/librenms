@@ -7,7 +7,9 @@ use App\Models\Device;
 use App\Models\Poller;
 use App\Models\PollerCluster;
 use App\Models\PollerGroup;
+use App\View\SettingPresenter;
 use Carbon\Carbon;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
@@ -20,7 +22,7 @@ class PollerController extends Controller
         $this->rrdstep = LibrenmsConfig::get('rrd.step');
     }
 
-    public function logTab(Request $request)
+    public function logTab(Request $request): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
     {
         $this->authorize('viewAny', PollerCluster::class);
 
@@ -30,7 +32,7 @@ class PollerController extends Controller
         ]);
     }
 
-    public function groupsTab()
+    public function groupsTab(): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
     {
         $this->authorize('viewAny', PollerGroup::class);
 
@@ -42,7 +44,7 @@ class PollerController extends Controller
         ]);
     }
 
-    public function pollerTab()
+    public function pollerTab(): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
     {
         $this->authorize('viewAny', PollerCluster::class);
 
@@ -53,9 +55,9 @@ class PollerController extends Controller
         ]);
     }
 
-    public function settingsTab()
+    public function settingsTab(): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
     {
-        $this->authorize('update', PollerCluster::class);
+        $this->authorize('poller.update');
         $pollerClusters = PollerCluster::all()->keyBy('id');
 
         return view('poller.settings', [
@@ -65,7 +67,7 @@ class PollerController extends Controller
         ]);
     }
 
-    public function performanceTab()
+    public function performanceTab(): \Illuminate\Contracts\View\Factory|\Illuminate\Contracts\View\View
     {
         $this->authorize('viewAny', PollerCluster::class);
 
@@ -92,11 +94,12 @@ class PollerController extends Controller
         return PollerCluster::with('stats')->orderBy('poller_name')->get()->map(fn ($poller) => $this->pollerStatus($poller, $poller->last_report));
     }
 
-    private function checkTimeSinceLastPoll($seconds)
+    private function checkTimeSinceLastPoll(int $seconds): string
     {
         if ($seconds >= $this->rrdstep) {
             return 'danger';
-        } elseif ($seconds >= ($this->rrdstep * 0.95)) {
+        }
+        if ($seconds >= ($this->rrdstep * 0.95)) {
             return 'warning';
         }
 
@@ -110,6 +113,55 @@ class PollerController extends Controller
     {
         $groups = PollerGroup::list();
 
-        return $pollers->map->configDefinition($groups);
+        return $pollers->map(fn (PollerCluster $poller): array => array_map(
+            fn (array $setting): array => SettingPresenter::present($setting, 'poller.settings'),
+            $poller->configDefinition($groups)
+        ));
+    }
+
+    /**
+     * Remove the specified poller from storage.
+     */
+    public function destroy(Poller $poller): JsonResponse
+    {
+        $this->authorize('delete', $poller);
+
+        $id = $poller->id;
+        $poller_name = e($poller->poller_name);
+
+        if ($poller->delete()) {
+            return response()->json([
+                'status' => 0,
+                'message' => "Poller: <i>$poller_name ($id), has been deleted.</i>",
+            ]);
+        }
+
+        return response()->json([
+            'status' => 1,
+            'message' => "Poller: <i>$poller_name ($id), has NOT been deleted.</i>",
+        ]);
+    }
+
+    /**
+     * Remove the specified poller cluster node from storage.
+     */
+    public function destroyCluster(PollerCluster $pollerCluster): JsonResponse
+    {
+        $this->authorize('delete', $pollerCluster);
+
+        $id = $pollerCluster->id;
+        $poller_name = e($pollerCluster->poller_name);
+
+        if ($pollerCluster->stats()->delete() !== false && $pollerCluster->delete()) {
+            return response()->json([
+                'status' => 0,
+                'message' => "Poller: <i>$poller_name ($id), has been deleted.</i>",
+            ]);
+        }
+
+        return response()->json([
+            'status' => 1,
+            'message' => "Poller: <i>$poller_name ($id), has NOT been deleted.</i>",
+        ]);
     }
 }

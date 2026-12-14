@@ -11,8 +11,6 @@ class ServiceTemplatePolicy
 
     /**
      * Determine whether the user can view any service templates.
-     *
-     * @param  User  $user
      */
     public function viewAny(User $user): bool
     {
@@ -24,9 +22,6 @@ class ServiceTemplatePolicy
 
     /**
      * Determine whether the user can view the service template.
-     *
-     * @param  User  $user
-     * @param  ServiceTemplate  $template
      */
     public function view(User $user, ServiceTemplate $template): bool
     {
@@ -35,8 +30,6 @@ class ServiceTemplatePolicy
 
     /**
      * Determine whether the user can create service templates.
-     *
-     * @param  User  $user
      */
     public function create(User $user): bool
     {
@@ -45,20 +38,14 @@ class ServiceTemplatePolicy
 
     /**
      * Determine whether the user can update the service template.
-     *
-     * @param  User  $user
-     * @param  ServiceTemplate  $template
      */
-    public function update(User $user, ServiceTemplate $template): bool
+    public function update(User $user, ?ServiceTemplate $template = null): bool
     {
         return $this->hasGlobalPermission($user, 'update');
     }
 
     /**
      * Determine whether the user can delete the service template.
-     *
-     * @param  User  $user
-     * @param  ServiceTemplate  $template
      */
     public function delete(User $user, ServiceTemplate $template): bool
     {
