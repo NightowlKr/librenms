@@ -19450,6 +19450,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19469,6 +19470,7 @@
                     "entPhysicalContainedIn": 1000,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19488,6 +19490,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19507,6 +19510,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19526,6 +19530,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 2,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19545,6 +19550,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 3,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19564,6 +19570,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 4,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19583,6 +19590,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 5,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19602,6 +19610,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 6,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19621,6 +19630,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 7,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19640,6 +19650,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 8,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19659,6 +19670,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 9,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19678,6 +19690,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 10,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19697,6 +19710,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 11,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19716,6 +19730,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 12,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19735,6 +19750,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 13,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19754,6 +19770,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 14,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19773,6 +19790,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 15,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19792,6 +19810,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 16,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -19811,6 +19830,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 17,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 1
                 },
                 {
@@ -19830,6 +19850,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 18,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2
                 },
                 {
@@ -19849,6 +19870,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 19,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 3
                 },
                 {
@@ -19868,6 +19890,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 20,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 4
                 },
                 {
@@ -19887,6 +19910,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 21,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 5
                 },
                 {
@@ -19906,6 +19930,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 22,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 6
                 },
                 {
@@ -19925,6 +19950,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 23,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 7
                 },
                 {
@@ -19944,6 +19970,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 24,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 8
                 },
                 {
@@ -19963,6 +19990,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 25,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 9
                 },
                 {
@@ -19982,6 +20010,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 26,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 10
                 },
                 {
@@ -20001,6 +20030,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 27,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 11
                 },
                 {
@@ -20020,6 +20050,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 28,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 12
                 },
                 {
@@ -20039,6 +20070,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 29,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 13
                 },
                 {
@@ -20058,6 +20090,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 30,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 14
                 },
                 {
@@ -20077,6 +20110,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 31,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 15
                 },
                 {
@@ -20096,6 +20130,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 32,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 16
                 },
                 {
@@ -20115,6 +20150,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 33,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 17
                 },
                 {
@@ -20134,6 +20170,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 34,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 18
                 },
                 {
@@ -20153,6 +20190,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 35,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 19
                 },
                 {
@@ -20172,6 +20210,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 36,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 20
                 },
                 {
@@ -20191,6 +20230,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 37,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 21
                 },
                 {
@@ -20210,6 +20250,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 38,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 22
                 },
                 {
@@ -20229,6 +20270,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 39,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 23
                 },
                 {
@@ -20248,6 +20290,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 40,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 24
                 },
                 {
@@ -20267,6 +20310,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 41,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 25
                 },
                 {
@@ -20286,6 +20330,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 42,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 26
                 },
                 {
@@ -20305,6 +20350,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 43,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 27
                 },
                 {
@@ -20324,6 +20370,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 44,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 28
                 },
                 {
@@ -20343,6 +20390,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 45,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 29
                 },
                 {
@@ -20362,6 +20410,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 46,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 30
                 },
                 {
@@ -20381,6 +20430,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 47,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 31
                 },
                 {
@@ -20400,6 +20450,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 48,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 32
                 },
                 {
@@ -20419,6 +20470,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 49,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 33
                 },
                 {
@@ -20438,6 +20490,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 50,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 34
                 },
                 {
@@ -20457,6 +20510,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 51,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 35
                 },
                 {
@@ -20476,6 +20530,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 52,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 36
                 },
                 {
@@ -20495,6 +20550,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 53,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 37
                 },
                 {
@@ -20514,6 +20570,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 54,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 38
                 },
                 {
@@ -20533,6 +20590,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 55,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 39
                 },
                 {
@@ -20552,6 +20610,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 56,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 40
                 },
                 {
@@ -20571,6 +20630,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 57,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 41
                 },
                 {
@@ -20590,6 +20650,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 58,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 42
                 },
                 {
@@ -20609,6 +20670,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 59,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 43
                 },
                 {
@@ -20628,6 +20690,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 60,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 44
                 },
                 {
@@ -20647,6 +20710,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 61,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 45
                 },
                 {
@@ -20666,6 +20730,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 62,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 46
                 },
                 {
@@ -20685,6 +20750,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 63,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 47
                 },
                 {
@@ -20704,6 +20770,7 @@
                     "entPhysicalContainedIn": 1001,
                     "entPhysicalParentRelPos": 64,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 48
                 }
             ]
@@ -20714,7 +20781,6 @@
         "discovery": {
             "processors": [
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.0",
                     "processor_index": "0",
@@ -20725,7 +20791,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.1",
                     "processor_index": "1",
@@ -20736,7 +20801,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.2",
                     "processor_index": "2",
@@ -20747,7 +20811,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.3",
                     "processor_index": "3",
@@ -20758,7 +20821,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.4",
                     "processor_index": "4",
@@ -20769,7 +20831,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.5",
                     "processor_index": "5",
@@ -20780,7 +20841,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.6",
                     "processor_index": "6",
@@ -20791,7 +20851,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.7",
                     "processor_index": "7",
@@ -20802,7 +20861,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.8",
                     "processor_index": "8",
@@ -20813,7 +20871,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.9",
                     "processor_index": "9",
@@ -20824,7 +20881,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.10",
                     "processor_index": "10",
@@ -20835,7 +20891,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.11",
                     "processor_index": "11",
@@ -20846,7 +20901,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.12",
                     "processor_index": "12",
@@ -20857,7 +20911,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.13",
                     "processor_index": "13",
@@ -20868,7 +20921,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.14",
                     "processor_index": "14",
@@ -20879,7 +20931,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.15",
                     "processor_index": "15",
@@ -20890,7 +20941,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.16",
                     "processor_index": "16",
@@ -20901,7 +20951,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.17",
                     "processor_index": "17",
@@ -20912,7 +20961,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.18",
                     "processor_index": "18",
@@ -20923,7 +20971,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.19",
                     "processor_index": "19",
@@ -20934,7 +20981,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.20",
                     "processor_index": "20",
@@ -20945,7 +20991,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.21",
                     "processor_index": "21",
@@ -20956,7 +21001,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.22",
                     "processor_index": "22",
@@ -20967,7 +21011,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.23",
                     "processor_index": "23",
@@ -20978,7 +21021,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.24",
                     "processor_index": "24",
@@ -20989,7 +21031,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.25",
                     "processor_index": "25",
@@ -21000,7 +21041,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.26",
                     "processor_index": "26",
@@ -21011,7 +21051,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.27",
                     "processor_index": "27",
@@ -21022,7 +21061,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.28",
                     "processor_index": "28",
@@ -21033,7 +21071,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.29",
                     "processor_index": "29",
@@ -21044,7 +21081,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.30",
                     "processor_index": "30",
@@ -21055,7 +21091,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.13.1.3.31",
                     "processor_index": "31",
@@ -21126,8 +21161,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.14823.2.2.1.2.1.10.0",
                     "sensor_index": "0",
                     "sensor_type": "arubaos",
+                    "sensor_source": "yaml",
                     "sensor_descr": "CPU temperature C",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 58,
@@ -21342,6 +21379,202 @@
                     "entPhysicalIndex_measured": null,
                     "sensor_oids": "[\".1.3.6.1.4.1.14823.2.2.1.1.3.2.0\"]",
                     "rrd_type": "GAUGE"
+                }
+            ]
+        }
+    },
+    "fdb-table": {
+        "discovery": {
+            "ports_fdb": [
+                {
+                    "mac_address": "000c291c7f10",
+                    "vlan": 10,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "0025900b5fb0",
+                    "vlan": 10,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "002590369ce0",
+                    "vlan": 10,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c2904e3ca",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c2905cc35",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c2906ff68",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c291aa792",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c291c7f10",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c292701fa",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c292f862e",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c29358d6d",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c29470460",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c297fcaca",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c29a4ae66",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c29b36892",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c29d92d7d",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "00259005cbd2",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "0025900fe285",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "00259011ed7b",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "00259013bbae",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "002590299a50",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "0025905d1d26",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "00259070ad42",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "0025909667cf",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "002590de0270",
+                    "vlan": 20,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c291c7f10",
+                    "vlan": 30,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c292701f9",
+                    "vlan": 30,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c292f8638",
+                    "vlan": 30,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c29358d77",
+                    "vlan": 30,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c2975b363",
+                    "vlan": 30,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c297fcad4",
+                    "vlan": 30,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c29a4ae5c",
+                    "vlan": 30,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c29b17f6d",
+                    "vlan": 30,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "000c29d92d73",
+                    "vlan": 30,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "0025900fcb29",
+                    "vlan": 30,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "0025902e8c37",
+                    "vlan": 30,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "00259030699e",
+                    "vlan": 30,
+                    "ifIndex": null
+                },
+                {
+                    "mac_address": "002590625688",
+                    "vlan": 30,
+                    "ifIndex": null
                 }
             ]
         }

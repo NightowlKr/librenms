@@ -4034,7 +4034,6 @@
         "discovery": {
             "processors": [
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 196608,
                     "processor_oid": ".1.3.6.1.2.1.25.3.3.1.2.196608",
                     "processor_index": "196608",
@@ -4045,7 +4044,6 @@
                     "processor_perc_warn": 75
                 },
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 196609,
                     "processor_oid": ".1.3.6.1.2.1.25.3.3.1.2.196609",
                     "processor_index": "196609",
@@ -4196,8 +4194,10 @@
                     "sensor_oid": ".1.3.6.1.2.1.99.1.1.1.4.7201",
                     "sensor_index": "7201",
                     "sensor_type": "entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Power  For Power Supply 1/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -4221,8 +4221,10 @@
                     "sensor_oid": ".1.3.6.1.2.1.99.1.1.1.5.7201",
                     "sensor_index": "7201",
                     "sensor_type": "entPhySensorTable",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Power sensor for power supply 1/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -4246,8 +4248,10 @@
                     "sensor_oid": ".1.3.6.1.2.1.99.1.1.1.4.7001",
                     "sensor_index": "7001",
                     "sensor_type": "entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Temp",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 21.625,
@@ -4269,14 +4273,12 @@
                 {
                     "state_name": "entPhySensorTable",
                     "state_descr": "OK",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "entPhySensorTable",
                     "state_descr": "Not OK",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 2
                 }
@@ -4746,6 +4748,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": null
                 },
                 {
@@ -4765,6 +4768,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 6,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": null
                 },
                 {
@@ -4784,6 +4788,7 @@
                     "entPhysicalContainedIn": 13001,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": null
                 },
                 {
@@ -4803,6 +4808,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": null
                 },
                 {
@@ -4822,6 +4828,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 2,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": null
                 },
                 {
@@ -4841,6 +4848,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 1
                 },
                 {
@@ -4860,6 +4868,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 2,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 2
                 },
                 {
@@ -4879,6 +4888,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 3,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 3
                 },
                 {
@@ -4898,6 +4908,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 4,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 4
                 },
                 {
@@ -4917,6 +4928,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 5,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 5
                 },
                 {
@@ -4936,6 +4948,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 6,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 6
                 },
                 {
@@ -4955,6 +4968,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 7,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 7
                 },
                 {
@@ -4974,6 +4988,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 8,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 8
                 },
                 {
@@ -4993,6 +5008,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 9,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 9
                 },
                 {
@@ -5012,6 +5028,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 10,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 10
                 },
                 {
@@ -5031,6 +5048,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 11,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 11
                 },
                 {
@@ -5050,6 +5068,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 12,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 12
                 },
                 {
@@ -5069,6 +5088,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 13,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 13
                 },
                 {
@@ -5088,6 +5108,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 14,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 14
                 },
                 {
@@ -5107,6 +5128,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 15,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 15
                 },
                 {
@@ -5126,6 +5148,7 @@
                     "entPhysicalContainedIn": 12001,
                     "entPhysicalParentRelPos": 16,
                     "entPhysicalMfgName": "Aruba",
+                    "entPhysicalMfgDate": "",
                     "ifIndex": 16
                 }
             ]
@@ -5139,7 +5162,7 @@
                     "active": 1,
                     "protocol": "lldp",
                     "remote_hostname": "XXam01",
-                    "remote_port": "94:64:24:00:00:00 (946424000000)",
+                    "remote_port": "94:64:24:00:00:00",
                     "remote_platform": null,
                     "remote_version": "ArubaOS (MODEL: 635), Version Aruba IAP",
                     "ifAlias": "LINK - THam01",
@@ -5150,7 +5173,7 @@
                     "active": 1,
                     "protocol": "lldp",
                     "remote_hostname": "XXap01",
-                    "remote_port": "cc:88:c7:00:00:00 (cc88c7000000)",
+                    "remote_port": "cc:88:c7:00:00:00",
                     "remote_platform": null,
                     "remote_version": "ArubaOS (MODEL: 515), Version Aruba IAP",
                     "ifAlias": "LINK - THap01",
@@ -5161,7 +5184,7 @@
                     "active": 1,
                     "protocol": "lldp",
                     "remote_hostname": "XXgw01",
-                    "remote_port": "GE0/0/1 (204c03810000)",
+                    "remote_port": "GE0/0/1",
                     "remote_platform": null,
                     "remote_version": "Model:Aruba9004\nAruba Networks\nArubaOS Version 10.3.1.3 (build 85763 / label #85763) \nBuilt by jenkins@pr-hpn-cd-build10 on 2022-12-12 at 04:25:32 PST (gcc version 4.9.4)\n(c) Copyright 2022 Hewlett Packard Enterprise Development LP.",
                     "ifAlias": "LINK to Main Gateway (THgw01)",

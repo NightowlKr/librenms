@@ -3,6 +3,9 @@ text: 'Synology DSM'
 group: unix
 type: storage
 icon: synology
+sensors:
+    sources:
+        lm-sensors: true
 over:
     - { graph: device_processor, text: 'Processor Usage' }
     - { graph: device_mempool, text: 'Memory Usage' }
@@ -13,8 +16,7 @@ discovery:
     -
         sysDescr_regex: '/^Linux /'
         snmpget:
-            oid: systemStatus.0
-            mib: SYNOLOGY-SYSTEM-MIB
+            oid: SYNOLOGY-SYSTEM-MIB::systemStatus.0
             mib_dir: synology
             op: '!='
             value: false

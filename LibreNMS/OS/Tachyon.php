@@ -23,6 +23,7 @@
 namespace LibreNMS\OS;
 
 use LibreNMS\Device\WirelessSensor;
+use LibreNMS\Enum\WirelessSensorType;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessClientsDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessDistanceDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessFrequencyDiscovery;
@@ -31,6 +32,7 @@ use LibreNMS\Interfaces\Discovery\Sensors\WirelessRateDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessRssiDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessSnrDiscovery;
 use LibreNMS\OS;
+use SnmpQuery;
 
 class Tachyon extends OS implements
     WirelessClientsDiscovery,
@@ -43,14 +45,16 @@ class Tachyon extends OS implements
 {
     /**
      * Discover wireless clients.
+     *
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessClients()
+    public function discoverWirelessClients(): array
     {
         $sensors = [];
         $oid = '.1.3.6.1.4.1.57344.1.2.5.0';
 
         $sensors[] = new WirelessSensor(
-            'clients',
+            WirelessSensorType::Clients,
             $this->getDeviceId(),
             $oid,
             'tachyon-clients',
@@ -66,16 +70,18 @@ class Tachyon extends OS implements
 
     /**
      * Discover wireless frequency.
+     *
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessFrequency()
+    public function discoverWirelessFrequency(): array
     {
         $sensors = [];
-        $data = $this->getCacheTable('TACHYON-MIB::wirelessRadioTable');
+        $data = SnmpQuery::cache()->numericIndex()->walk('TACHYON-MIB::wirelessRadioTable')->valuesByIndex();
 
         foreach ($data as $index => $entry) {
-            if (! empty($entry['wirelessRadioFrequency'])) {
+            if (! empty($entry['TACHYON-MIB::wirelessRadioFrequency'])) {
                 $sensors[] = new WirelessSensor(
-                    'frequency',
+                    WirelessSensorType::Frequency,
                     $this->getDeviceId(),
                     ".1.3.6.1.4.1.57344.1.2.2.1.5.$index",
                     'tachyon-freq',
@@ -95,17 +101,17 @@ class Tachyon extends OS implements
      * Discover wireless TX power.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered.
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessPower()
+    public function discoverWirelessPower(): array
     {
         $sensors = [];
-        $data = $this->getCacheTable('TACHYON-MIB::wirelessRadioTable');
+        $data = SnmpQuery::cache()->numericIndex()->walk('TACHYON-MIB::wirelessRadioTable')->valuesByIndex();
 
         foreach ($data as $index => $entry) {
-            if (! empty($entry['wirelessRadioTxPower'])) {
+            if (! empty($entry['TACHYON-MIB::wirelessRadioTxPower'])) {
                 $sensors[] = new WirelessSensor(
-                    'power',
+                    WirelessSensorType::Power,
                     $this->getDeviceId(),
                     ".1.3.6.1.4.1.57344.1.2.2.1.3.$index",
                     'tachyon-tx-power',
@@ -125,18 +131,18 @@ class Tachyon extends OS implements
      * Discover wireless RX RSSI.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered.
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessRssi()
+    public function discoverWirelessRssi(): array
     {
         $sensors = [];
-        $data = $this->getCacheTable('TACHYON-MIB::wirelessPeersTable');
+        $data = SnmpQuery::cache()->numericIndex()->walk('TACHYON-MIB::wirelessPeersTable')->valuesByIndex();
 
         foreach ($data as $index => $entry) {
-            if (! empty($entry['wirelessPeerRxPower'])) {
-                $mac = $entry['wirelessPeerMac'];
+            if (! empty($entry['TACHYON-MIB::wirelessPeerRxPower'])) {
+                $mac = $entry['TACHYON-MIB::wirelessPeerMac'];
                 $sensors[] = new WirelessSensor(
-                    'rssi',
+                    WirelessSensorType::Rssi,
                     $this->getDeviceId(),
                     ".1.3.6.1.4.1.57344.1.2.6.1.6.$index",
                     'tachyon-rx-rssi',
@@ -156,18 +162,18 @@ class Tachyon extends OS implements
      * Discover wireless TX/RX rates.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered.
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessRate()
+    public function discoverWirelessRate(): array
     {
         $sensors = [];
-        $data = $this->getCacheTable('TACHYON-MIB::wirelessPeersTable');
+        $data = SnmpQuery::cache()->numericIndex()->walk('TACHYON-MIB::wirelessPeersTable')->valuesByIndex();
 
         foreach ($data as $index => $entry) {
-            if (! empty($entry['wirelessPeerTxRate'])) {
-                $mac = $entry['wirelessPeerMac'];
+            if (! empty($entry['TACHYON-MIB::wirelessPeerTxRate'])) {
+                $mac = $entry['TACHYON-MIB::wirelessPeerMac'];
                 $sensors[] = new WirelessSensor(
-                    'rate',
+                    WirelessSensorType::Rate,
                     $this->getDeviceId(),
                     ".1.3.6.1.4.1.57344.1.2.6.1.7.$index",
                     'tachyon-tx-rate',
@@ -178,10 +184,10 @@ class Tachyon extends OS implements
                     1
                 );
             }
-            if (! empty($entry['wirelessPeerRxRate'])) {
-                $mac = $entry['wirelessPeerMac'];
+            if (! empty($entry['TACHYON-MIB::wirelessPeerRxRate'])) {
+                $mac = $entry['TACHYON-MIB::wirelessPeerMac'];
                 $sensors[] = new WirelessSensor(
-                    'rate',
+                    WirelessSensorType::Rate,
                     $this->getDeviceId(),
                     ".1.3.6.1.4.1.57344.1.2.6.1.9.$index",
                     'tachyon-rx-rate',
@@ -201,18 +207,18 @@ class Tachyon extends OS implements
      * Discover wireless link distance.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered.
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessDistance()
+    public function discoverWirelessDistance(): array
     {
         $sensors = [];
-        $data = $this->getCacheTable('TACHYON-MIB::wirelessPeersTable');
+        $data = SnmpQuery::cache()->numericIndex()->walk('TACHYON-MIB::wirelessPeersTable')->valuesByIndex();
 
         foreach ($data as $index => $entry) {
-            if (! empty($entry['wirelessPeerLinkDistance'])) {
-                $mac = $entry['wirelessPeerMac'];
+            if (! empty($entry['TACHYON-MIB::wirelessPeerLinkDistance'])) {
+                $mac = $entry['TACHYON-MIB::wirelessPeerMac'];
                 $sensors[] = new WirelessSensor(
-                    'distance',
+                    WirelessSensorType::Distance,
                     $this->getDeviceId(),
                     ".1.3.6.1.4.1.57344.1.2.6.1.13.$index",
                     'tachyon-distance',
@@ -232,18 +238,18 @@ class Tachyon extends OS implements
      * Discover wireless SNR.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered.
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessSnr()
+    public function discoverWirelessSnr(): array
     {
         $sensors = [];
-        $data = $this->getCacheTable('TACHYON-MIB::wirelessPeersTable');
+        $data = SnmpQuery::cache()->numericIndex()->walk('TACHYON-MIB::wirelessPeersTable')->valuesByIndex();
 
         foreach ($data as $index => $entry) {
-            if (! empty($entry['wirelessPeerSnr'])) {
-                $mac = $entry['wirelessPeerMac'];
+            if (! empty($entry['TACHYON-MIB::wirelessPeerSnr'])) {
+                $mac = $entry['TACHYON-MIB::wirelessPeerMac'];
                 $sensors[] = new WirelessSensor(
-                    'snr',
+                    WirelessSensorType::Snr,
                     $this->getDeviceId(),
                     ".1.3.6.1.4.1.57344.1.2.6.1.8.$index",
                     'tachyon-snr',

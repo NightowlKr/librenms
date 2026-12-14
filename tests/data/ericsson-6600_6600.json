@@ -3840,8 +3840,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.6.2146443393",
                     "sensor_index": "xfPMCurrentBB.2146443393",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Background blocks: 1/1/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 28217053395,
@@ -3865,8 +3867,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.6.2146443649",
                     "sensor_index": "xfPMCurrentBB.2146443649",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Background blocks: 1/3/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 28162503285,
@@ -3890,8 +3894,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.6.2146467969",
                     "sensor_index": "xfPMCurrentBB.2146467969",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Background blocks: 1/1+3/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 28217438661,
@@ -3915,8 +3921,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.4.2146443393",
                     "sensor_index": "xfPMCurrentBBE.2146443393",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Background Block Errors: 1/1/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 30420,
@@ -3940,8 +3948,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.4.2146443649",
                     "sensor_index": "xfPMCurrentBBE.2146443649",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Background Block Errors: 1/3/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 90275,
@@ -3965,8 +3975,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.4.2146467969",
                     "sensor_index": "xfPMCurrentBBE.2146467969",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Background Block Errors: 1/1+3/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 11315,
@@ -3990,8 +4002,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.2.2146443393",
                     "sensor_index": "xfPMCurrentES.2146443393",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Errored Seconds: 1/1/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 58,
@@ -4015,8 +4029,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.2.2146443649",
                     "sensor_index": "xfPMCurrentES.2146443649",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Errored Seconds: 1/3/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 164,
@@ -4040,8 +4056,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.2.2146467969",
                     "sensor_index": "xfPMCurrentES.2146467969",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Errored Seconds: 1/1+3/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 30,
@@ -4065,8 +4083,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.3.2146443393",
                     "sensor_index": "xfPMCurrentSES.2146443393",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Severly Errored Seconds: 1/1/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 6,
@@ -4090,8 +4110,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.3.2146443649",
                     "sensor_index": "xfPMCurrentSES.2146443649",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Severly Errored Seconds: 1/3/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 36,
@@ -4115,8 +4137,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.3.2146467969",
                     "sensor_index": "xfPMCurrentSES.2146467969",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Severly Errored Seconds: 1/1+3/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -4140,8 +4164,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.5.2146443393",
                     "sensor_index": "xfPMCurrentUAS.2146443393",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Unavailable Seconds: 1/1/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 161023,
@@ -4165,8 +4191,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.5.2146443649",
                     "sensor_index": "xfPMCurrentUAS.2146443649",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Unavailable Seconds: 1/3/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 163117,
@@ -4190,8 +4218,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.5.2146467969",
                     "sensor_index": "xfPMCurrentUAS.2146467969",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Unavailable Seconds: 1/1+3/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 161017,
@@ -4215,8 +4245,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.1.2146443393",
                     "sensor_index": "xfPMTimeElapsed.2146443393",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Current Error Period: 1/1/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1228622,
@@ -4240,8 +4272,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.1.2146443649",
                     "sensor_index": "xfPMTimeElapsed.2146443649",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Current Error Period: 1/3/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1228623,
@@ -4265,8 +4299,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.5.2.1.1.1.2146467969",
                     "sensor_index": "xfPMTimeElapsed.2146467969",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Current Error Period: 1/1+3/1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1228622,
@@ -4290,8 +4326,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.3.1.1.1.8.1686376959",
                     "sensor_index": "1686376959",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "RAU: F1/1.1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -4315,8 +4353,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.3.1.1.1.8.1686385151",
                     "sensor_index": "1686385151",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "RAU: F3/1.1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -4340,8 +4380,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.3.1.1.1.8.1954812415",
                     "sensor_index": "1954812415",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "RAU: 1/1.1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 43,
@@ -4365,8 +4407,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.193.81.3.4.3.1.1.1.8.1954820607",
                     "sensor_index": "1954820607",
                     "sensor_type": "ericsson-6600",
+                    "sensor_source": "yaml",
                     "sensor_descr": "RAU: 1/3.1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 39,
@@ -5554,6 +5598,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5573,6 +5618,7 @@
                     "entPhysicalContainedIn": 1686380543,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5592,6 +5638,7 @@
                     "entPhysicalContainedIn": 1686388735,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5611,6 +5658,7 @@
                     "entPhysicalContainedIn": 1652822527,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5630,6 +5678,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5649,6 +5698,7 @@
                     "entPhysicalContainedIn": 1652830719,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5668,6 +5718,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5687,6 +5738,7 @@
                     "entPhysicalContainedIn": 1686376959,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2129658001
                 },
                 {
@@ -5706,6 +5758,7 @@
                     "entPhysicalContainedIn": 1686380543,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2129666177
                 },
                 {
@@ -5725,6 +5778,7 @@
                     "entPhysicalContainedIn": 1686380543,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5744,6 +5798,7 @@
                     "entPhysicalContainedIn": 1686385151,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2129658257
                 },
                 {
@@ -5763,6 +5818,7 @@
                     "entPhysicalContainedIn": 1686388735,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2129666433
                 },
                 {
@@ -5782,6 +5838,7 @@
                     "entPhysicalContainedIn": 1686388735,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5801,6 +5858,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5820,6 +5878,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5839,6 +5898,7 @@
                     "entPhysicalContainedIn": 1954815999,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5858,6 +5918,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5877,6 +5938,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 2,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5896,6 +5958,7 @@
                     "entPhysicalContainedIn": 1954824191,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5915,6 +5978,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 3,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5934,6 +5998,7 @@
                     "entPhysicalContainedIn": 1954828287,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5953,6 +6018,7 @@
                     "entPhysicalContainedIn": 1954828287,
                     "entPhysicalParentRelPos": 6,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5972,6 +6038,7 @@
                     "entPhysicalContainedIn": 1954828287,
                     "entPhysicalParentRelPos": 7,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -5991,6 +6058,7 @@
                     "entPhysicalContainedIn": 1954828287,
                     "entPhysicalParentRelPos": 8,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -6010,6 +6078,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 4,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -6029,6 +6098,7 @@
                     "entPhysicalContainedIn": 1921265663,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -6048,6 +6118,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -6067,6 +6138,7 @@
                     "entPhysicalContainedIn": 1921257983,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -6086,6 +6158,7 @@
                     "entPhysicalContainedIn": 1921261567,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -6105,6 +6178,7 @@
                     "entPhysicalContainedIn": 1921266175,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -6124,6 +6198,7 @@
                     "entPhysicalContainedIn": 1921269759,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -6143,6 +6218,7 @@
                     "entPhysicalContainedIn": 1921270271,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -6162,6 +6238,7 @@
                     "entPhysicalContainedIn": 1921271807,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "FINISAR CORP.",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -6181,6 +6258,7 @@
                     "entPhysicalContainedIn": 1921273855,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -6200,6 +6278,7 @@
                     "entPhysicalContainedIn": 1954812415,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2146435217
                 },
                 {
@@ -6219,6 +6298,7 @@
                     "entPhysicalContainedIn": 1954815999,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2146443393
                 },
                 {
@@ -6238,6 +6318,7 @@
                     "entPhysicalContainedIn": 1954815999,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2134646913
                 },
                 {
@@ -6257,6 +6338,7 @@
                     "entPhysicalContainedIn": 1954820607,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2146435473
                 },
                 {
@@ -6276,6 +6358,7 @@
                     "entPhysicalContainedIn": 1954824191,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2146443649
                 },
                 {
@@ -6295,6 +6378,7 @@
                     "entPhysicalContainedIn": 1954824191,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2134647169
                 },
                 {
@@ -6314,6 +6398,7 @@
                     "entPhysicalContainedIn": 1954828287,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2147443201
                 },
                 {
@@ -6333,6 +6418,7 @@
                     "entPhysicalContainedIn": 1954828287,
                     "entPhysicalParentRelPos": 3,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2147467776
                 },
                 {
@@ -6352,6 +6438,7 @@
                     "entPhysicalContainedIn": 1954828287,
                     "entPhysicalParentRelPos": 4,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2134639108
                 },
                 {
@@ -6371,6 +6458,7 @@
                     "entPhysicalContainedIn": 1954828287,
                     "entPhysicalParentRelPos": 5,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2134639109
                 },
                 {
@@ -6390,6 +6478,7 @@
                     "entPhysicalContainedIn": 1954826239,
                     "entPhysicalParentRelPos": 7,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2134639111
                 },
                 {
@@ -6409,6 +6498,7 @@
                     "entPhysicalContainedIn": 1954828287,
                     "entPhysicalParentRelPos": 9,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2147353094
                 },
                 {
@@ -6428,6 +6518,7 @@
                     "entPhysicalContainedIn": 1954828287,
                     "entPhysicalParentRelPos": 9,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2147353095
                 },
                 {
@@ -6447,6 +6538,7 @@
                     "entPhysicalContainedIn": 1954828287,
                     "entPhysicalParentRelPos": 9,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2147353096
                 },
                 {
@@ -6466,6 +6558,7 @@
                     "entPhysicalContainedIn": 1954828287,
                     "entPhysicalParentRelPos": 9,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": 2147353097
                 },
                 {
@@ -6485,6 +6578,7 @@
                     "entPhysicalContainedIn": 1954828287,
                     "entPhysicalParentRelPos": 9,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -6504,6 +6598,7 @@
                     "entPhysicalContainedIn": 1954828287,
                     "entPhysicalParentRelPos": 9,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -6523,6 +6618,7 @@
                     "entPhysicalContainedIn": 1954828287,
                     "entPhysicalParentRelPos": 9,
                     "entPhysicalMfgName": "Ericsson",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 }
             ]

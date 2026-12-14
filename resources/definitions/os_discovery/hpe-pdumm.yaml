@@ -10,6 +10,7 @@ modules:
                     num_oid: '.1.3.6.1.4.1.232.165.2.3.2.1.3.{{ $index }}'
                     index: 'breakerCurrent.{{ $index }}'
                     descr: 'PDU {{ $subindex0 }} Phase {{ $subindex1 }}'
+                    group: 'PDU {{ $subindex0 }}'
                     skip_values: -1
         load:
             data:
@@ -19,6 +20,7 @@ modules:
                     num_oid: '.1.3.6.1.4.1.232.165.2.3.2.1.4.{{ $index }}'
                     index: 'breakerPercentLoad.{{ $index }}'
                     descr: 'PDU {{ $subindex0 }} Phase {{ $subindex1 }}'
+                    group: 'PDU {{ $subindex0 }}'
                     skip_values: -1
                 -
                     oid: CPQPOWER-MIB::pduOutputTable
@@ -26,6 +28,7 @@ modules:
                     num_oid: '.1.3.6.1.4.1.232.165.2.3.1.1.2.{{ $index }}'
                     index: 'pduOutputLoad.{{ $index }}'
                     descr: 'PDU {{ $index }}'
+                    group: 'PDU {{ $index }}'
                     skip_values: -1
 
         voltage:
@@ -36,6 +39,7 @@ modules:
                     num_oid: '.1.3.6.1.4.1.232.165.2.3.2.1.2.{{ $index }}'
                     index: 'breakerVoltage.{{ $index }}'
                     descr: 'PDU {{ $subindex0 }} Phase {{ $subindex1 }}'
+                    group: 'PDU {{ $subindex0 }}'
                     skip_values: -1
         power:
             data:
@@ -55,7 +59,7 @@ modules:
                     state_name: pduIdentTable
                     descr: 'PDU {{ $index }}'
                     states:
-                        - { value: 1, generic: 3, descr: other, graph: 0 }
-                        - { value: 2, generic: 0, descr: ok, graph: 0 }
-                        - { value: 3, generic: 1, descr: degraded, graph: 0 }
-                        - { value: 4, generic: 2, descr: failed, graph: 0 }
+                        - { value: 1, generic: 3, descr: other,  }
+                        - { value: 2, generic: 0, descr: ok,  }
+                        - { value: 3, generic: 1, descr: degraded,  }
+                        - { value: 4, generic: 2, descr: failed,  }

@@ -7,29 +7,40 @@ use App\Models\User;
 
 class CustomMapPolicy
 {
-    public function before(User $user): ?bool
-    {
-        if ($user->isAdmin()) {
-            return true;
-        }
-
-        return null;
-    }
+    use ChecksGlobalPermissions;
 
     /**
      * Determine whether the user can view any models.
      */
     public function viewAny(User $user): bool
     {
-        return $user->hasGlobalRead();
+        return $this->hasGlobalPermission($user, 'view', true)
+            || $this->hasGlobalPermission($user, 'viewAll')
+            || $this->hasGlobalPermission($user, 'create')
+            || $this->hasGlobalPermission($user, 'update')
+            || $this->hasGlobalPermission($user, 'delete');
     }
 
     /**
-     * Determine whether the user can view the model.
+     * Determine whether the user can view all models.
      */
-    public function view(User $user, CustomMap $customMap): bool
+    public function viewAll(User $user): bool
     {
-        return $user->hasGlobalRead() || $customMap->hasReadAccess($user);
+        return $this->hasGlobalPermission($user, 'viewAll');
+    }
+
+    /**
+     * Determine whether the user can view the model: the same rule as the list, CustomMap::scopeHasAccess().
+     *
+     * Without a model, whether the user can view the ones they can reach (used by list scopes).
+     */
+    public function view(User $user, ?CustomMap $customMap = null): bool
+    {
+        if (! $customMap instanceof CustomMap) {
+            return $this->viewAll($user) || $this->hasGlobalPermission($user, 'view', true);
+        }
+
+        return CustomMap::query()->hasAccess($user)->whereKey($customMap->getKey())->exists();
     }
 
     /**
@@ -37,38 +48,24 @@ class CustomMapPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return $this->hasGlobalPermission($user, 'create');
     }
 
     /**
-     * Determine whether the user can update the model.
+     * Determine whether the user can update the model: the update permission and view of the model.
      */
-    public function update(User $user, CustomMap $customMap): bool
+    public function update(User $user, ?CustomMap $customMap = null): bool
     {
-        return false;
+        return $this->hasGlobalPermission($user, 'update')
+            && $this->view($user, $customMap);
     }
 
     /**
-     * Determine whether the user can delete the model.
+     * Determine whether the user can delete the model: the delete permission and view of the model.
      */
-    public function delete(User $user, CustomMap $customMap): bool
+    public function delete(User $user, ?CustomMap $customMap = null): bool
     {
-        return false;
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, CustomMap $customMap): bool
-    {
-        return false;
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, CustomMap $customMap): bool
-    {
-        return false;
+        return $this->hasGlobalPermission($user, 'delete')
+            && $this->view($user, $customMap);
     }
 }

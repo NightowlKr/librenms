@@ -2,6 +2,12 @@ modules:
     os:
         lat: UBNT-AirMAX-MIB::ubntGpsLat.0
         long: UBNT-AirMAX-MIB::ubntGpsLon.0
+    mempools:
+        data:
+            -
+                total: FROGFOOT-RESOURCES-MIB::memTotal
+                free: FROGFOOT-RESOURCES-MIB::memFree
+                precision: 1024
     processors:
         data:
             -
@@ -17,10 +23,10 @@ modules:
                     descr: GPS Fix
                     state_name: ubntGpsFix
                     states:
-                        - { value: 0, generic: 3, graph: 1, descr: unknown }
-                        - { value: 1, generic: 2, graph: 1, descr: nofix }
-                        - { value: 2, generic: 0, graph: 1, descr: fix2d }
-                        - { value: 3, generic: 0, graph: 1, descr: fix3d }
+                        - { value: 0, generic: 3, descr: unknown }
+                        - { value: 1, generic: 2, descr: nofix }
+                        - { value: 2, generic: 0, descr: fix2d }
+                        - { value: 3, generic: 0, descr: fix3d }
 
         temperature:
             data:

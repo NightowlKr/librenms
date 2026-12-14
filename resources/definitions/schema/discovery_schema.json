@@ -2,9 +2,6 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "type": "object",
     "properties": {
-        "mib": {
-            "type": "string"
-        },
         "modules": {
             "type": "object",
             "properties": {
@@ -28,7 +25,7 @@
                                             "string"
                                         ]
                                     },
-                                    "oid": {"$ref": "#/$defs/oid"},
+                                    "oid": {"$ref": "oid_types.json#/$defs/oid"},
                                     "percent_used": {
                                         "type": "string"
                                     },
@@ -86,9 +83,9 @@
                         "features": {"$ref": "#/$defs/oids"},
                         "serial": {"$ref": "#/$defs/oids"},
                         "sysName": {"$ref": "#/$defs/oids"},
-                        "lat": {"$ref": "#/$defs/oid"},
+                        "lat": {"$ref": "oid_types.json#/$defs/oid"},
                         "location": {"$ref": "#/$defs/oids"},
-                        "long": {"$ref": "#/$defs/oid"},
+                        "long": {"$ref": "oid_types.json#/$defs/oid"},
                         "sysDescr_regex": {
                             "type": ["string", "array"]
                         },
@@ -135,12 +132,13 @@
                 "processors": {
                     "type": "object",
                     "properties": {
+                        "additional_oids": {"$ref": "#/$defs/additional_oids"},
                         "data": {
                             "type": "array",
                             "items": {
                                 "type": "object",
                                 "properties": {
-                                    "oid": {"$ref": "#/$defs/oid"},
+                                    "oid": {"$ref": "oid_types.json#/$defs/oid"},
                                     "num_oid": {"$ref": "#/$defs/num_oid"},
                                     "index": {
                                         "type": [
@@ -154,7 +152,9 @@
                                     "precision": {
                                         "type": "integer"
                                     },
-                                    "value": {"$ref": "#/$defs/oid"},
+                                    "value": {
+                                        "type": "string"
+                                    },
                                     "type": {
                                         "type": "string",
                                         "maxLength": 16
@@ -173,9 +173,6 @@
                                             "string",
                                             "array"
                                         ]
-                                    },
-                                    "snmp_no_Ih_flag": {
-                                        "type": "string"
                                     }
                                 },
                                 "additionalProperties": false,
@@ -202,12 +199,17 @@
                                     "items": {
                                         "type": "object",
                                         "properties": {
-                                            "oid": {"$ref": "#/$defs/oid"},
+                                            "oid": {"$ref": "oid_types.json#/$defs/oid"},
                                             "value": {
                                                 "type": "string"
                                             },
                                             "group": {
                                                 "type": "string"
+                                            },
+                                            "category": {
+                                                "$comment": "Keep in sync with LibreNMS\\Enum\\SensorCategory",
+                                                "type": "string",
+                                                "enum": ["access-point", "cluster", "license", "stack"]
                                             },
                                             "low_limit": {
                                                 "type": ["number", "string"]
@@ -251,18 +253,15 @@
                                                         "descr": {
                                                             "type": "string"
                                                         },
-                                                        "graph": {
-                                                            "type": "integer"
-                                                        },
                                                         "generic": {
-                                                            "type": "integer"
+                                                            "type": "integer",
+                                                            "enum": [0, 1, 2, 3]
                                                         }
                                                     },
                                                     "additionalProperties": false,
                                                     "required": [
                                                         "descr",
                                                         "generic",
-                                                        "graph",
                                                         "value"
                                                     ]
                                                 }
@@ -362,7 +361,7 @@
                                             "string"
                                         ]
                                     },
-                                    "oid": {"$ref": "#/$defs/oid"},
+                                    "oid": {"$ref": "oid_types.json#/$defs/oid"},
                                     "percent_used": {
                                         "type": "string"
                                     },
@@ -413,9 +412,6 @@
         "modules"
     ],
     "$defs": {
-        "oid": {
-            "type": "string"
-        },
         "num_oid": {
             "type": "string",
             "pattern": "^(\\.\\d+)+(\\.\\{\\{ \\$(index|subindex\\d) }}|\\{\\{ \\$noindex }})$"
@@ -436,9 +432,6 @@
                         "string",
                         "array"
                     ]
-                },
-                "snmp_no_Ih_flag": {
-                    "type": "string"
                 }
             },
             "additionalProperties": false,
@@ -483,9 +476,7 @@
                     "items": {
                         "type": "object",
                         "properties": {
-                            "oid": {
-                                "type": "string"
-                            },
+                            "oid": {"$ref": "oid_types.json#/$defs/oid"},
                             "num_oid": {"$ref": "#/$defs/num_oid"},
                             "index": {
                                 "type": ["integer", "string"]
@@ -504,6 +495,11 @@
                             },
                             "group": {
                                 "type": "string"
+                            },
+                            "category": {
+                                "$comment": "Keep in sync with LibreNMS\\Enum\\SensorCategory",
+                                "type": "string",
+                                "enum": ["access-point", "cluster", "license", "stack"]
                             },
                             "low_limit": {
                                 "type": ["number", "string"]
@@ -549,6 +545,13 @@
                                 "type": "string"
                             },
                             "snmp_no_Ih_flag": {
+                                "type": "string"
+                            },
+                            "skip_limits_calc": {
+                                "type": "boolean"
+                            },
+                            "sensor_type": {
+                                "$comment": "Only to keep the type of sensors moved from legacy php discovery",
                                 "type": "string"
                             }
                         },

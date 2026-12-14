@@ -3,6 +3,9 @@ text: 'Cisco Wireless Access Point'
 type: wireless
 group: unix
 icon: cisco
+sensors:
+    sources:
+        lm-sensors: true
 over:
     - { graph: device_bits, text: 'Device Traffic' }
     - { graph: device_processor, text: 'Processor Usage' }
@@ -21,7 +24,6 @@ discovery:
             - 'Cisco Small Business WAP'
 poller_modules:
     cisco-cef: true
-    cisco-mac-accounting: true
     cisco-remote-access-monitor: true
     slas: true
     cisco-ipsec-flow-monitor: true
@@ -30,10 +32,7 @@ poller_modules:
 discovery_modules:
     cisco-cef: true
     slas: true
-    cisco-mac-accounting: true
     cisco-otv: true
     cisco-pw: true
-    vrf: true
-    cisco-vrf-lite: true
 mib_dir: cisco
 processor_stacked: true

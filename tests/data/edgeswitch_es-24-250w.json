@@ -6634,7 +6634,6 @@
         "discovery": {
             "processors": [
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.4413.1.1.1.1.4.9.0",
                     "processor_index": "0",
@@ -6685,8 +6684,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.6.1.4.1.0",
                     "sensor_index": "boxServicesFanSpeed.1.0",
                     "sensor_type": "edgeswitch",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Fan 1.0",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -6710,8 +6711,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.6.1.4.1.1",
                     "sensor_index": "boxServicesFanSpeed.1.1",
                     "sensor_type": "edgeswitch",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Fan 1.1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -6735,8 +6738,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.6.1.4.1.2",
                     "sensor_index": "boxServicesFanSpeed.1.2",
                     "sensor_type": "edgeswitch",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Fan 1.2",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -6760,8 +6765,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.6.1.4.1.3",
                     "sensor_index": "boxServicesFanSpeed.1.3",
                     "sensor_type": "edgeswitch",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Fan 1.3",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -6785,8 +6792,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.6.1.3.1.0",
                     "sensor_index": "boxServicesFanItemState.1.0",
                     "sensor_type": "boxServicesFansEntry",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Fan 1.0",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 2,
@@ -6810,8 +6819,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.6.1.3.1.1",
                     "sensor_index": "boxServicesFanItemState.1.1",
                     "sensor_type": "boxServicesFansEntry",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Fan 1.1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 2,
@@ -6835,8 +6846,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.6.1.3.1.2",
                     "sensor_index": "boxServicesFanItemState.1.2",
                     "sensor_type": "boxServicesFansEntry",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Fan 1.2",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 2,
@@ -6860,8 +6873,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.6.1.3.1.3",
                     "sensor_index": "boxServicesFanItemState.1.3",
                     "sensor_type": "boxServicesFansEntry",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Fan 1.3",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 2,
@@ -6885,8 +6900,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.4.1.0",
                     "sensor_index": "boxServicesTempSensorState.1.0",
                     "sensor_type": "boxServicesTempSensorsEntry",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temp Sensor 1.0",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -6910,8 +6927,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.4.1.1",
                     "sensor_index": "boxServicesTempSensorState.1.1",
                     "sensor_type": "boxServicesTempSensorsEntry",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temp Sensor 1.1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -6935,8 +6954,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.4.1.2",
                     "sensor_index": "boxServicesTempSensorState.1.2",
                     "sensor_type": "boxServicesTempSensorsEntry",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temp Sensor 1.2",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -6960,8 +6981,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.4.1.3",
                     "sensor_index": "boxServicesTempSensorState.1.3",
                     "sensor_type": "boxServicesTempSensorsEntry",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temp Sensor 1.3",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -6985,8 +7008,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.4.1.4",
                     "sensor_index": "boxServicesTempSensorState.1.4",
                     "sensor_type": "boxServicesTempSensorsEntry",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temp Sensor 1.4",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -7010,8 +7035,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.4.1.5",
                     "sensor_index": "boxServicesTempSensorState.1.5",
                     "sensor_type": "boxServicesTempSensorsEntry",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temp Sensor 1.5",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -7035,8 +7062,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.4.1.6",
                     "sensor_index": "boxServicesTempSensorState.1.6",
                     "sensor_type": "boxServicesTempSensorsEntry",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temp Sensor 1.6",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -7060,8 +7089,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.4.1.7",
                     "sensor_index": "boxServicesTempSensorState.1.7",
                     "sensor_type": "boxServicesTempSensorsEntry",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temp Sensor 1.7",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -7085,8 +7116,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.15.1.2.1",
                     "sensor_index": "boxServicesTempUnitState.1",
                     "sensor_type": "boxServicesTempUnitEntry",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Chassis state",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -7110,8 +7143,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.5.1.0",
                     "sensor_index": "boxServicesTempSensorTemperature.1.0",
                     "sensor_type": "edgeswitch",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temperature 1.0",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 54,
@@ -7135,8 +7170,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.5.1.1",
                     "sensor_index": "boxServicesTempSensorTemperature.1.1",
                     "sensor_type": "edgeswitch",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temperature 1.1",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 38,
@@ -7160,8 +7197,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.5.1.2",
                     "sensor_index": "boxServicesTempSensorTemperature.1.2",
                     "sensor_type": "edgeswitch",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temperature 1.2",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 49,
@@ -7185,8 +7224,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.5.1.3",
                     "sensor_index": "boxServicesTempSensorTemperature.1.3",
                     "sensor_type": "edgeswitch",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temperature 1.3",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 47,
@@ -7210,8 +7251,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.5.1.4",
                     "sensor_index": "boxServicesTempSensorTemperature.1.4",
                     "sensor_type": "edgeswitch",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temperature 1.4",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 51,
@@ -7235,8 +7278,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.5.1.5",
                     "sensor_index": "boxServicesTempSensorTemperature.1.5",
                     "sensor_type": "edgeswitch",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temperature 1.5",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 45,
@@ -7260,8 +7305,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.5.1.6",
                     "sensor_index": "boxServicesTempSensorTemperature.1.6",
                     "sensor_type": "edgeswitch",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temperature 1.6",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 47,
@@ -7285,8 +7332,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.4413.1.1.43.1.8.1.5.1.7",
                     "sensor_index": "boxServicesTempSensorTemperature.1.7",
                     "sensor_type": "edgeswitch",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Temperature 1.7",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 43,
@@ -7308,147 +7357,126 @@
                 {
                     "state_name": "boxServicesFansEntry",
                     "state_descr": "notpresent",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "boxServicesFansEntry",
                     "state_descr": "operational",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "boxServicesFansEntry",
                     "state_descr": "failed",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "boxServicesFansEntry",
                     "state_descr": "powering",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "boxServicesFansEntry",
                     "state_descr": "nopower",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "boxServicesFansEntry",
                     "state_descr": "notpowering",
-                    "state_draw_graph": 1,
                     "state_value": 6,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "boxServicesFansEntry",
                     "state_descr": "incompatible",
-                    "state_draw_graph": 1,
                     "state_value": 7,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "boxServicesTempSensorsEntry",
                     "state_descr": "low",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "boxServicesTempSensorsEntry",
                     "state_descr": "normal",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "boxServicesTempSensorsEntry",
                     "state_descr": "warning",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "boxServicesTempSensorsEntry",
                     "state_descr": "critical",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "boxServicesTempSensorsEntry",
                     "state_descr": "shutdown",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "boxServicesTempSensorsEntry",
                     "state_descr": "notpresent",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "boxServicesTempSensorsEntry",
                     "state_descr": "notoperational",
-                    "state_draw_graph": 1,
                     "state_value": 6,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "boxServicesTempUnitEntry",
                     "state_descr": "low",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "boxServicesTempUnitEntry",
                     "state_descr": "normal",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "boxServicesTempUnitEntry",
                     "state_descr": "warning",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "boxServicesTempUnitEntry",
                     "state_descr": "critical",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "boxServicesTempUnitEntry",
                     "state_descr": "shutdown",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "boxServicesTempUnitEntry",
                     "state_descr": "notpresent",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "boxServicesTempUnitEntry",
                     "state_descr": "notoperational",
-                    "state_draw_graph": 1,
                     "state_value": 6,
                     "state_generic_value": 2
                 }
@@ -7476,6 +7504,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7495,6 +7524,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7514,6 +7544,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7533,6 +7564,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 2,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7552,6 +7584,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 3,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7571,6 +7604,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 4,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7590,6 +7624,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 5,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7609,6 +7644,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 6,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7628,6 +7664,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 7,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7647,6 +7684,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 8,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7666,6 +7704,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 9,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7685,6 +7724,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 10,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7704,6 +7744,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 11,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7723,6 +7764,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 12,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7742,6 +7784,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 13,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7761,6 +7804,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 14,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7780,6 +7824,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 15,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7799,6 +7844,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 16,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7818,6 +7864,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 17,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7837,6 +7884,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 18,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7856,6 +7904,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 19,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7875,6 +7924,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 20,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7894,6 +7944,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 21,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7913,6 +7964,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 22,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7932,6 +7984,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 23,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7951,6 +8004,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 24,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7970,6 +8024,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 25,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -7989,6 +8044,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 26,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 }
             ]

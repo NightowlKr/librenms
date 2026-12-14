@@ -29,14 +29,15 @@ modules:
                     value: ZYXEL-STACKING-MIB::zyStackingSlotInfoRole
                     num_oid: '.1.3.6.1.4.1.890.1.15.3.97.2.1.1.5.{{ $index }}'
                     descr: 'Switch {{ $index }} Stacking Role'
-                    group: Switch Role
+                    group: 'Switch {{ $index }}'
+                    category: stack
                     index: 'zyStackingSlotInfoRole.{{ $index }}'
                     state_name: zyStackingSlotInfoRole
                     states:
-                        - { value: 1, generic: 0, graph: 0, descr: master }
-                        - { value: 2, generic: 0, graph: 0, descr: backup }
-                        - { value: 3, generic: 0, graph: 0, descr: linecard }
-                        - { value: 0, generic: 3, graph: 0, descr: none }
+                        - { value: 1, generic: 0, descr: master }
+                        - { value: 2, generic: 0, descr: backup }
+                        - { value: 3, generic: 0, descr: linecard }
+                        - { value: 0, generic: 3, descr: none }
                     skip_values:
                         -
                             oid: ZYXEL-STACKING-MIB::zyStackingSlotInfoStackingStatus
@@ -47,27 +48,28 @@ modules:
                     value: ZYXEL-STACKING-MIB::zyStackingSlotChannelInfoNeighbor
                     num_oid: '.1.3.6.1.4.1.890.1.15.3.97.2.2.1.5.{{ $index }}'
                     descr: 'Switch {{ $subindex0 }} Port {{ $subindex1 }} Neighbor'
-                    group: Stacking Neighbor
+                    group: 'Switch {{ $subindex0 }}'
+                    category: stack
                     index: 'zyStackingSlotChannelInfoNeighbor.{{ $index }}'
                     state_name: zyStackingSlotChannelInfoNeighbor
                     states:
-                        - { value: 1, generic: 0, graph: 0, descr: 'Switch 1' }
-                        - { value: 2, generic: 0, graph: 0, descr: 'Switch 2' }
-                        - { value: 3, generic: 0, graph: 0, descr: 'Switch 3' }
-                        - { value: 4, generic: 0, graph: 0, descr: 'Switch 4' }
-                        - { value: 0, generic: 3, graph: 0, descr: none }
+                        - { value: 1, generic: 0, descr: 'Switch 1' }
+                        - { value: 2, generic: 0, descr: 'Switch 2' }
+                        - { value: 3, generic: 0, descr: 'Switch 3' }
+                        - { value: 4, generic: 0, descr: 'Switch 4' }
+                        - { value: 0, generic: 3, descr: none }
                 -
                     oid: ZYXEL-STACKING-MIB::zyStackingTopology
                     value: ZYXEL-STACKING-MIB::zyStackingTopology
                     num_oid: '.1.3.6.1.4.1.890.1.15.3.97.2.3.{{ $index }}'
                     descr: 'Stacking Topology'
-                    group: Stacking Topology
+                    category: stack
                     index: 'zyStackingTopology.{{ $index }}'
                     state_name: zyStackingTopology
                     states:
-                        - { value: 1, generic: 1, graph: 0, descr: chain }
-                        - { value: 2, generic: 0, graph: 0, descr: ring }
-                        - { value: 0, generic: 3, graph: 0, descr: none }
+                        - { value: 1, generic: 1, descr: chain }
+                        - { value: 2, generic: 0, descr: ring }
+                        - { value: 0, generic: 3, descr: none }
         fanspeed:
             options:
                 skip_value_lt: 0
@@ -78,9 +80,7 @@ modules:
                     num_oid: '.1.3.6.1.4.1.890.1.15.3.26.1.1.1.3.{{ $index }}'
                     descr: 'Switch {{ ZYXEL-HW-MONITOR-MIB::zyHwMonitorFanRpmDescription }}'
                     index: 'zyHwMonitorFanRpmCurrentValue.{{ $index }}'
-                    high_limit: ZYXEL-HW-MONITOR-MIB::zyHwMonitorFanRpmMaxValue
-                    low_limit: ZYXEL-HW-MONITOR-MIB::zyHwMonitorFanRpmMinValue
-                    low_warn_limit: ZYXEL-HW-MONITOR-MIB::zyHwMonitorFanRpmLowThreshold
+                    low_limit: ZYXEL-HW-MONITOR-MIB::zyHwMonitorFanRpmLowThreshold
                 -
                     oid: ZYXEL-MGS3712-MIB::fanRpmTable
                     value: ZYXEL-MGS3712-MIB::fanRpmCurValue
@@ -96,9 +96,7 @@ modules:
                     num_oid: '.1.3.6.1.4.1.890.1.15.3.26.1.2.1.3.{{ $index }}'
                     descr: 'Switch {{ ZYXEL-HW-MONITOR-MIB::zyHwMonitorTemperatureDescription }}'
                     index: 'zyHwMonitorTemperatureCurrentValue.{{ $index }}'
-                    high_limit: ZYXEL-HW-MONITOR-MIB::zyHwMonitorTemperatureMaxValue
-                    low_limit: ZYXEL-HW-MONITOR-MIB::zyHwMonitorTemperatureMinValue
-                    warn_limit: ZYXEL-HW-MONITOR-MIB::zyHwMonitorTemperatureHighThreshold
+                    high_limit: ZYXEL-HW-MONITOR-MIB::zyHwMonitorTemperatureHighThreshold
                 -
                     oid: ZYXEL-MGS3712-MIB::tempTable
                     value: ZYXEL-MGS3712-MIB::tempCurValue
@@ -181,9 +179,7 @@ modules:
                     divisor: 1000
                     descr: 'Switch {{ ZYXEL-HW-MONITOR-MIB::zyHwMonitorVoltageDescription }}'
                     index: 'zyHwMonitorVoltageCurrentValue.{{ $index }}'
-                    high_limit: ZYXEL-HW-MONITOR-MIB::zyHwMonitorVoltageMaxValue
-                    low_limit: ZYXEL-HW-MONITOR-MIB::zyHwMonitorVoltageMinValue
-                    low_warn_limit: ZYXEL-HW-MONITOR-MIB::zyHwMonitorVoltageLowThreshold
+                    low_limit: ZYXEL-HW-MONITOR-MIB::zyHwMonitorVoltageLowThreshold
                 -
                     oid: ZYXEL-MGS3712-MIB::voltageTable
                     value: ZYXEL-MGS3712-MIB::voltageCurValue

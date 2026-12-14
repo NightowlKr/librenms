@@ -27,6 +27,7 @@
 namespace LibreNMS\OS;
 
 use LibreNMS\Device\WirelessSensor;
+use LibreNMS\Enum\WirelessSensorType;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessApCountDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessClientsDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessErrorsDiscovery;
@@ -36,6 +37,7 @@ use LibreNMS\Interfaces\Discovery\Sensors\WirelessRssiDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessSnrDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessUtilizationDiscovery;
 use LibreNMS\OS;
+use SnmpQuery;
 
 class Ewc extends OS implements
     WirelessApCountDiscovery,
@@ -51,9 +53,9 @@ class Ewc extends OS implements
      * Discover wireless AP count.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessApCount()
+    public function discoverWirelessApCount(): array
     {
         $oids = [
             'HIPATH-WIRELESS-HWC-MIB::apCount.0',
@@ -65,7 +67,7 @@ class Ewc extends OS implements
 
         return [
             new WirelessSensor(
-                'ap-count',
+                WirelessSensorType::ApCount,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.4329.15.3.5.2.1.0',
                 'ewc',
@@ -73,7 +75,7 @@ class Ewc extends OS implements
                 'Connected APs'
             ),
             new WirelessSensor(
-                'ap-count',
+                WirelessSensorType::ApCount,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.4329.15.3.5.1.1.0',
                 'ewc',
@@ -94,11 +96,11 @@ class Ewc extends OS implements
      *
      * @return array Sensors
      */
-    public function discoverWirelessClients()
+    public function discoverWirelessClients(): array
     {
         $sensors = [
             new WirelessSensor(
-                'clients',
+                WirelessSensorType::Clients,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.4329.15.3.6.1.0',
                 'ewc',
@@ -108,13 +110,13 @@ class Ewc extends OS implements
         ];
 
         $apstats = snmpwalk_cache_oid($this->getDeviceArray(), 'apStatsMuCounts', [], 'HIPATH-WIRELESS-HWC-MIB');
-        $apnames = $this->getCacheByIndex('apName', 'HIPATH-WIRELESS-HWC-MIB');
+        $apnames = SnmpQuery::cache()->walk('HIPATH-WIRELESS-HWC-MIB::apName')->pluck();
 
         foreach ($apstats as $index => $entry) {
             $apStatsMuCounts = $entry['apStatsMuCounts'];
-            $name = $apnames[$index];
+            $name = $apnames[$index] ?? '';
             $sensors[] = new WirelessSensor(
-                'clients',
+                WirelessSensorType::Clients,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.4329.15.3.5.2.2.1.14.' . $index,
                 'ewc',
@@ -125,12 +127,12 @@ class Ewc extends OS implements
         }
 
         $wlanstats = snmpwalk_cache_oid($this->getDeviceArray(), 'wlanStatsAssociatedClients', [], 'HIPATH-WIRELESS-HWC-MIB');
-        $wlannames = $this->getCacheByIndex('wlanName', 'HIPATH-WIRELESS-HWC-MIB');
+        $wlannames = SnmpQuery::walk('HIPATH-WIRELESS-HWC-MIB::wlanName')->pluck();
 
         foreach ($wlanstats as $index => $entry) {
-            $name = $wlannames[$index];
+            $name = $wlannames[$index] ?? '';
             $sensors[] = new WirelessSensor(
-                'clients',
+                WirelessSensorType::Clients,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.4329.15.3.3.4.5.1.2.' . $index,
                 'ewc',
@@ -146,18 +148,18 @@ class Ewc extends OS implements
      * Discover wireless bit errors.  This is in total bits. Type is errors.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessErrors()
+    public function discoverWirelessErrors(): array
     {
         $oids = snmpwalk_cache_oid($this->getDeviceArray(), 'apPerfRadioPktRetx', [], 'HIPATH-WIRELESS-HWC-MIB');
-        $ap_interfaces = $this->getCacheByIndex('apName', 'HIPATH-WIRELESS-HWC-MIB');
+        $ap_interfaces = SnmpQuery::cache()->walk('HIPATH-WIRELESS-HWC-MIB::apName')->pluck();
 
         $sensors = [];
         foreach ($oids as $index => $entry) {
-            $name = $ap_interfaces[explode('.', (string) $index)[0]];
+            $name = $ap_interfaces[explode('.', (string) $index)[0]] ?? '';
             $sensors[] = new WirelessSensor(
-                'errors',
+                WirelessSensorType::Errors,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.4329.15.3.5.2.5.1.18.' . $index,
                 'ewc',
@@ -173,18 +175,18 @@ class Ewc extends OS implements
      * Discover wireless frequency.  This is in MHz. Type is frequency.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessFrequency()
+    public function discoverWirelessFrequency(): array
     {
         $oids = snmpwalk_cache_oid($this->getDeviceArray(), 'apRadioStatusChannel', [], 'HIPATH-WIRELESS-HWC-MIB');
-        $ap_interfaces = $this->getCacheByIndex('ifName', 'IF-MIB');
+        $ap_interfaces = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
 
         $sensors = [];
         foreach ($oids as $index => $entry) {
-            $name = $ap_interfaces[$index];
+            $name = $ap_interfaces[$index] ?? '';
             $sensors[] = new WirelessSensor(
-                'frequency',
+                WirelessSensorType::Frequency,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.4329.15.3.5.2.4.1.1.' . $index,
                 'ewc',
@@ -200,19 +202,19 @@ class Ewc extends OS implements
      * Discover wireless noise floor.  This is in dBm. Type is noise-floor.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessNoiseFloor()
+    public function discoverWirelessNoiseFloor(): array
     {
         $oids = snmpwalk_cache_oid($this->getDeviceArray(), 'dot11ExtRadioMaxNfCount', [], 'HIPATH-WIRELESS-DOT11-EXTNS-MIB');
-        $ap_interfaces = $this->getCacheByIndex('ifName', 'IF-MIB');
+        $ap_interfaces = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
 
         $sensors = [];
         foreach ($oids as $index => $entry) {
-            $name = $ap_interfaces[$index];
+            $name = $ap_interfaces[$index] ?? '';
             $noisefloor = $entry['dot11ExtRadioMaxNfCount'];
             $sensors[] = new WirelessSensor(
-                'noise-floor',
+                WirelessSensorType::NoiseFloor,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.4329.15.3.1.4.3.1.32.' . $index,
                 'ewc',
@@ -234,18 +236,18 @@ class Ewc extends OS implements
      * Discover wireless RSSI (Received Signal Strength Indicator). This is in dBm. Type is rssi
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessRssi()
+    public function discoverWirelessRssi(): array
     {
         $oids = snmpwalk_cache_oid($this->getDeviceArray(), 'apPerfRadioCurrentRSS', [], 'HIPATH-WIRELESS-HWC-MIB');
-        $ap_interfaces = $this->getCacheByIndex('apName', 'HIPATH-WIRELESS-HWC-MIB');
+        $ap_interfaces = SnmpQuery::cache()->walk('HIPATH-WIRELESS-HWC-MIB::apName')->pluck();
 
         $sensors = [];
         foreach ($oids as $index => $entry) {
-            $name = $ap_interfaces[explode('.', (string) $index)[0]];
+            $name = $ap_interfaces[explode('.', (string) $index)[0]] ?? '';
             $sensors[] = new WirelessSensor(
-                'rssi',
+                WirelessSensorType::Rssi,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.4329.15.3.5.2.5.1.9.' . $index,
                 'ewc',
@@ -261,18 +263,18 @@ class Ewc extends OS implements
      * Discover wireless SNR.  This is in dB. Type is snr.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessSnr()
+    public function discoverWirelessSnr(): array
     {
         $oids = snmpwalk_cache_oid($this->getDeviceArray(), 'apPerfRadioCurrentSNR', [], 'HIPATH-WIRELESS-HWC-MIB');
-        $ap_interfaces = $this->getCacheByIndex('apName', 'HIPATH-WIRELESS-HWC-MIB');
+        $ap_interfaces = SnmpQuery::cache()->walk('HIPATH-WIRELESS-HWC-MIB::apName')->pluck();
 
         $sensors = [];
         foreach ($oids as $index => $entry) {
-            $name = $ap_interfaces[explode('.', (string) $index)[0]];
+            $name = $ap_interfaces[explode('.', (string) $index)[0]] ?? '';
             $sensors[] = new WirelessSensor(
-                'snr',
+                WirelessSensorType::Snr,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.4329.15.3.5.2.5.1.13.' . $index,
                 'ewc',
@@ -288,18 +290,18 @@ class Ewc extends OS implements
      * Discover wireless utilization.  This is in %. Type is utilization.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessUtilization()
+    public function discoverWirelessUtilization(): array
     {
         $oids = snmpwalk_cache_oid($this->getDeviceArray(), 'apPerfRadioCurrentChannelUtilization', [], 'HIPATH-WIRELESS-HWC-MIB');
-        $ap_interfaces = $this->getCacheByIndex('apName', 'HIPATH-WIRELESS-HWC-MIB');
+        $ap_interfaces = SnmpQuery::cache()->walk('HIPATH-WIRELESS-HWC-MIB::apName')->pluck();
 
         $sensors = [];
         foreach ($oids as $index => $entry) {
-            $name = $ap_interfaces[explode('.', (string) $index)[0]];
+            $name = $ap_interfaces[explode('.', (string) $index)[0]] ?? '';
             $sensors[] = new WirelessSensor(
-                'utilization',
+                WirelessSensorType::Utilization,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.4329.15.3.5.2.5.1.5.' . $index,
                 'ewc',

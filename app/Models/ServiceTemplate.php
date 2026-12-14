@@ -27,12 +27,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use LibreNMS\Alerting\QueryBuilderFluentParser;
 use Log;
 
 class ServiceTemplate extends BaseModel
 {
+    use HasFactory;
     public $timestamps = false;
     protected $primaryKey = 'id';
     protected $fillable = [
@@ -55,7 +58,7 @@ class ServiceTemplate extends BaseModel
         'disabled' => '0',
     ];
 
-    public static function boot()
+    public static function boot(): void
     {
         parent::boot();
 
@@ -78,7 +81,7 @@ class ServiceTemplate extends BaseModel
     }
 
     /**
-     * @return array{ignore: 'integer', disabled: 'integer', rules: 'array'}
+     * @return array<string, string>
      */
     protected function casts(): array
     {
@@ -94,7 +97,7 @@ class ServiceTemplate extends BaseModel
     /**
      * Update devices included in this template (dynamic only)
      */
-    public function updateDevices()
+    public function updateDevices(): void
     {
         if ($this->type == 'dynamic') {
             $this->devices()->sync(QueryBuilderFluentParser::fromJson($this->rules)->toQuery()
@@ -106,7 +109,7 @@ class ServiceTemplate extends BaseModel
      * Update the device template groups for the given device or device_id
      *
      * @param  Device|int  $device
-     * @return array
+     * @return array{attached: array<int>, detached: array<int>, updated: array<int>}
      */
     public static function updateServiceTemplatesForDevice($device)
     {
@@ -152,7 +155,7 @@ class ServiceTemplate extends BaseModel
      * Update the device template groups for the given device group or device_group_id
      *
      * @param  DeviceGroup|int  $deviceGroup
-     * @return array
+     * @return array{attached: array<int>, detached: array<int>, updated: array<int>}
      */
     public static function updateServiceTemplatesForDeviceGroup($deviceGroup)
     {
@@ -185,25 +188,30 @@ class ServiceTemplate extends BaseModel
      *
      * @return QueryBuilderFluentParser
      */
-    public function getDeviceParser()
+    public function getDeviceParser(): \LibreNMS\Alerting\QueryBuilderParser
     {
         return QueryBuilderFluentParser::fromJson($this->rules);
     }
 
     // ---- Query Scopes ----
 
-    /**
-     * @param  Builder  $query
-     * @return Builder
-     */
-    public function scopeIsDisabled($query)
+    /** @param  Builder<ServiceTemplate>  $query
+     *  @return Builder<ServiceTemplate> */
+    protected function scopeHasAccess(Builder $query, User $user): Builder
+    {
+        return $query;
+    }
+
+    /** @param  Builder<ServiceTemplate>  $query
+     *  @return Builder<ServiceTemplate> */
+    protected function scopeIsDisabled(Builder $query): Builder
     {
         return $query->where('disabled', 1);
     }
 
     // ---- Define Relationships ----
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Device, $this>
+     * @return BelongsToMany<Device, $this>
      */
     public function devices(): BelongsToMany
     {
@@ -211,15 +219,15 @@ class ServiceTemplate extends BaseModel
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\Service, $this>
+     * @return HasMany<Service, $this>
      */
-    public function services(): BelongsToMany
+    public function services(): HasMany
     {
-        return $this->belongsToMany(Service::class, 'service_templates_device', 'service_template_id', 'device_id');
+        return $this->hasMany(Service::class, 'service_template_id');
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<\App\Models\DeviceGroup, $this>
+     * @return BelongsToMany<DeviceGroup, $this>
      */
     public function groups(): BelongsToMany
     {

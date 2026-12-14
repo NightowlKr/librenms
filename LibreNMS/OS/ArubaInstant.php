@@ -29,10 +29,11 @@ namespace LibreNMS\OS;
 
 use App\Models\Device;
 use App\Models\EntPhysical;
+use App\Models\Processor;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
-use LibreNMS\Device\Processor;
 use LibreNMS\Device\WirelessSensor;
+use LibreNMS\Enum\WirelessSensorType;
 use LibreNMS\Interfaces\Discovery\OSDiscovery;
 use LibreNMS\Interfaces\Discovery\ProcessorDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessApCountDiscovery;
@@ -70,20 +71,27 @@ class ArubaInstant extends OS implements
 
     /**
      * Discover processors.
-     * Returns an array of LibreNMS\Device\Processor objects that have been discovered
+     * Returns a Collection of Processor models that have been discovered
      *
-     * @return array Processors
+     * @return Collection<Processor>
      */
-    public function discoverProcessors(): array
+    public function discoverProcessors(): Collection
     {
         return SnmpQuery::cache()->walk('AI-AP-MIB::aiAccessPointTable')
-            ->mapTable(function ($data, $aiAPMACAddress) {
+            ->mapTable(function ($data, $aiAPMACAddress): Processor {
                 $mac = Mac::parse($aiAPMACAddress);
                 $oid = '.1.3.6.1.4.1.14823.2.3.3.1.2.1.1.7.' . $mac->oid();
                 $description = $data['AI-AP-MIB::aiAPSerialNum'];
 
-                return Processor::discover('aruba-instant', $this->getDeviceId(), $oid, $mac->hex(), $description, 1, $data['AI-AP-MIB::aiAPCPUUtilization']);
-            })->all();
+                return new Processor([
+                    'processor_type' => 'aruba-instant',
+                    'processor_oid' => $oid,
+                    'processor_index' => $mac->hex(),
+                    'processor_descr' => $description,
+                    'processor_precision' => 1,
+                    'processor_usage' => $data['AI-AP-MIB::aiAPCPUUtilization'],
+                ]);
+            });
     }
 
     /**
@@ -110,11 +118,11 @@ class ArubaInstant extends OS implements
                 $description = sprintf('SSID %s Clients', $entry['AI-AP-MIB::aiSSID']);
                 $oids[] = $oid;
                 $total_clients += $entry['AI-AP-MIB::aiSSIDClientNum'];
-                $sensors[] = new WirelessSensor('clients', $this->getDeviceId(), $oid, 'aruba-instant', $index, $description, $entry['AI-AP-MIB::aiSSIDClientNum']);
+                $sensors[] = new WirelessSensor(WirelessSensorType::Clients, $this->getDeviceId(), $oid, 'aruba-instant', $index, $description, $entry['AI-AP-MIB::aiSSIDClientNum']);
             }
 
             // Total Clients across all SSIDs
-            $sensors[] = new WirelessSensor('clients', $this->getDeviceId(), $oids, 'aruba-instant', 'total-clients', 'Total Clients', $total_clients);
+            $sensors[] = new WirelessSensor(WirelessSensorType::Clients, $this->getDeviceId(), $oids, 'aruba-instant', 'total-clients', 'Total Clients', $total_clients);
 
             // Clients Per Radio
             foreach ($client_num as $index => $entry) {
@@ -123,7 +131,7 @@ class ArubaInstant extends OS implements
                     $oid = '.1.3.6.1.4.1.14823.2.3.3.1.2.2.1.21.' . $mac->oid() . '.' . $radio;
                     $description = sprintf('%s Radio %s', $ap_data[$index]['AI-AP-MIB::aiAPSerialNum'], $radio);
                     $sensor_index = sprintf('%s.%s', $mac->hex(), $radio);
-                    $sensors[] = new WirelessSensor('clients', $this->getDeviceId(), $oid, 'aruba-instant', $sensor_index, $description, $value['AI-AP-MIB::aiRadioClientNum']);
+                    $sensors[] = new WirelessSensor(WirelessSensorType::Clients, $this->getDeviceId(), $oid, 'aruba-instant', $sensor_index, $description, $value['AI-AP-MIB::aiRadioClientNum']);
                 }
             }
         } else {
@@ -134,7 +142,7 @@ class ArubaInstant extends OS implements
             $total_clients = count($client_data);
             $oid = '.1.3.6.1.4.1.14823.2.3.3.1.2.4.1.1';
 
-            $sensors[] = new WirelessSensor('clients', $this->getDeviceId(), $oid, 'aruba-instant', 'total-clients', 'Total Clients', $total_clients);
+            $sensors[] = new WirelessSensor(WirelessSensorType::Clients, $this->getDeviceId(), $oid, 'aruba-instant', 'total-clients', 'Total Clients', $total_clients);
         }
 
         return $sensors;
@@ -144,7 +152,7 @@ class ArubaInstant extends OS implements
      * Discover wireless AP counts. Type is ap-count.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
     public function discoverWirelessApCount(): array
     {
@@ -155,7 +163,7 @@ class ArubaInstant extends OS implements
 
         $oid = '.1.3.6.1.4.1.14823.2.3.3.1.2.1.1.4';
 
-        $sensors[] = new WirelessSensor('ap-count', $this->getDeviceId(), $oid, 'aruba-instant', 'total-aps', 'Total APs', $total_aps);
+        $sensors[] = new WirelessSensor(WirelessSensorType::ApCount, $this->getDeviceId(), $oid, 'aruba-instant', 'total-aps', 'Total APs', $total_aps);
 
         return $sensors;
     }
@@ -171,11 +179,11 @@ class ArubaInstant extends OS implements
         $sn = SnmpQuery::cache()->walk('AI-AP-MIB::aiAPSerialNum')->table(1);
 
         return SnmpQuery::walk('AI-AP-MIB::aiRadioChannel')
-            ->mapTable(function ($data, $aiRadioAPMACAddress, $aiRadioIndex) use ($sn) {
+            ->mapTable(function ($data, $aiRadioAPMACAddress, $aiRadioIndex) use ($sn): WirelessSensor {
                 $mac = Mac::parse($aiRadioAPMACAddress);
 
                 return new WirelessSensor(
-                    'frequency',
+                    WirelessSensorType::Frequency,
                     $this->getDeviceId(),
                     '.1.3.6.1.4.1.14823.2.3.3.1.2.2.1.4.' . $mac->oid() . '.' . $aiRadioIndex,
                     'aruba-instant',
@@ -189,19 +197,17 @@ class ArubaInstant extends OS implements
     /**
      * Discover wireless noise floor. This is in dBm/Hz. Type is noise-floor.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
-     *
-     * @return array
      */
     public function discoverWirelessNoiseFloor(): array
     {
         $sn = SnmpQuery::cache()->walk('AI-AP-MIB::aiAPSerialNum')->table(1);
 
         return SnmpQuery::walk('AI-AP-MIB::aiRadioNoiseFloor')
-            ->mapTable(function ($data, $aiRadioAPMACAddress, $aiRadioIndex) use ($sn) {
+            ->mapTable(function ($data, $aiRadioAPMACAddress, $aiRadioIndex) use ($sn): WirelessSensor {
                 $mac = Mac::parse($aiRadioAPMACAddress);
 
                 return new WirelessSensor(
-                    'noise-floor',
+                    WirelessSensorType::NoiseFloor,
                     $this->getDeviceId(),
                     '.1.3.6.1.4.1.14823.2.3.3.1.2.2.1.6.' . $mac->oid() . '.' . $aiRadioIndex,
                     'aruba-instant',
@@ -216,19 +222,17 @@ class ArubaInstant extends OS implements
     /**
      * Discover wireless tx or rx power. This is in dBm. Type is power.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
-     *
-     * @return array
      */
     public function discoverWirelessPower(): array
     {
         $sn = SnmpQuery::cache()->walk('AI-AP-MIB::aiAPSerialNum')->table(1);
 
         return SnmpQuery::walk('AI-AP-MIB::aiRadioTransmitPower')
-            ->mapTable(function ($data, $aiRadioAPMACAddress, $aiRadioIndex) use ($sn) {
+            ->mapTable(function ($data, $aiRadioAPMACAddress, $aiRadioIndex) use ($sn): WirelessSensor {
                 $mac = Mac::parse($aiRadioAPMACAddress);
 
                 return new WirelessSensor(
-                    'power',
+                    WirelessSensorType::Power,
                     $this->getDeviceId(),
                     '.1.3.6.1.4.1.14823.2.3.3.1.2.2.1.5.' . $mac->oid() . '.' . $aiRadioIndex,
                     'aruba-instant',
@@ -250,11 +254,11 @@ class ArubaInstant extends OS implements
         $sn = SnmpQuery::cache()->walk('AI-AP-MIB::aiAPSerialNum')->table(1);
 
         return SnmpQuery::walk('AI-AP-MIB::aiRadioUtilization64')
-            ->mapTable(function ($data, $aiRadioAPMACAddress, $aiRadioIndex) use ($sn) {
+            ->mapTable(function ($data, $aiRadioAPMACAddress, $aiRadioIndex) use ($sn): WirelessSensor {
                 $mac = Mac::parse($aiRadioAPMACAddress);
 
                 return new WirelessSensor(
-                    'utilization',
+                    WirelessSensorType::Utilization,
                     $this->getDeviceId(),
                     '.1.3.6.1.4.1.14823.2.3.3.1.2.2.1.8.' . $mac->oid() . '.' . $aiRadioIndex,
                     'aruba-instant',
@@ -280,7 +284,7 @@ class ArubaInstant extends OS implements
      * @param  array  $sensors  Array of sensors needed to be polled
      * @return array of polled data
      */
-    public function pollWirelessFrequency(array $sensors)
+    public function pollWirelessFrequency(array $sensors): array
     {
         return $this->pollWirelessChannelAsFrequency($sensors, $this->decodeChannel(...));
     }
@@ -292,7 +296,7 @@ class ArubaInstant extends OS implements
      * @param  array  $sensors  Array of sensors needed to be polled
      * @return array of polled data
      */
-    public function pollWirelessClients(array $sensors)
+    public function pollWirelessClients(array $sensors): array
     {
         $data = [];
         if (! empty($sensors)) {
@@ -307,7 +311,7 @@ class ArubaInstant extends OS implements
                 }
             } else {
                 // version is lower than 8.4.0.0
-                if (count($sensors) == 1) {
+                if (count($sensors) === 1) {
                     $client_data = SnmpQuery::walk('AI-AP-MIB::aiClientMACAddress')->values();
                     $data[$sensors[0]['sensor_id']] = count($client_data);
                 }
@@ -324,10 +328,10 @@ class ArubaInstant extends OS implements
      * @param  array  $sensors  Array of sensors needed to be polled
      * @return array of polled data
      */
-    public function pollWirelessApCount(array $sensors)
+    public function pollWirelessApCount(array $sensors): array
     {
         $data = [];
-        if (! empty($sensors) && count($sensors) == 1) {
+        if (! empty($sensors) && count($sensors) === 1) {
             $ap_data = SnmpQuery::walk('AI-AP-MIB::aiAPSerialNum')->values();
             $data[$sensors[0]['sensor_id']] = count($ap_data);
         }

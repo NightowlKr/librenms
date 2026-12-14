@@ -4250,6 +4250,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4269,6 +4270,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4288,6 +4290,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4307,6 +4310,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4326,6 +4330,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4345,6 +4350,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4364,6 +4370,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4383,6 +4390,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4402,6 +4410,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4421,6 +4430,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4440,6 +4450,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4459,6 +4470,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4478,6 +4490,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4497,6 +4510,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4516,6 +4530,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4535,6 +4550,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4554,6 +4570,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4573,6 +4590,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4592,6 +4610,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4611,6 +4630,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 },
                 {
@@ -4630,6 +4650,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 }
             ]
@@ -4640,7 +4661,6 @@
         "discovery": {
             "processors": [
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.2021.11.11.0",
                     "processor_index": "0",
@@ -4731,8 +4751,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.3.6.4.1.6.701",
                     "sensor_index": "speedMultilinePortXCVDMITxBias.701",
                     "sensor_type": "pandacom",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Slot 7 Line Port 1 Tx Current",
                     "group": "transceiver",
+                    "category": null,
                     "sensor_divisor": 100000,
                     "sensor_multiplier": 1,
                     "sensor_current": 2.0e-5,
@@ -4756,8 +4778,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.3.3.7.1.4.901",
                     "sensor_index": "speedDuallineFCPortXCVDMIRxLevel.901",
                     "sensor_type": "pandacom",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Slot 9 Port 1 Rx Power",
                     "group": "transceiver",
+                    "category": null,
                     "sensor_divisor": 100,
                     "sensor_multiplier": 1,
                     "sensor_current": -11.2,
@@ -4781,8 +4805,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.3.3.7.1.5.901",
                     "sensor_index": "speedDuallineFCPortXCVDMITxLevel.901",
                     "sensor_type": "pandacom",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Slot 9 Port 1 Tx Power",
                     "group": "transceiver",
+                    "category": null,
                     "sensor_divisor": 100,
                     "sensor_multiplier": 1,
                     "sensor_current": 1.61,
@@ -4806,8 +4832,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.1.1.7.0",
                     "sensor_index": "nmAAlarmState.0",
                     "sensor_type": "SPEEDCARRIER-MIB::nmAAlarmState",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Agent",
                     "group": "Alarms",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -4831,8 +4859,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.2.1.5.0",
                     "sensor_index": "nmFanState.0",
                     "sensor_type": "SPEEDCARRIER-MIB::nmFanState",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Fans",
                     "group": "Alarms",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 3,
@@ -4856,8 +4886,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.2.1.3.0",
                     "sensor_index": "nmPSU1Status.0",
                     "sensor_type": "SPEEDCARRIER-MIB::nmPSU1Status",
+                    "sensor_source": "yaml",
                     "sensor_descr": "PSU 1",
                     "group": "Alarms",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 3,
@@ -4881,8 +4913,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.2.1.4.0",
                     "sensor_index": "nmPSU2Status.0",
                     "sensor_type": "SPEEDCARRIER-MIB::nmPSU2Status",
+                    "sensor_source": "yaml",
                     "sensor_descr": "PSU 2",
                     "group": "Alarms",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 3,
@@ -4906,8 +4940,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.2.1.12.0",
                     "sensor_index": "nmPSU3Status.0",
                     "sensor_type": "SPEEDCARRIER-MIB::nmPSU3Status",
+                    "sensor_source": "yaml",
                     "sensor_descr": "PSU 3",
                     "group": "Alarms",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -4931,8 +4967,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.3.3.1.1.7.4",
                     "sensor_index": "speedDuallineFCMTemperature.4",
                     "sensor_type": "pandacom",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Slot 4 Temperature",
                     "group": "Chassis",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 23,
@@ -4956,8 +4994,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.3.3.1.1.7.9",
                     "sensor_index": "speedDuallineFCMTemperature.9",
                     "sensor_type": "pandacom",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Slot 9 Temperature",
                     "group": "Chassis",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 22,
@@ -4981,8 +5021,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.3.3.7.1.7.901",
                     "sensor_index": "speedDuallineFCPortXCVDMITemp.901",
                     "sensor_type": "pandacom",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Slot 9 Port 1 Temperature",
                     "group": "transceiver",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 21,
@@ -5006,8 +5048,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.3.6.1.1.7.7",
                     "sensor_index": "speedMultilineMTemperature.7",
                     "sensor_type": "pandacom",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Slot 7 Temperature",
                     "group": "Chassis",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 24,
@@ -5031,8 +5075,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.3.6.4.1.7.701",
                     "sensor_index": "speedMultilinePortXCVDMITemp.701",
                     "sensor_type": "pandacom",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Slot 7 Port 1 Temperature",
                     "group": "transceiver",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 16,
@@ -5056,8 +5102,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.3.6.4.1.7.702",
                     "sensor_index": "speedMultilinePortXCVDMITemp.702",
                     "sensor_type": "pandacom",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Slot 7 Port 2 Temperature",
                     "group": "transceiver",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 12,
@@ -5081,8 +5129,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.3.6.4.1.7.703",
                     "sensor_index": "speedMultilinePortXCVDMITemp.703",
                     "sensor_type": "pandacom",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Slot 7 Port 3 Temperature",
                     "group": "transceiver",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 20,
@@ -5106,8 +5156,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3652.3.3.6.4.1.7.704",
                     "sensor_index": "speedMultilinePortXCVDMITemp.704",
                     "sensor_type": "pandacom",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Slot 7 Port 4 Temperature",
                     "group": "transceiver",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 12,
@@ -5129,133 +5181,114 @@
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmAAlarmState",
                     "state_descr": "off",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmAAlarmState",
                     "state_descr": "on",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmFanState",
                     "state_descr": "not Available",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmFanState",
                     "state_descr": "Ok",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmFanState",
                     "state_descr": "Failed",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmFanState",
                     "state_descr": "not Installed",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmPSU1Status",
                     "state_descr": "not Installed",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmPSU1Status",
                     "state_descr": "Critical",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmPSU1Status",
                     "state_descr": "Warning",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmPSU1Status",
                     "state_descr": "Ok",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmPSU2Status",
                     "state_descr": "not Installed",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmPSU2Status",
                     "state_descr": "Critical",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmPSU2Status",
                     "state_descr": "Warning",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmPSU2Status",
                     "state_descr": "Ok",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmPSU3Status",
                     "state_descr": "not Installed",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmPSU3Status",
                     "state_descr": "Critical",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmPSU3Status",
                     "state_descr": "Warning",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmPSU3Status",
                     "state_descr": "Ok",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "SPEEDCARRIER-MIB::nmPSU3Status",
                     "state_descr": "not Available",
-                    "state_draw_graph": 1,
                     "state_value": 255,
                     "state_generic_value": 0
                 }

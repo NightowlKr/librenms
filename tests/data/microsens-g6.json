@@ -1250,6 +1250,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": null,
+                    "entPhysicalMfgDate": null,
                     "ifIndex": null
                 }
             ]
@@ -1260,7 +1261,6 @@
         "discovery": {
             "processors": [
                 {
-                    "entPhysicalIndex": 0,
                     "hrDeviceIndex": 0,
                     "processor_oid": ".1.3.6.1.4.1.2021.11.11.0",
                     "processor_index": "0",
@@ -1351,8 +1351,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.4.4",
                     "sensor_index": "statusOutputCurrent.4",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-4 Current",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 0.083,
@@ -1376,8 +1378,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.34.100.1.18.0",
                     "sensor_index": "informationRxPower.0",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "SFP-0 SFP13020GE0BAA6 2B7BD10810 RX Power",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": -7,
@@ -1401,8 +1405,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.34.100.1.18.1",
                     "sensor_index": "informationRxPower.1",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "SFP-1 SFP13020GE0BAA6 2B7BD10809 RX Power",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": -7.4,
@@ -1426,8 +1432,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.34.100.1.18.0",
                     "sensor_index": "informationTxPower.0",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "SFP-0 SFP13020GE0BAA6 2B7BD10810 TX Power",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": -5.8,
@@ -1451,8 +1459,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.34.100.1.18.1",
                     "sensor_index": "informationTxPower.1",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "SFP-1 SFP13020GE0BAA6 2B7BD10809 TX Power",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": -5.5,
@@ -1476,8 +1486,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.100.0",
                     "sensor_index": "poeTotalPowerConsumed.0",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Total Power Consumed",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 4.537,
@@ -1501,8 +1513,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.6.4",
                     "sensor_index": "statusOutputPower.4",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-4 Wattage",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 4.537,
@@ -1526,8 +1540,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.31.103.0",
                     "sensor_index": "hardwareFanStatus.0",
                     "sensor_type": "hardwareFanStatus",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Fan Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -1551,8 +1567,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.31.100.0",
                     "sensor_index": "hardwarePowerSupply1Status.0",
                     "sensor_type": "hardwarePowerSupply1Status",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Power Supply 1 Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -1576,8 +1594,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.31.101.0",
                     "sensor_index": "hardwarePowerSupply2Status.0",
                     "sensor_type": "hardwarePowerSupply2Status",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Power Supply 2 Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 4,
@@ -1601,8 +1621,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.31.104.0",
                     "sensor_index": "hardwareSdCardStatus.0",
                     "sensor_type": "hardwareSdCardStatus",
+                    "sensor_source": "yaml",
                     "sensor_descr": "SD Card Status Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -1626,8 +1648,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.2.1",
                     "sensor_index": "statusCondition.1",
                     "sensor_type": "statusCondition",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-1 Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -1651,8 +1675,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.2.2",
                     "sensor_index": "statusCondition.2",
                     "sensor_type": "statusCondition",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-2 Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -1676,8 +1702,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.2.3",
                     "sensor_index": "statusCondition.3",
                     "sensor_type": "statusCondition",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-3 Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -1701,8 +1729,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.2.4",
                     "sensor_index": "statusCondition.4",
                     "sensor_type": "statusCondition",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-4 Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 3,
@@ -1726,8 +1756,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.2.4",
                     "sensor_index": "statusDeterminedClass.4",
                     "sensor_type": "statusDeterminedClass",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-4 Class",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 3,
@@ -1751,8 +1783,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.30.105.0",
                     "sensor_index": "systemClimateLevel.0",
                     "sensor_type": "systemClimateLevel",
+                    "sensor_source": "yaml",
                     "sensor_descr": "System Temperature State",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 3,
@@ -1776,21 +1810,23 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.34.100.1.20.0",
                     "sensor_index": "informationTemperature.0",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "SFP-0 SFP13020GE0BAA6 2B7BD10810 Temperature",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
-                    "sensor_current": 17.5,
-                    "sensor_limit": 37.5,
+                    "sensor_current": 63.5,
+                    "sensor_limit": 83.5,
                     "sensor_limit_warn": null,
-                    "sensor_limit_low": 7.5,
+                    "sensor_limit_low": 53.5,
                     "sensor_limit_low_warn": null,
                     "sensor_alert": 1,
                     "sensor_custom": "No",
                     "entPhysicalIndex": null,
                     "entPhysicalIndex_measured": null,
                     "sensor_prev": null,
-                    "user_func": "fahrenheit_to_celsius",
+                    "user_func": null,
                     "rrd_type": "GAUGE",
                     "state_name": null
                 },
@@ -1801,21 +1837,23 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.34.100.1.20.1",
                     "sensor_index": "informationTemperature.1",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "SFP-1 SFP13020GE0BAA6 2B7BD10809 Temperature",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
-                    "sensor_current": 17.56,
-                    "sensor_limit": 37.56,
+                    "sensor_current": 63.6,
+                    "sensor_limit": 83.6,
                     "sensor_limit_warn": null,
-                    "sensor_limit_low": 7.56,
+                    "sensor_limit_low": 53.6,
                     "sensor_limit_low_warn": null,
                     "sensor_alert": 1,
                     "sensor_custom": "No",
                     "entPhysicalIndex": null,
                     "entPhysicalIndex_measured": null,
                     "sensor_prev": null,
-                    "user_func": "fahrenheit_to_celsius",
+                    "user_func": null,
                     "rrd_type": "GAUGE",
                     "state_name": null
                 },
@@ -1826,8 +1864,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.30.104.0",
                     "sensor_index": "systemTemperature.0",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "System Temperature",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 53,
@@ -1851,8 +1891,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.5.4",
                     "sensor_index": "statusOutputVoltage.4",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-4 Voltage",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 54.51,
@@ -1874,343 +1916,294 @@
                 {
                     "state_name": "hardwareFanStatus",
                     "state_descr": "unused",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwareFanStatus",
                     "state_descr": "Ok",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "hardwareFanStatus",
                     "state_descr": "degraded",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "hardwareFanStatus",
                     "state_descr": "fail",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "hardwareFanStatus",
                     "state_descr": "missing",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "hardwarePowerSupply1Status",
                     "state_descr": "Ok",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "hardwarePowerSupply1Status",
                     "state_descr": "overload",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "hardwarePowerSupply1Status",
                     "state_descr": "inputLow",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "hardwarePowerSupply1Status",
                     "state_descr": "fuseFail",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "hardwarePowerSupply1Status",
                     "state_descr": "notApplicable",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwarePowerSupply1Status",
                     "state_descr": "unmanaged",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwarePowerSupply1Status",
                     "state_descr": "notInstalled",
-                    "state_draw_graph": 1,
                     "state_value": 6,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwarePowerSupply2Status",
                     "state_descr": "Ok",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "hardwarePowerSupply2Status",
                     "state_descr": "overload",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "hardwarePowerSupply2Status",
                     "state_descr": "inputLow",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "hardwarePowerSupply2Status",
                     "state_descr": "fuseFail",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "hardwarePowerSupply2Status",
                     "state_descr": "notApplicable",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwarePowerSupply2Status",
                     "state_descr": "unmanaged",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwarePowerSupply2Status",
                     "state_descr": "notInstalled",
-                    "state_draw_graph": 1,
                     "state_value": 6,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwareSdCardStatus",
                     "state_descr": "empty",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwareSdCardStatus",
                     "state_descr": "inserted",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "hardwareSdCardStatus",
                     "state_descr": "writeProtected",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "hardwareSdCardStatus",
                     "state_descr": "writing",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "disabled",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "powerOff",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "discovering",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "powered",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "classMismatch",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "shortCircuit",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "rejected",
-                    "state_draw_graph": 1,
                     "state_value": 6,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "overCurrent",
-                    "state_draw_graph": 1,
                     "state_value": 7,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "overTemp",
-                    "state_draw_graph": 1,
                     "state_value": 8,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "voltageTooLow",
-                    "state_draw_graph": 1,
                     "state_value": 9,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "isClass0",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "isClass1",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "isClass2",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "isClass3",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "isClass4",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "isOverload",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "probesNotEqual",
-                    "state_draw_graph": 1,
                     "state_value": 7,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "isUnknown",
-                    "state_draw_graph": 1,
                     "state_value": 255,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "Unknown",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "criticalLow",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "low",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "normal",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "increased",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "high",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "criticalHigh",
-                    "state_draw_graph": 1,
                     "state_value": 6,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "shutdown",
-                    "state_draw_graph": 1,
                     "state_value": 7,
                     "state_generic_value": 2
                 }
@@ -2225,8 +2218,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.4.4",
                     "sensor_index": "statusOutputCurrent.4",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-4 Current",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 0.083,
@@ -2250,8 +2245,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.34.100.1.18.0",
                     "sensor_index": "informationRxPower.0",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "SFP-0 SFP13020GE0BAA6 2B7BD10810 RX Power",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": -5.8,
@@ -2275,8 +2272,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.34.100.1.18.1",
                     "sensor_index": "informationRxPower.1",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "SFP-1 SFP13020GE0BAA6 2B7BD10809 RX Power",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": -5.5,
@@ -2300,8 +2299,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.34.100.1.18.0",
                     "sensor_index": "informationTxPower.0",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "SFP-0 SFP13020GE0BAA6 2B7BD10810 TX Power",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": -5.8,
@@ -2325,8 +2326,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.34.100.1.18.1",
                     "sensor_index": "informationTxPower.1",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "SFP-1 SFP13020GE0BAA6 2B7BD10809 TX Power",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": -5.5,
@@ -2350,8 +2353,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.100.0",
                     "sensor_index": "poeTotalPowerConsumed.0",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Total Power Consumed",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 4.537,
@@ -2375,8 +2380,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.6.4",
                     "sensor_index": "statusOutputPower.4",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-4 Wattage",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 4.537,
@@ -2400,8 +2407,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.31.103.0",
                     "sensor_index": "hardwareFanStatus.0",
                     "sensor_type": "hardwareFanStatus",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Fan Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -2425,8 +2434,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.31.100.0",
                     "sensor_index": "hardwarePowerSupply1Status.0",
                     "sensor_type": "hardwarePowerSupply1Status",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Power Supply 1 Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -2450,8 +2461,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.31.101.0",
                     "sensor_index": "hardwarePowerSupply2Status.0",
                     "sensor_type": "hardwarePowerSupply2Status",
+                    "sensor_source": "yaml",
                     "sensor_descr": "Power Supply 2 Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 4,
@@ -2475,8 +2488,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.31.104.0",
                     "sensor_index": "hardwareSdCardStatus.0",
                     "sensor_type": "hardwareSdCardStatus",
+                    "sensor_source": "yaml",
                     "sensor_descr": "SD Card Status Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -2500,8 +2515,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.2.1",
                     "sensor_index": "statusCondition.1",
                     "sensor_type": "statusCondition",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-1 Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -2525,8 +2542,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.2.2",
                     "sensor_index": "statusCondition.2",
                     "sensor_type": "statusCondition",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-2 Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -2550,8 +2569,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.2.3",
                     "sensor_index": "statusCondition.3",
                     "sensor_type": "statusCondition",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-3 Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -2575,8 +2596,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.2.4",
                     "sensor_index": "statusCondition.4",
                     "sensor_type": "statusCondition",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-4 Status",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 3,
@@ -2600,8 +2623,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.2.4",
                     "sensor_index": "statusDeterminedClass.4",
                     "sensor_type": "statusDeterminedClass",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-4 Class",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 3,
@@ -2625,8 +2650,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.30.105.0",
                     "sensor_index": "systemClimateLevel.0",
                     "sensor_type": "systemClimateLevel",
+                    "sensor_source": "yaml",
                     "sensor_descr": "System Temperature State",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 3,
@@ -2650,21 +2677,23 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.34.100.1.20.0",
                     "sensor_index": "informationTemperature.0",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "SFP-0 SFP13020GE0BAA6 2B7BD10810 Temperature",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
-                    "sensor_current": 17.5,
-                    "sensor_limit": 37.5,
+                    "sensor_current": 63.5,
+                    "sensor_limit": 83.5,
                     "sensor_limit_warn": null,
-                    "sensor_limit_low": 7.5,
+                    "sensor_limit_low": 53.5,
                     "sensor_limit_low_warn": null,
                     "sensor_alert": 1,
                     "sensor_custom": "No",
                     "entPhysicalIndex": null,
                     "entPhysicalIndex_measured": null,
                     "sensor_prev": null,
-                    "user_func": "fahrenheit_to_celsius",
+                    "user_func": null,
                     "rrd_type": "GAUGE",
                     "state_name": null
                 },
@@ -2675,21 +2704,23 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.34.100.1.20.1",
                     "sensor_index": "informationTemperature.1",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "SFP-1 SFP13020GE0BAA6 2B7BD10809 Temperature",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
-                    "sensor_current": 17.56,
-                    "sensor_limit": 37.56,
+                    "sensor_current": 63.6,
+                    "sensor_limit": 83.6,
                     "sensor_limit_warn": null,
-                    "sensor_limit_low": 7.56,
+                    "sensor_limit_low": 53.6,
                     "sensor_limit_low_warn": null,
                     "sensor_alert": 1,
                     "sensor_custom": "No",
                     "entPhysicalIndex": null,
                     "entPhysicalIndex_measured": null,
                     "sensor_prev": null,
-                    "user_func": "fahrenheit_to_celsius",
+                    "user_func": null,
                     "rrd_type": "GAUGE",
                     "state_name": null
                 },
@@ -2700,8 +2731,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.30.104.0",
                     "sensor_index": "systemTemperature.0",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "System Temperature",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 53,
@@ -2725,8 +2758,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.3181.10.6.1.33.101.1.5.4",
                     "sensor_index": "statusOutputVoltage.4",
                     "sensor_type": "microsens-g6",
+                    "sensor_source": "yaml",
                     "sensor_descr": "POE Port-4 Voltage",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 54.51,
@@ -2748,343 +2783,294 @@
                 {
                     "state_name": "hardwareFanStatus",
                     "state_descr": "unused",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwareFanStatus",
                     "state_descr": "Ok",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "hardwareFanStatus",
                     "state_descr": "degraded",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "hardwareFanStatus",
                     "state_descr": "fail",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "hardwareFanStatus",
                     "state_descr": "missing",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "hardwarePowerSupply1Status",
                     "state_descr": "Ok",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "hardwarePowerSupply1Status",
                     "state_descr": "overload",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "hardwarePowerSupply1Status",
                     "state_descr": "inputLow",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "hardwarePowerSupply1Status",
                     "state_descr": "fuseFail",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "hardwarePowerSupply1Status",
                     "state_descr": "notApplicable",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwarePowerSupply1Status",
                     "state_descr": "unmanaged",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwarePowerSupply1Status",
                     "state_descr": "notInstalled",
-                    "state_draw_graph": 1,
                     "state_value": 6,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwarePowerSupply2Status",
                     "state_descr": "Ok",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "hardwarePowerSupply2Status",
                     "state_descr": "overload",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "hardwarePowerSupply2Status",
                     "state_descr": "inputLow",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "hardwarePowerSupply2Status",
                     "state_descr": "fuseFail",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "hardwarePowerSupply2Status",
                     "state_descr": "notApplicable",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwarePowerSupply2Status",
                     "state_descr": "unmanaged",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwarePowerSupply2Status",
                     "state_descr": "notInstalled",
-                    "state_draw_graph": 1,
                     "state_value": 6,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwareSdCardStatus",
                     "state_descr": "empty",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "hardwareSdCardStatus",
                     "state_descr": "inserted",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "hardwareSdCardStatus",
                     "state_descr": "writeProtected",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "hardwareSdCardStatus",
                     "state_descr": "writing",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "disabled",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "powerOff",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "discovering",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "powered",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "classMismatch",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "shortCircuit",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "rejected",
-                    "state_draw_graph": 1,
                     "state_value": 6,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "overCurrent",
-                    "state_draw_graph": 1,
                     "state_value": 7,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "overTemp",
-                    "state_draw_graph": 1,
                     "state_value": 8,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusCondition",
                     "state_descr": "voltageTooLow",
-                    "state_draw_graph": 1,
                     "state_value": 9,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "isClass0",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "isClass1",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "isClass2",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "isClass3",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "isClass4",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "isOverload",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "probesNotEqual",
-                    "state_draw_graph": 1,
                     "state_value": 7,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "statusDeterminedClass",
                     "state_descr": "isUnknown",
-                    "state_draw_graph": 1,
                     "state_value": 255,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "Unknown",
-                    "state_draw_graph": 1,
                     "state_value": 0,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "criticalLow",
-                    "state_draw_graph": 1,
                     "state_value": 1,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "low",
-                    "state_draw_graph": 1,
                     "state_value": 2,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "normal",
-                    "state_draw_graph": 1,
                     "state_value": 3,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "increased",
-                    "state_draw_graph": 1,
                     "state_value": 4,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "high",
-                    "state_draw_graph": 1,
                     "state_value": 5,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "criticalHigh",
-                    "state_draw_graph": 1,
                     "state_value": 6,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "systemClimateLevel",
                     "state_descr": "shutdown",
-                    "state_draw_graph": 1,
                     "state_value": 7,
                     "state_generic_value": 2
                 }

@@ -27,12 +27,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
-class Ipv6Network extends Model
+class Ipv6Network extends BaseModel
 {
+    use HasFactory;
+
     public $timestamps = false;
     protected $primaryKey = 'ipv6_network_id';
     protected $fillable = [
@@ -40,9 +43,25 @@ class Ipv6Network extends Model
         'context_name',
     ];
 
+    // ---- Query scopes ----
+
+    /**
+     * Networks with an address on a port the user can reach, or without addresses, see applyAccessRule().
+     *
+     * @param  Builder<Ipv6Network>  $query
+     * @return Builder<Ipv6Network>
+     */
+    protected function scopeHasAccess(Builder $query, User $user): Builder
+    {
+        return $this->applyAccessRule($query, $user, fn (Builder $query): Builder => $query
+            ->where(fn (Builder $query): Builder => $query
+                ->whereHas('connectedPorts', fn (Builder $ports): Builder => static::wherePortReachable($ports, $user, 'ports.port_id', 'ports.device_id'))
+                ->orWhereDoesntHave('connectedPorts')));
+    }
+
     // ---- Define Relationships ----
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<\App\Models\Ipv6Address, $this>
+     * @return HasMany<Ipv6Address, $this>
      */
     public function ipv6(): HasMany
     {
@@ -50,10 +69,17 @@ class Ipv6Network extends Model
     }
 
     /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasManyThrough<\App\Models\Port, \App\Models\Ipv6Address, $this>
+     * @return HasManyThrough<Port, Ipv6Address, $this>
      */
     public function connectedPorts(): HasManyThrough
     {
-        return $this->hasManyThrough(Port::class, Ipv6Address::class, 'ipv6_network_id', 'port_id', 'ipv6_network_id', 'port_id');
+        return $this->hasManyThrough(
+            Port::class,
+            Ipv6Address::class,
+            'ipv6_network_id',
+            'port_id',
+            'ipv6_network_id',
+            'port_id',
+        );
     }
 }

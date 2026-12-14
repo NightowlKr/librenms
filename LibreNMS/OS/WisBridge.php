@@ -29,6 +29,7 @@ namespace LibreNMS\OS;
 use App\Models\Device;
 use App\Models\Location;
 use LibreNMS\Device\WirelessSensor;
+use LibreNMS\Enum\WirelessSensorType;
 use LibreNMS\Interfaces\Discovery\OSDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessCapacityDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessCcqDiscovery;
@@ -85,14 +86,14 @@ class WisBridge extends OS implements
      * Discover wireless frequency.  This is in Hz. Type is frequency.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessFrequency()
+    public function discoverWirelessFrequency(): array
     {
         $oid = '.1.3.6.1.4.1.62821.1.4.1.1.4.1'; //WIS-BRIDGE-MIB::wisRadioFreq.1
 
         return [
-            new WirelessSensor('frequency', $this->getDeviceId(), $oid, 'wis-bridge', 1, 'Radio Frequency'),
+            new WirelessSensor(WirelessSensorType::Frequency, $this->getDeviceId(), $oid, 'wis-bridge', 1, 'Radio Frequency'),
         ];
     }
 
@@ -100,14 +101,14 @@ class WisBridge extends OS implements
      * Discover wireless capacity.  This is a percent. Type is capacity.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessCapacity()
+    public function discoverWirelessCapacity(): array
     {
         $oid = '.1.3.6.1.4.1.62821.1.4.6.1.4.1';
 
         return [
-            new WirelessSensor('capacity', $this->getDeviceId(), $oid, 'wis-bridge', 1, 'wisMax Capacity'),
+            new WirelessSensor(WirelessSensorType::Capacity, $this->getDeviceId(), $oid, 'wis-bridge', 1, 'wisMax Capacity'),
         ];
     }
 
@@ -115,15 +116,15 @@ class WisBridge extends OS implements
      * Discover wireless client connection quality.  This is a percent. Type is ccq.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessCcq()
+    public function discoverWirelessCcq(): array
     {
         $oid = '.1.3.6.1.4.1.62821.1.4.3.1.7.1'; //WIS-BRIDGE-MIB::wisWlStatCcq.1
         $oid = '';
 
         return [
-            new WirelessSensor('ccq', $this->getDeviceId(), $oid, 'wis-bridge', 1, 'CCQ'),
+            new WirelessSensor(WirelessSensorType::Ccq, $this->getDeviceId(), $oid, 'wis-bridge', 1, 'CCQ'),
         ];
     }
 
@@ -131,14 +132,14 @@ class WisBridge extends OS implements
      * Discover wireless client counts. Type is clients.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessClients()
+    public function discoverWirelessClients(): array
     {
         $oid = '.1.3.6.1.4.1.62821.1.4.3.1.15.1'; //WIS-BRIDGE-MIB::wisWlStatStaCount.1
 
         return [
-            new WirelessSensor('clients', $this->getDeviceId(), $oid, 'wis-bridge', 1, 'Clients'),
+            new WirelessSensor(WirelessSensorType::Clients, $this->getDeviceId(), $oid, 'wis-bridge', 1, 'Clients'),
         ];
     }
 
@@ -146,15 +147,15 @@ class WisBridge extends OS implements
      * Discover wireless distance.  This is in kilometers. Type is distance.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessDistance()
+    public function discoverWirelessDistance(): array
     {
         $oid = '.1.3.6.1.4.1.62821.1.4.1.1.7.1'; //WIS-BRIDGE-MIB::wisRadioDistance.1
         $oid = '';
 
         return [
-            new WirelessSensor('distance', $this->getDeviceId(), $oid, 'wis-bridge', 1, 'Distance', null, 1, 1000),
+            new WirelessSensor(WirelessSensorType::Distance, $this->getDeviceId(), $oid, 'wis-bridge', 1, 'Distance', null, 1, 1000),
         ];
     }
 
@@ -162,14 +163,14 @@ class WisBridge extends OS implements
      * Discover wireless noise floor. This is in dBm/Hz. Type is noise-floor.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessNoiseFloor()
+    public function discoverWirelessNoiseFloor(): array
     {
         $oid = '.1.3.6.1.4.1.62821.1.4.3.1.8.1'; //WIS-BRIDGE-MIB::wisWlStatNoiseFloor.1
 
         return [
-            new WirelessSensor('noise-floor', $this->getDeviceId(), $oid, 'wis-bridge', 1, 'Noise Floor'),
+            new WirelessSensor(WirelessSensorType::NoiseFloor, $this->getDeviceId(), $oid, 'wis-bridge', 1, 'Noise Floor'),
         ];
     }
 
@@ -177,16 +178,16 @@ class WisBridge extends OS implements
      * Discover wireless tx or rx power. This is in dBm. Type is power.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessPower()
+    public function discoverWirelessPower(): array
     {
         $tx_oid = '.1.3.6.1.4.1.62821.1.4.1.1.6.1'; //WIS-BRIDGE-MIB::wisRadioTxPower.1
         $rx_oid = '.1.3.6.1.4.1.62821.1.4.3.1.5.1'; //WIS-BRIDGE-MIB::wisWlStatSignal.1
 
         return [
-            new WirelessSensor('power', $this->getDeviceId(), $tx_oid, 'wis-bridge-tx', 1, 'Tx Power'),
-            new WirelessSensor('power', $this->getDeviceId(), $rx_oid, 'wis-bridge-rx', 1, 'Signal Level'),
+            new WirelessSensor(WirelessSensorType::Power, $this->getDeviceId(), $tx_oid, 'wis-bridge-tx', 1, 'Tx Power'),
+            new WirelessSensor(WirelessSensorType::Power, $this->getDeviceId(), $rx_oid, 'wis-bridge-rx', 1, 'Signal Level'),
         ];
     }
 
@@ -194,15 +195,15 @@ class WisBridge extends OS implements
      * Discover wireless quality.  This is a percent. Type is quality.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessQuality()
+    public function discoverWirelessQuality(): array
     {
         $oidAirMax = '.1.3.6.1.4.1.62821.1.4.6.1.3.1';
         $oidAirMax = '';
 
         return [
-            new WirelessSensor('quality', $this->getDeviceId(), $oidAirMax, 'wis-bridge', 1, 'airMAX Quality'),
+            new WirelessSensor(WirelessSensorType::Quality, $this->getDeviceId(), $oidAirMax, 'wis-bridge', 1, 'airMAX Quality'),
         ];
     }
 
@@ -210,36 +211,34 @@ class WisBridge extends OS implements
      * Discover wireless rate. This is in bps. Type is rate.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessRate()
+    public function discoverWirelessRate(): array
     {
         $tx_oid = '.1.3.6.1.4.1.62821.1.4.3.1.9.1'; //WIS-BRIDGE-MIB::wisWlStatTxRate.1
         $rx_oid = '.1.3.6.1.4.1.62821.1.4.3.1.10.1'; //WIS-BRIDGE-MIB::wisWlStatRxRate.1
 
         return [
-            new WirelessSensor('rate', $this->getDeviceId(), $tx_oid, 'wis-bridge-tx', 1, 'Tx Rate'),
-            new WirelessSensor('rate', $this->getDeviceId(), $rx_oid, 'wis-bridge-rx', 1, 'Rx Rate'),
+            new WirelessSensor(WirelessSensorType::Rate, $this->getDeviceId(), $tx_oid, 'wis-bridge-tx', 1, 'Tx Rate'),
+            new WirelessSensor(WirelessSensorType::Rate, $this->getDeviceId(), $rx_oid, 'wis-bridge-rx', 1, 'Rx Rate'),
         ];
     }
 
     /**
      * Discover wireless RSSI (Received Signal Strength Indicator). This is in dBm. Type is rssi.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
-     *
-     * @return array
      */
-    public function discoverWirelessRssi()
+    public function discoverWirelessRssi(): array
     {
         $oid = '.1.3.6.1.4.1.62821.1.4.3.1.6.1'; //WIS-BRIDGE-MIB::wisWlStatRssi.1
         $sensors = [
-            new WirelessSensor('rssi', $this->getDeviceId(), $oid, 'wis-bridge', 0, 'Overall RSSI'),
+            new WirelessSensor(WirelessSensorType::Rssi, $this->getDeviceId(), $oid, 'wis-bridge', 0, 'Overall RSSI'),
         ];
 
         $data = snmpwalk_cache_oid($this->getDeviceArray(), 'wisRadioRssi', [], 'WIS-BRIDGE-MIB');
         foreach ($data as $index => $entry) {
             $sensors[] = new WirelessSensor(
-                'rssi',
+                WirelessSensorType::Rssi,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.62821.1.4.2.1.2.' . $index,
                 'wis-bridge',

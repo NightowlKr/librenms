@@ -40,6 +40,7 @@
                     "entPhysicalContainedIn": 0,
                     "entPhysicalParentRelPos": -1,
                     "entPhysicalMfgName": "Cisco Systems Inc",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -59,6 +60,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 9,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -78,6 +80,7 @@
                     "entPhysicalContainedIn": 2,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "Cisco Systems Inc",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -97,6 +100,7 @@
                     "entPhysicalContainedIn": 3,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -116,6 +120,7 @@
                     "entPhysicalContainedIn": 3,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -135,6 +140,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -154,6 +160,7 @@
                     "entPhysicalContainedIn": 23,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -173,6 +180,7 @@
                     "entPhysicalContainedIn": 23,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -192,6 +200,7 @@
                     "entPhysicalContainedIn": 23,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -211,6 +220,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "Cisco Systems Inc",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -230,6 +240,7 @@
                     "entPhysicalContainedIn": 1000,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -249,6 +260,7 @@
                     "entPhysicalContainedIn": 1000,
                     "entPhysicalParentRelPos": 2,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -268,6 +280,7 @@
                     "entPhysicalContainedIn": 1000,
                     "entPhysicalParentRelPos": 4,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -287,6 +300,7 @@
                     "entPhysicalContainedIn": 1000,
                     "entPhysicalParentRelPos": 5,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -306,6 +320,7 @@
                     "entPhysicalContainedIn": 1000,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "Cisco Systems Inc",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -325,6 +340,7 @@
                     "entPhysicalContainedIn": 1015,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": 2
                 },
                 {
@@ -344,6 +360,7 @@
                     "entPhysicalContainedIn": 1015,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -363,6 +380,7 @@
                     "entPhysicalContainedIn": 1090,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "CISCO",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -382,6 +400,7 @@
                     "entPhysicalContainedIn": 1091,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": 1
                 },
                 {
@@ -401,6 +420,7 @@
                     "entPhysicalContainedIn": 1091,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -420,6 +440,7 @@
                     "entPhysicalContainedIn": 1091,
                     "entPhysicalParentRelPos": 2,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -439,6 +460,7 @@
                     "entPhysicalContainedIn": 1091,
                     "entPhysicalParentRelPos": 3,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -458,6 +480,7 @@
                     "entPhysicalContainedIn": 1091,
                     "entPhysicalParentRelPos": 4,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -477,6 +500,7 @@
                     "entPhysicalContainedIn": 1091,
                     "entPhysicalParentRelPos": 5,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -496,6 +520,7 @@
                     "entPhysicalContainedIn": 1015,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -515,6 +540,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 6,
                     "entPhysicalMfgName": "Cisco Systems Inc",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -534,6 +560,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -553,6 +580,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -572,6 +600,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 2,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -591,6 +620,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 3,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -610,6 +640,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 4,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -629,6 +660,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 5,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -648,6 +680,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 6,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -667,6 +700,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 7,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -686,6 +720,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 8,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -705,6 +740,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 9,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -724,6 +760,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 10,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -743,6 +780,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 11,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -762,6 +800,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 12,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -781,6 +820,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 13,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -800,6 +840,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 14,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -819,6 +860,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 15,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -838,6 +880,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 16,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -857,6 +900,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 17,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -876,6 +920,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 18,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -895,6 +940,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 19,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -914,6 +960,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 20,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -933,6 +980,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 21,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -952,6 +1000,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 22,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -971,6 +1020,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -990,6 +1040,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -1009,6 +1060,7 @@
                     "entPhysicalContainedIn": 7000,
                     "entPhysicalParentRelPos": 1,
                     "entPhysicalMfgName": "",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": 3
                 },
                 {
@@ -1028,6 +1080,7 @@
                     "entPhysicalContainedIn": 1,
                     "entPhysicalParentRelPos": 8,
                     "entPhysicalMfgName": "Cisco Systems Inc",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 },
                 {
@@ -1047,6 +1100,7 @@
                     "entPhysicalContainedIn": 9000,
                     "entPhysicalParentRelPos": 0,
                     "entPhysicalMfgName": "Cisco Systems Inc",
+                    "entPhysicalMfgDate": "0-0-0,0:0:0.0",
                     "ifIndex": null
                 }
             ]
@@ -1063,8 +1117,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.63.1.3.8.1.1.2.2",
                     "sensor_index": "2",
                     "sensor_type": "iosxe",
+                    "sensor_source": "yaml",
                     "sensor_descr": "SIP Active Connections",
                     "group": "Voice",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 2,
@@ -1088,8 +1144,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.1096",
                     "sensor_index": "1096",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Subslot 0/0 Transceiver 0 Bias Current",
                     "group": "transceiver",
+                    "category": null,
                     "sensor_divisor": 1000000,
                     "sensor_multiplier": 1,
                     "sensor_current": 0.021966,
@@ -1113,8 +1171,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7022",
                     "sensor_index": "7022",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - I: 12v",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 2,
@@ -1138,8 +1198,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.1097",
                     "sensor_index": "1097",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Subslot 0/0 Transceiver 0 Tx Power",
                     "group": "transceiver",
+                    "category": null,
                     "sensor_divisor": 10,
                     "sensor_multiplier": 1,
                     "sensor_current": -5.6,
@@ -1163,8 +1225,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.1098",
                     "sensor_index": "1098",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Subslot 0/0 Transceiver 0 Rx Power",
                     "group": "transceiver",
+                    "category": null,
                     "sensor_divisor": 10,
                     "sensor_multiplier": 1,
                     "sensor_current": -9.1,
@@ -1188,8 +1252,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.24",
                     "sensor_index": "24",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Fan Tray - Slot 11 - RPM: Fan0",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1560,
@@ -1213,8 +1279,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.25",
                     "sensor_index": "25",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Fan Tray - Slot 11 - P: Pwr",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -1238,8 +1306,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7023",
                     "sensor_index": "7023",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - P: Pwr",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 24,
@@ -1263,8 +1333,10 @@
                     "sensor_oid": ".1.3.6.1.2.1.105.1.3.1.1.2.1",
                     "sensor_index": "pethMainPsePower.1",
                     "sensor_type": "iosxe",
+                    "sensor_source": "yaml",
                     "sensor_descr": "PoE Budget Total - ID 1",
                     "group": "PoE",
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 0,
@@ -1288,8 +1360,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.117.1.1.2.1.2.3",
                     "sensor_index": "3",
                     "sensor_type": "cefcFRUPowerOperStatus",
+                    "sensor_source": "cisco-state",
                     "sensor_descr": "Power Supply Module 0",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 2,
@@ -1313,8 +1387,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.176.1.2.16.0",
                     "sensor_index": "0",
                     "sensor_type": "cRFCfgRedundancyOperMode",
+                    "sensor_source": "cisco-state",
                     "sensor_descr": "VSS Mode",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 1,
@@ -1338,8 +1414,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.176.1.1.4.0",
                     "sensor_index": "0",
                     "sensor_type": "cRFStatusPeerUnitState",
+                    "sensor_source": "cisco-state",
                     "sensor_descr": "VSS Peer State",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 2,
@@ -1363,8 +1441,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.176.1.1.2.0",
                     "sensor_index": "0",
                     "sensor_type": "cRFStatusUnitState",
+                    "sensor_source": "cisco-state",
                     "sensor_descr": "VSS Device State",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 14,
@@ -1388,8 +1468,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.1094",
                     "sensor_index": "1094",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Subslot 0/0 Transceiver 0",
                     "group": "transceiver",
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 34.558,
@@ -1413,14 +1495,16 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7001",
                     "sensor_index": "7001",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - Internal",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 28,
                     "sensor_limit": 80,
                     "sensor_limit_warn": null,
-                    "sensor_limit_low": -5,
+                    "sensor_limit_low": -2,
                     "sensor_limit_low_warn": -1,
                     "sensor_alert": 1,
                     "sensor_custom": "No",
@@ -1438,14 +1522,16 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7002",
                     "sensor_index": "7002",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - Outlet",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 39,
                     "sensor_limit": 80,
                     "sensor_limit_warn": null,
-                    "sensor_limit_low": -5,
+                    "sensor_limit_low": -2,
                     "sensor_limit_low_warn": -1,
                     "sensor_alert": 1,
                     "sensor_custom": "No",
@@ -1463,14 +1549,16 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7003",
                     "sensor_index": "7003",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - CPU",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1,
                     "sensor_multiplier": 1,
                     "sensor_current": 33,
                     "sensor_limit": 100,
                     "sensor_limit_warn": null,
-                    "sensor_limit_low": -5,
+                    "sensor_limit_low": -2,
                     "sensor_limit_low_warn": -1,
                     "sensor_alert": 1,
                     "sensor_custom": "No",
@@ -1488,8 +1576,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.1095",
                     "sensor_index": "1095",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Subslot 0/0 Transceiver 0 Supply Voltage",
                     "group": "transceiver",
+                    "category": null,
                     "sensor_divisor": 10000,
                     "sensor_multiplier": 1,
                     "sensor_current": 3.3088,
@@ -1513,8 +1603,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7004",
                     "sensor_index": "7004",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: 12v",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 12.059,
@@ -1538,8 +1630,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7005",
                     "sensor_index": "7005",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: 5v",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 5.096,
@@ -1563,8 +1657,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7006",
                     "sensor_index": "7006",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: 3.3v",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 3.295,
@@ -1588,8 +1684,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7007",
                     "sensor_index": "7007",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: 3.0v",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 2.994,
@@ -1613,8 +1711,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7008",
                     "sensor_index": "7008",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: 2.5v",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 2.484,
@@ -1638,8 +1738,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7009",
                     "sensor_index": "7009",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: 1.35v CPU",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 1.346,
@@ -1663,8 +1765,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7010",
                     "sensor_index": "7010",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: 1.8v",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 1.816,
@@ -1688,8 +1792,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7011",
                     "sensor_index": "7011",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: 1.2v",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 1.199,
@@ -1713,8 +1819,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7012",
                     "sensor_index": "7012",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: VNN CPU",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 1.019,
@@ -1738,8 +1846,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7013",
                     "sensor_index": "7013",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: 1.1v",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 1.07,
@@ -1763,8 +1873,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7014",
                     "sensor_index": "7014",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: 1.0v",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 0.998,
@@ -1788,8 +1900,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7015",
                     "sensor_index": "7015",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: 1.8v CPU",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 1.816,
@@ -1813,8 +1927,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7016",
                     "sensor_index": "7016",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: DDR",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 1.523,
@@ -1838,8 +1954,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7017",
                     "sensor_index": "7017",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: 3.3v STBY",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 3.326,
@@ -1863,8 +1981,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7018",
                     "sensor_index": "7018",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: 1.5v",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 1.503,
@@ -1888,8 +2008,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7019",
                     "sensor_index": "7019",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: 1.0v CPU",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 0.989,
@@ -1913,8 +2035,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7020",
                     "sensor_index": "7020",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: VCC CPU",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 0.983,
@@ -1938,8 +2062,10 @@
                     "sensor_oid": ".1.3.6.1.4.1.9.9.91.1.1.1.1.4.7021",
                     "sensor_index": "7021",
                     "sensor_type": "cisco-entity-sensor",
+                    "sensor_source": "entity-sensor",
                     "sensor_descr": "Module R0 - Slot 6 - V: 0.75v",
                     "group": null,
+                    "category": null,
                     "sensor_divisor": 1000,
                     "sensor_multiplier": 1,
                     "sensor_current": 0.761,
@@ -1961,364 +2087,312 @@
                 {
                     "state_name": "cefcFRUPowerOperStatus",
                     "state_descr": "off (other)",
-                    "state_draw_graph": 0,
                     "state_value": 1,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "cefcFRUPowerOperStatus",
                     "state_descr": "on",
-                    "state_draw_graph": 0,
                     "state_value": 2,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "cefcFRUPowerOperStatus",
                     "state_descr": "off (admin)",
-                    "state_draw_graph": 0,
                     "state_value": 3,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cefcFRUPowerOperStatus",
                     "state_descr": "off (denied)",
-                    "state_draw_graph": 0,
                     "state_value": 4,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "cefcFRUPowerOperStatus",
                     "state_descr": "off (environmental)",
-                    "state_draw_graph": 0,
                     "state_value": 5,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "cefcFRUPowerOperStatus",
                     "state_descr": "off (temperature)",
-                    "state_draw_graph": 0,
                     "state_value": 6,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "cefcFRUPowerOperStatus",
                     "state_descr": "off (fan)",
-                    "state_draw_graph": 0,
                     "state_value": 7,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "cefcFRUPowerOperStatus",
                     "state_descr": "failed",
-                    "state_draw_graph": 0,
                     "state_value": 8,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "cefcFRUPowerOperStatus",
                     "state_descr": "on (fan failed)",
-                    "state_draw_graph": 0,
                     "state_value": 9,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cefcFRUPowerOperStatus",
                     "state_descr": "off (cooling)",
-                    "state_draw_graph": 0,
                     "state_value": 10,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "cefcFRUPowerOperStatus",
                     "state_descr": "off (connector rating)",
-                    "state_draw_graph": 0,
                     "state_value": 11,
                     "state_generic_value": 2
                 },
                 {
                     "state_name": "cefcFRUPowerOperStatus",
                     "state_descr": "on (no inline power)",
-                    "state_draw_graph": 0,
                     "state_value": 12,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFCfgRedundancyOperMode",
                     "state_descr": "nonRedundant",
-                    "state_draw_graph": 0,
                     "state_value": 1,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "cRFCfgRedundancyOperMode",
                     "state_descr": "staticLoadShareNonRedundant",
-                    "state_draw_graph": 0,
                     "state_value": 2,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "cRFCfgRedundancyOperMode",
                     "state_descr": "dynamicLoadShareNonRedundant",
-                    "state_draw_graph": 0,
                     "state_value": 3,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "cRFCfgRedundancyOperMode",
                     "state_descr": "staticLoadShareRedundant",
-                    "state_draw_graph": 0,
                     "state_value": 4,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "cRFCfgRedundancyOperMode",
                     "state_descr": "dynamicLoadShareRedundant",
-                    "state_draw_graph": 0,
                     "state_value": 5,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "cRFCfgRedundancyOperMode",
                     "state_descr": "coldStandbyRedundant",
-                    "state_draw_graph": 0,
                     "state_value": 6,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "cRFCfgRedundancyOperMode",
                     "state_descr": "warmStandbyRedundant",
-                    "state_draw_graph": 0,
                     "state_value": 7,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "cRFCfgRedundancyOperMode",
                     "state_descr": "hotStandbyRedundant",
-                    "state_draw_graph": 0,
                     "state_value": 8,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "notKnown",
-                    "state_draw_graph": 0,
                     "state_value": 1,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "disabled",
-                    "state_draw_graph": 0,
                     "state_value": 2,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "initialization",
-                    "state_draw_graph": 0,
                     "state_value": 3,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "negotiation",
-                    "state_draw_graph": 0,
                     "state_value": 4,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "standbyCold",
-                    "state_draw_graph": 0,
                     "state_value": 5,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "standbyColdConfig",
-                    "state_draw_graph": 0,
                     "state_value": 6,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "standbyColdFileSys",
-                    "state_draw_graph": 0,
                     "state_value": 7,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "standbyColdBulk",
-                    "state_draw_graph": 0,
                     "state_value": 8,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "standbyHot",
-                    "state_draw_graph": 0,
                     "state_value": 9,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "activeFast",
-                    "state_draw_graph": 0,
                     "state_value": 10,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "activeDrain",
-                    "state_draw_graph": 0,
                     "state_value": 11,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "activePreconfig",
-                    "state_draw_graph": 0,
                     "state_value": 12,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "activePostconfig",
-                    "state_draw_graph": 0,
                     "state_value": 13,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "active",
-                    "state_draw_graph": 0,
                     "state_value": 14,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "activeExtraload",
-                    "state_draw_graph": 0,
                     "state_value": 15,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusPeerUnitState",
                     "state_descr": "activeHandback",
-                    "state_draw_graph": 0,
                     "state_value": 16,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "notKnown",
-                    "state_draw_graph": 0,
                     "state_value": 1,
                     "state_generic_value": 3
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "disabled",
-                    "state_draw_graph": 0,
                     "state_value": 2,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "initialization",
-                    "state_draw_graph": 0,
                     "state_value": 3,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "negotiation",
-                    "state_draw_graph": 0,
                     "state_value": 4,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "standbyCold",
-                    "state_draw_graph": 0,
                     "state_value": 5,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "standbyColdConfig",
-                    "state_draw_graph": 0,
                     "state_value": 6,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "standbyColdFileSys",
-                    "state_draw_graph": 0,
                     "state_value": 7,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "standbyColdBulk",
-                    "state_draw_graph": 0,
                     "state_value": 8,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "standbyHot",
-                    "state_draw_graph": 0,
                     "state_value": 9,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "activeFast",
-                    "state_draw_graph": 0,
                     "state_value": 10,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "activeDrain",
-                    "state_draw_graph": 0,
                     "state_value": 11,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "activePreconfig",
-                    "state_draw_graph": 0,
                     "state_value": 12,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "activePostconfig",
-                    "state_draw_graph": 0,
                     "state_value": 13,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "active",
-                    "state_draw_graph": 0,
                     "state_value": 14,
                     "state_generic_value": 0
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "activeExtraload",
-                    "state_draw_graph": 0,
                     "state_value": 15,
                     "state_generic_value": 1
                 },
                 {
                     "state_name": "cRFStatusUnitState",
                     "state_descr": "activeHandback",
-                    "state_draw_graph": 0,
                     "state_value": 16,
                     "state_generic_value": 1
                 }
@@ -3748,7 +3822,7 @@
                     "model": "GLC-LH-SMD",
                     "revision": "V01",
                     "serial": "FNS17522EL8",
-                    "date": null,
+                    "date": "0-0-0,0:0:0.0",
                     "ddm": null,
                     "encoding": null,
                     "cable": null,

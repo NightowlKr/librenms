@@ -28,6 +28,7 @@ namespace LibreNMS\OS;
 
 use Illuminate\Support\Str;
 use LibreNMS\Device\WirelessSensor;
+use LibreNMS\Enum\WirelessSensorType;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessCellDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessClientsDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessRsrpDiscovery;
@@ -35,6 +36,7 @@ use LibreNMS\Interfaces\Discovery\Sensors\WirelessRsrqDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessRssiDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessSinrDiscovery;
 use LibreNMS\OS;
+use SnmpQuery;
 
 class Teldat extends OS implements
     WirelessCellDiscovery,
@@ -51,17 +53,15 @@ class Teldat extends OS implements
      * @param  int  $ifIndex
      * @return string with Short Interface Name
      */
-    public function shortIfName($ifName, $ifIndex)
+    public function shortIfName($ifName, $ifIndex): string|array|null
     {
-        $device = ($ifName == '' ? strval($ifIndex) : preg_replace('/cellular/', 'Ce', $ifName));
-
-        return $device;
+        return $ifName == '' ? strval($ifIndex) : preg_replace('/cellular/', 'Ce', $ifName);
     }
 
     /**
-     * @return array Sensors
+     * @return WirelessSensor[] Sensors
      */
-    public function discoverWirelessClients()
+    public function discoverWirelessClients(): array
     {
         $sensors = [];
 
@@ -69,13 +69,13 @@ class Teldat extends OS implements
         $data = snmpwalk_cache_oid($this->getDeviceArray(), 'telProdNpMonInterfWlanBSSCurrent', [], 'TELDAT-MON-INTERF-WLAN-MIB');
 
         if (! empty($data)) {
-            $ifNames = $this->getCacheByIndex('ifName', 'IF-MIB');
-            $ifOperStatuses = $this->getCacheByIndex('ifOperStatus', 'IF-MIB');
+            $ifNames = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
+            $ifOperStatuses = SnmpQuery::cache()->enumStrings()->walk('IF-MIB::ifOperStatus')->pluck();
 
             foreach ($data as $index => $entry) {
-                if (Str::startsWith($ifNames[$index], 'wlan') && $ifOperStatuses[$index] == 'up') {
+                if (Str::startsWith($ifNames[$index] ?? '', 'wlan') && ($ifOperStatuses[$index] ?? null) == 'up') {
                     $sensors[] = new WirelessSensor(
-                        'clients',
+                        WirelessSensorType::Clients,
                         $this->getDeviceId(),
                         ".1.3.6.1.4.1.2007.4.1.2.2.2.24.2.1.23.$index",
                         'teldat',
@@ -90,8 +90,7 @@ class Teldat extends OS implements
                         40,
                         null,
                         30,
-                        $index,
-                        null
+                        $index
                     );
                 }
             }
@@ -106,22 +105,22 @@ class Teldat extends OS implements
      * Discover wireless RSSI (Received Signal Strength Indicator). This is in dBm. Type is rssi.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessRssi()
+    public function discoverWirelessRssi(): array
     {
         $sensors = [];
 
         $data = snmpwalk_cache_oid($this->getDeviceArray(), 'teldatCellularStateMobileSignalQuality', [], 'TELDAT-MON-INTERF-CELLULAR-MIB');
 
         if (! empty($data)) {
-            $ifNames = $this->getCacheByIndex('ifName', 'IF-MIB');
-            $ifOperStatuses = $this->getCacheByIndex('ifOperStatus', 'IF-MIB');
+            $ifNames = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
+            $ifOperStatuses = SnmpQuery::cache()->enumStrings()->walk('IF-MIB::ifOperStatus')->pluck();
 
             foreach ($data as $index => $entry) {
-                if (Str::startsWith($ifNames[$index], 'cellular') && $ifOperStatuses[$index] == 'up') {
+                if (Str::startsWith($ifNames[$index] ?? '', 'cellular') && ($ifOperStatuses[$index] ?? null) == 'up') {
                     $sensors[] = new WirelessSensor(
-                        'rssi',
+                        WirelessSensorType::Rssi,
                         $this->getDeviceId(),
                         '.1.3.6.1.4.1.2007.4.1.2.2.2.18.3.2.1.10.' . $index,
                         'teldat',
@@ -142,22 +141,22 @@ class Teldat extends OS implements
      * Discover wireless SINR (Signal-to-Interference-plus-Noise Ratio). This is in dB. Type is sinr.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessSinr()
+    public function discoverWirelessSinr(): array
     {
         $sensors = [];
 
         $data = snmpwalk_cache_oid($this->getDeviceArray(), 'teldatCellularStateMobileRxSINR', [], 'TELDAT-MON-INTERF-CELLULAR-MIB');
 
         if (! empty($data)) {
-            $ifNames = $this->getCacheByIndex('ifName', 'IF-MIB');
-            $ifOperStatuses = $this->getCacheByIndex('ifOperStatus', 'IF-MIB');
+            $ifNames = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
+            $ifOperStatuses = SnmpQuery::cache()->enumStrings()->walk('IF-MIB::ifOperStatus')->pluck();
 
             foreach ($data as $index => $entry) {
-                if (Str::startsWith($ifNames[$index], 'cellular') && $ifOperStatuses[$index] == 'up') {
+                if (Str::startsWith($ifNames[$index] ?? '', 'cellular') && ($ifOperStatuses[$index] ?? null) == 'up') {
                     $sensors[] = new WirelessSensor(
-                        'sinr',
+                        WirelessSensorType::Sinr,
                         $this->getDeviceId(),
                         '.1.3.6.1.4.1.2007.4.1.2.2.2.18.3.2.1.24.' . $index,
                         'teldat',
@@ -178,22 +177,22 @@ class Teldat extends OS implements
      * Discover wireless RSRQ (Reference Signal Received Quality). This is in dB. Type is rsrq.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessRsrq()
+    public function discoverWirelessRsrq(): array
     {
         $sensors = [];
 
         $data = snmpwalk_cache_oid($this->getDeviceArray(), 'teldatCellularStateMobileRxRSRQ', [], 'TELDAT-MON-INTERF-CELLULAR-MIB');
 
         if (! empty($data)) {
-            $ifNames = $this->getCacheByIndex('ifName', 'IF-MIB');
-            $ifOperStatuses = $this->getCacheByIndex('ifOperStatus', 'IF-MIB');
+            $ifNames = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
+            $ifOperStatuses = SnmpQuery::cache()->enumStrings()->walk('IF-MIB::ifOperStatus')->pluck();
 
             foreach ($data as $index => $entry) {
-                if (Str::startsWith($ifNames[$index], 'cellular') && $ifOperStatuses[$index] == 'up') {
+                if (Str::startsWith($ifNames[$index] ?? '', 'cellular') && ($ifOperStatuses[$index] ?? null) == 'up') {
                     $sensors[] = new WirelessSensor(
-                        'rsrq',
+                        WirelessSensorType::Rsrq,
                         $this->getDeviceId(),
                         '.1.3.6.1.4.1.2007.4.1.2.2.2.18.3.2.1.23.' . $index,
                         'teldat',
@@ -214,22 +213,22 @@ class Teldat extends OS implements
      * Discover wireless RSRP (Reference Signals Received Power). This is in dBm. Type is rsrp.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessRsrp()
+    public function discoverWirelessRsrp(): array
     {
         $sensors = [];
 
         $data = snmpwalk_cache_oid($this->getDeviceArray(), 'teldatCellularStateMobileRxRSRP', [], 'TELDAT-MON-INTERF-CELLULAR-MIB');
 
         if (! empty($data)) {
-            $ifNames = $this->getCacheByIndex('ifName', 'IF-MIB');
-            $ifOperStatuses = $this->getCacheByIndex('ifOperStatus', 'IF-MIB');
+            $ifNames = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
+            $ifOperStatuses = SnmpQuery::cache()->enumStrings()->walk('IF-MIB::ifOperStatus')->pluck();
 
             foreach ($data as $index => $entry) {
-                if (Str::startsWith($ifNames[$index], 'cellular') && $ifOperStatuses[$index] == 'up') {
+                if (Str::startsWith($ifNames[$index] ?? '', 'cellular') && ($ifOperStatuses[$index] ?? null) == 'up') {
                     $sensors[] = new WirelessSensor(
-                        'rsrp',
+                        WirelessSensorType::Rsrp,
                         $this->getDeviceId(),
                         '.1.3.6.1.4.1.2007.4.1.2.2.2.18.3.2.1.22.' . $index,
                         'teldat',
@@ -251,9 +250,9 @@ class Teldat extends OS implements
      * Discover wireless Cellular Cell Id. This is in cell number. Type is cellid.
      * Returns an array of LibreNMS\Device\Sensor objects that have been discovered
      *
-     * @return array
+     * @return WirelessSensor[]
      */
-    public function discoverWirelessCell()
+    public function discoverWirelessCell(): array
     {
         $sensors = [];
         $ifNames = [];
@@ -262,13 +261,13 @@ class Teldat extends OS implements
         $data = snmpwalk_cache_oid($this->getDeviceArray(), 'teldatCellularStateMobileCellId', [], 'TELDAT-MON-INTERF-CELLULAR-MIB');
 
         if (! empty($data)) {
-            $ifNames = $this->getCacheByIndex('ifName', 'IF-MIB');
-            $ifOperStatuses = $this->getCacheByIndex('ifOperStatus', 'IF-MIB');
+            $ifNames = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
+            $ifOperStatuses = SnmpQuery::cache()->enumStrings()->walk('IF-MIB::ifOperStatus')->pluck();
 
             foreach ($data as $index => $entry) {
-                if (Str::startsWith($ifNames[$index], 'cellular') && $ifOperStatuses[$index] == 'up') {
+                if (Str::startsWith($ifNames[$index] ?? '', 'cellular') && ($ifOperStatuses[$index] ?? null) == 'up') {
                     $sensors[] = new WirelessSensor(
-                        'cell',
+                        WirelessSensorType::Cell,
                         $this->getDeviceId(),
                         '.1.3.6.1.4.1.2007.4.1.2.2.2.18.3.2.1.5.' . $index,
                         'teldat',
@@ -284,16 +283,16 @@ class Teldat extends OS implements
 
         if (! empty($data)) {
             if (empty($ifNames)) {
-                $ifNames = $this->getCacheByIndex('ifName', 'IF-MIB');
+                $ifNames = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
             }
             if (empty($ifOperStatuses)) {
-                $ifOperStatuses = $this->getCacheByIndex('ifOperStatus', 'IF-MIB');
+                $ifOperStatuses = SnmpQuery::cache()->enumStrings()->walk('IF-MIB::ifOperStatus')->pluck();
             }
 
             foreach ($data as $index => $entry) {
-                if (Str::startsWith($ifNames[$index], 'cellular') && $ifOperStatuses[$index] == 'up') {
+                if (Str::startsWith($ifNames[$index] ?? '', 'cellular') && ($ifOperStatuses[$index] ?? null) == 'up') {
                     $sensors[] = new WirelessSensor(
-                        'cell',
+                        WirelessSensorType::Cell,
                         $this->getDeviceId(),
                         '.1.3.6.1.4.1.2007.4.1.2.2.2.18.3.2.1.25.' . $index,
                         'teldat',

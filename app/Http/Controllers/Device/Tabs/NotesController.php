@@ -27,14 +27,12 @@
 namespace App\Http\Controllers\Device\Tabs;
 
 use App\Models\Device;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use LibreNMS\Interfaces\UI\DeviceTab;
 
 class NotesController implements DeviceTab
 {
-    use AuthorizesRequests;
-
     public function visible(Device $device): bool
     {
         return true;
@@ -62,14 +60,10 @@ class NotesController implements DeviceTab
 
     /**
      * Update the specified resource in storage.
-     *
-     * @param  Request  $request
-     * @param  Device  $device
-     * @return \Illuminate\Http\RedirectResponse
      */
-    public function update(Request $request, Device $device)
+    public function update(Request $request, Device $device): \Illuminate\Http\RedirectResponse
     {
-        $this->authorize('update-notes', $device);
+        Gate::authorize('updateNotes', $device);
 
         $device->notes = $request->input('note');
         $device->save();

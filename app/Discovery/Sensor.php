@@ -42,11 +42,12 @@ class Sensor
 {
     use SyncsModels;
 
-    private Collection $models;
+    /** @var Collection<int, \App\Models\Sensor> */
+    private readonly Collection $models;
     /** @var bool[] */
     private array $discovered = [];
     private string $relationship = 'sensors';
-    /** @var array<string, Collection<StateTranslation>> */
+    /** @var array<string, Collection<int, StateTranslation>> */
     private array $states = [];
 
     public function __construct(private Device $device)
@@ -64,6 +65,11 @@ class Sensor
         }
         $sensor->device_id ??= \DeviceCache::getPrimary()->device_id;
         $this->models->push($sensor);
+
+        // an empty set would replace the translations of other sensors of this state
+        if ($sensor->sensor_class == 'state' && $sensor->relationLoaded('translations') && $sensor->translations->isNotEmpty()) {
+            $this->withStateTranslations($sensor->sensor_type, $sensor->translations);
+        }
         $this->discovered[$sensor->syncGroup()] = false;
 
         Log::debug("Discovered Sensor: $sensor");
@@ -72,8 +78,7 @@ class Sensor
     }
 
     /**
-     * @param  string  $stateName
-     * @param  StateTranslation[]|Collection<StateTranslation>  $states
+     * @param  StateTranslation[]|Collection<int, StateTranslation>  $states
      * @return $this
      */
     public function withStateTranslations(string $stateName, array|Collection $states): static
@@ -83,11 +88,22 @@ class Sensor
         return $this;
     }
 
+    /**
+     * @return Collection<int, StateTranslation>|null
+     */
+    public function getStateTranslations(string $stateName): ?Collection
+    {
+        return $this->states[$stateName] ?? null;
+    }
+
     public function isDiscovered(string $type): bool
     {
         return $this->discovered[$type] ?? false;
     }
 
+    /**
+     * @return Collection<int, \App\Models\Sensor>
+     */
     public function sync(...$params): Collection
     {
         $type = implode('-', $params);
@@ -104,6 +120,9 @@ class Sensor
         return new Collection;
     }
 
+    /**
+     * @return Collection<int, \App\Models\Sensor>
+     */
     public function getModels(): Collection
     {
         return $this->models;
@@ -128,6 +147,9 @@ class Sensor
         return false;
     }
 
+    /**
+     * @param  Collection<int, \App\Models\Sensor>  $sensors
+     */
     private function syncStates(Collection $sensors): void
     {
         $stateSensors = $sensors->where('sensor_class', 'state');

@@ -25,7 +25,28 @@
             }
         },
         "type": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+                "audiovisual",
+                "collaboration",
+                "environment",
+                "firewall",
+                "iot",
+                "loadbalancer",
+                "management",
+                "network",
+                "optical",
+                "power",
+                "printer",
+                "security",
+                "server",
+                "storage",
+                "surveillance",
+                "timing",
+                "voice",
+                "wireless",
+                "workstation"
+            ]
         },
         "discovery": {
             "type": "array",
@@ -60,79 +81,140 @@
         "icon": {
             "type": "string"
         },
+        "nvd": {
+            "description": "Maps this OS to an NVD CPE vendor:product so CVEs can be looked up for a device's version. part defaults to 'o' (operating system).",
+            "type": "object",
+            "properties": {
+                "part": {
+                    "type": "string",
+                    "enum": ["a", "o", "h"]
+                },
+                "vendor": {
+                    "type": "string"
+                },
+                "product": {
+                    "type": "string"
+                }
+            },
+            "required": ["vendor", "product"],
+            "additionalProperties": false
+        },
         "config_highlighting": {
+            "description": "Configuration highlighting Prism.js grammar name override. Guesses based on os name by default.",
             "type": "string"
         },
         "poller_modules": {
             "type": "object",
             "properties": {
-                "cisco-qfp": {
+                "applications": {
                     "type": "boolean"
                 },
-                "cisco-cef": {
+                "arp-table": {
                     "type": "boolean"
                 },
-                "cisco-mac-accounting": {
+                "aruba-controller": {
                     "type": "boolean"
                 },
-                "cisco-remote-access-monitor": {
+                "availability": {
                     "type": "boolean"
                 },
-                "slas": {
-                    "type": "boolean"
-                },
-                "cisco-ipsec-flow-monitor": {
+                "bgp-peers": {
                     "type": "boolean"
                 },
                 "cipsec-tunnels": {
                     "type": "boolean"
                 },
-                "cisco-otv": {
+                "cisco-ace-loadbalancer": {
                     "type": "boolean"
                 },
                 "cisco-ace-serverfarms": {
                     "type": "boolean"
                 },
-                "cisco-ace-loadbalancer": {
+                "cisco-cef": {
                     "type": "boolean"
                 },
-                "entity-state": {
+                "cisco-ipsec-flow-monitor": {
                     "type": "boolean"
                 },
-                "ipmi": {
+                "cisco-otv": {
                     "type": "boolean"
                 },
-                "isis": {
+                "cisco-qfp": {
+                    "type": "boolean"
+                },
+                "cisco-remote-access-monitor": {
+                    "type": "boolean"
+                },
+                "cisco-vpdn": {
+                    "type": "boolean"
+                },
+                "core": {
+                    "type": "boolean"
+                },
+                "customoid": {
                     "type": "boolean"
                 },
                 "entity-physical": {
                     "type": "boolean"
                 },
-                "processors": {
+                "entity-state": {
                     "type": "boolean"
                 },
-                "mempools": {
-                    "type": "boolean"
-                },
-                "storage": {
-                    "type": "boolean"
-                },
-                "netstats": {
+                "fdb-table": {
                     "type": "boolean"
                 },
                 "hr-mib": {
                     "type": "boolean"
                 },
-                "ucd-mib": {
+                "ip-system-stats": {
                     "type": "boolean"
                 },
                 "ipSystemStats": {
                     "type": "boolean"
                 },
-                "ports": {
+                "ipmi": {
                     "type": "boolean"
                 },
-                "bgp-peers": {
+                "ipv6-nd": {
+                    "type": "boolean"
+                },
+                "isis": {
+                    "type": "boolean"
+                },
+                "junose-atm-vp": {
+                    "type": "boolean"
+                },
+                "loadbalancers": {
+                    "type": "boolean"
+                },
+                "mac-accounting": {
+                    "type": "boolean"
+                },
+                "mef": {
+                    "type": "boolean"
+                },
+                "mempools": {
+                    "type": "boolean"
+                },
+                "mib": {
+                    "type": "boolean"
+                },
+                "mpls": {
+                    "type": "boolean"
+                },
+                "nac": {
+                    "type": "boolean"
+                },
+                "netscaler-vsvr": {
+                    "type": "boolean"
+                },
+                "netstats": {
+                    "type": "boolean"
+                },
+                "ntp": {
+                    "type": "boolean"
+                },
+                "os": {
                     "type": "boolean"
                 },
                 "ospf": {
@@ -141,7 +223,25 @@
                 "ospfv3": {
                     "type": "boolean"
                 },
-                "ucd-diskio": {
+                "port-security": {
+                    "type": "boolean"
+                },
+                "ports": {
+                    "type": "boolean"
+                },
+                "ports-stack": {
+                    "type": "boolean"
+                },
+                "printer-supplies": {
+                    "type": "boolean"
+                },
+                "processors": {
+                    "type": "boolean"
+                },
+                "qos": {
+                    "type": "boolean"
+                },
+                "route": {
                     "type": "boolean"
                 },
                 "sensors": {
@@ -150,70 +250,40 @@
                 "services": {
                     "type": "boolean"
                 },
-                "route": {
+                "slas": {
+                    "type": "boolean"
+                },
+                "storage": {
                     "type": "boolean"
                 },
                 "stp": {
                     "type": "boolean"
                 },
-                "ntp": {
+                "tnms-nbi": {
                     "type": "boolean"
                 },
-                "wireless": {
+                "transceivers": {
                     "type": "boolean"
                 },
-                "fdb-table": {
+                "ucd-diskio": {
                     "type": "boolean"
                 },
-                "applications": {
+                "ucd-mib": {
                     "type": "boolean"
                 },
-                "aruba-controller": {
-                    "type": "boolean"
-                },
-                "mib": {
-                    "type": "boolean"
-                },
-                "printer-supplies": {
-                    "type": "boolean"
-                },
-                "cisco-vpdn": {
-                    "type": "boolean"
-                },
-                "vminfo": {
+                "unix-agent": {
                     "type": "boolean"
                 },
                 "vlans": {
                     "type": "boolean"
                 },
-                "arp-table": {
+                "vminfo": {
                     "type": "boolean"
                 },
-                "mef": {
-                    "type": "boolean"
-                },
-                "cisco-vrf-lite": {
-                    "type": "boolean"
-                },
-                "tnms-nbi": {
-                    "type": "boolean"
-                },
-                "loadbalancers": {
-                    "type": "boolean"
-                },
-                "junose-atm-vp": {
-                    "type": "boolean"
-                },
-                "mpls": {
-                    "type": "boolean"
-                },
-                "netscaler-vsvr": {
+                "wireless": {
                     "type": "boolean"
                 },
                 "xdsl": {
-                    "type": "boolean"
-                },
-                "port-security": {
                     "type": "boolean"
                 }
             },
@@ -231,16 +301,19 @@
         "discovery_modules": {
             "type": "object",
             "properties": {
-                "cisco-qfp": {
+                "applications": {
+                    "type": "boolean"
+                },
+                "arp-table": {
+                    "type": "boolean"
+                },
+                "bgp-peers": {
+                    "type": "boolean"
+                },
+                "charge": {
                     "type": "boolean"
                 },
                 "cisco-cef": {
-                    "type": "boolean"
-                },
-                "slas": {
-                    "type": "boolean"
-                },
-                "cisco-mac-accounting": {
                     "type": "boolean"
                 },
                 "cisco-otv": {
@@ -249,13 +322,82 @@
                 "cisco-pw": {
                     "type": "boolean"
                 },
+                "cisco-qfp": {
+                    "type": "boolean"
+                },
+                "core": {
+                    "type": "boolean"
+                },
+                "discovery-arp": {
+                    "type": "boolean"
+                },
+                "discovery-protocols": {
+                    "type": "boolean"
+                },
+                "diskio": {
+                    "type": "boolean"
+                },
+                "entity-physical": {
+                    "type": "boolean"
+                },
                 "entity-state": {
                     "type": "boolean"
                 },
-                "vrf": {
+                "fdb-table": {
                     "type": "boolean"
                 },
-                "cisco-vrf-lite": {
+                "hr-device": {
+                    "type": "boolean"
+                },
+                "ip6-addresses": {
+                    "type": "boolean"
+                },
+                "ipmi": {
+                    "type": "boolean"
+                },
+                "ipv4-addresses": {
+                    "type": "boolean"
+                },
+                "ipv6-address": {
+                    "type": "boolean"
+                },
+                "ipv6-addresses": {
+                    "type": "boolean"
+                },
+                "ipv6-nd": {
+                    "type": "boolean"
+                },
+                "isis": {
+                    "type": "boolean"
+                },
+                "junose-atm-vp": {
+                    "type": "boolean"
+                },
+                "loadbalancers": {
+                    "type": "boolean"
+                },
+                "mac-accounting": {
+                    "type": "boolean"
+                },
+                "mef": {
+                    "type": "boolean"
+                },
+                "mempools": {
+                    "type": "boolean"
+                },
+                "mpls": {
+                    "type": "boolean"
+                },
+                "ntp": {
+                    "type": "boolean"
+                },
+                "os": {
+                    "type": "boolean"
+                },
+                "ospf": {
+                    "type": "boolean"
+                },
+                "ospfv3": {
                     "type": "boolean"
                 },
                 "ports": {
@@ -264,31 +406,34 @@
                 "ports-stack": {
                     "type": "boolean"
                 },
-                "entity-physical": {
+                "printer-supplies": {
                     "type": "boolean"
                 },
                 "processors": {
                     "type": "boolean"
                 },
-                "mempools": {
+                "qos": {
+                    "type": "boolean"
+                },
+                "route": {
+                    "type": "boolean"
+                },
+                "sensors": {
+                    "type": "boolean"
+                },
+                "services": {
+                    "type": "boolean"
+                },
+                "slas": {
                     "type": "boolean"
                 },
                 "storage": {
                     "type": "boolean"
                 },
-                "hr-device": {
+                "stp": {
                     "type": "boolean"
                 },
-                "isis": {
-                    "type": "boolean"
-                },
-                "discovery-protocols": {
-                    "type": "boolean"
-                },
-                "bgp-peers": {
-                    "type": "boolean"
-                },
-                "vlans": {
+                "transceivers": {
                     "type": "boolean"
                 },
                 "ucd-diskio": {
@@ -297,73 +442,19 @@
                 "ucd-dsktable": {
                     "type": "boolean"
                 },
-                "services": {
-                    "type": "boolean"
-                },
-                "stp": {
-                    "type": "boolean"
-                },
-                "ntp": {
-                    "type": "boolean"
-                },
-                "wireless": {
-                    "type": "boolean"
-                },
-                "fdb-table": {
-                    "type": "boolean"
-                },
-                "arp-table": {
-                    "type": "boolean"
-                },
-                "printer-supplies": {
-                    "type": "boolean"
-                },
-                "ipv4-addresses": {
-                    "type": "boolean"
-                },
-                "ipv6-addresses": {
-                    "type": "boolean"
-                },
-                "charge": {
-                    "type": "boolean"
-                },
-                "ospf": {
-                    "type": "boolean"
-                },
                 "ucd-mib": {
                     "type": "boolean"
                 },
-                "ipmi": {
-                    "type": "boolean"
-                },
-                "mef": {
-                    "type": "boolean"
-                },
-                "ipv6-address": {
-                    "type": "boolean"
-                },
-                "loadbalancers": {
-                    "type": "boolean"
-                },
-                "applications": {
-                    "type": "boolean"
-                },
-                "sensors": {
-                    "type": "boolean"
-                },
-                "diskio": {
-                    "type": "boolean"
-                },
-                "junose-atm-vp": {
+                "vlans": {
                     "type": "boolean"
                 },
                 "vminfo": {
                     "type": "boolean"
                 },
-                "mpls": {
+                "vrf": {
                     "type": "boolean"
                 },
-                "ip6-addresses": {
+                "wireless": {
                     "type": "boolean"
                 },
                 "xdsl": {
@@ -406,7 +497,17 @@
             "type": "integer",
             "minimum": 1
         },
-        "syslog_hook": {
+    "snmp":{
+        "type": "object",
+        "properties": {
+            "max_repeaters": {
+                "type": "integer",
+                "minimum": 1
+            }
+        },
+        "additionalProperties": false
+    },
+    "syslog_hook": {
             "type": "array",
             "items": {
                 "type": "object",
@@ -427,6 +528,21 @@
         },
         "rfc1628_compat": {
             "type": "boolean"
+        },
+        "sensors": {
+            "type": "object",
+            "properties": {
+                "sources": {
+                    "type": "object",
+                    "properties": {
+                        "lm-sensors": {
+                            "type": "boolean"
+                        }
+                    },
+                    "additionalProperties": false
+                }
+            },
+            "additionalProperties": false
         },
         "empty_ifdescr": {
             "type": "boolean"
@@ -492,6 +608,12 @@
                 "type": "string"
             }
         },
+        "ignore_vlans": {
+            "type": "array",
+            "items": {
+                "type": "integer"
+            }
+        },
         "bad_hrSystemUptime": {
             "type": "boolean"
         },
@@ -555,7 +677,7 @@
             "type": "object",
             "properties": {
                 "oid": {
-                    "type": "string"
+                    "$ref": "oid_types.json#/$defs/oid"
                 },
                 "op": {
                     "$ref": "#/$defs/comparison"
@@ -575,9 +697,6 @@
                             }
                         }
                     ]
-                },
-                "mib": {
-                    "type": "string"
                 },
                 "mib_dir": {
                     "type": "string"

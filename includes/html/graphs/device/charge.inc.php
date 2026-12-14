@@ -1,7 +1,7 @@
 <?php
 
-$class = 'charge';
-$unit = '%%';
-$unit_long = 'Percent';
+declare(strict_types=1);
+
+$class = LibreNMS\Enum\SensorType::Charge;
 
 require 'includes/html/graphs/device/sensor.inc.php';

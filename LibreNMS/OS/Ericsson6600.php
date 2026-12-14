@@ -27,11 +27,13 @@
 namespace LibreNMS\OS;
 
 use LibreNMS\Device\WirelessSensor;
+use LibreNMS\Enum\WirelessSensorType;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessFrequencyDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessPowerDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessRateDiscovery;
 use LibreNMS\Interfaces\Discovery\Sensors\WirelessSnrDiscovery;
 use LibreNMS\OS;
+use SnmpQuery;
 
 class Ericsson6600 extends OS implements
     WirelessFrequencyDiscovery,
@@ -39,20 +41,23 @@ class Ericsson6600 extends OS implements
     WirelessRateDiscovery,
     WirelessSnrDiscovery
 {
-    public function discoverWirelessSnr()
+    /**
+     * @return WirelessSensor[]
+     */
+    public function discoverWirelessSnr(): array
     {
         $sensors = [];
 
         $data = snmpwalk_cache_oid($this->getDeviceArray(), 'xfCarrierTermSNIR', [], 'XF-RADIOLINK-RLT-MIB');
-        $carrier = $this->getCacheTable('xfCarrierTermDistinguishedName', 'XF-RADIOLINK-RLT-MIB');
+        $carrier = SnmpQuery::cache()->walk('XF-RADIOLINK-RLT-MIB::xfCarrierTermDistinguishedName')->pluck();
         foreach ($data as $index => $entry) {
             $sensors[] = new WirelessSensor(
-                'snr',
+                WirelessSensorType::Snr,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.193.81.3.4.5.1.3.1.17.' . $index,
                 'ericsson-6600',
                 $index,
-                'SNR: ' . $carrier[$index]['xfCarrierTermDistinguishedName'],
+                'SNR: ' . ($carrier[$index] ?? ''),
                 null,
                 1,
                 10
@@ -62,20 +67,23 @@ class Ericsson6600 extends OS implements
         return $sensors;
     }
 
-    public function discoverWirelessRate()
+    /**
+     * @return WirelessSensor[]
+     */
+    public function discoverWirelessRate(): array
     {
         $sensors = [];
 
         $data = snmpwalk_cache_oid($this->getDeviceArray(), 'xfCarrierTermActualCapacity', [], 'XF-RADIOLINK-RLT-MIB');
-        $carrier = $this->getCacheTable('xfCarrierTermDistinguishedName', 'XF-RADIOLINK-RLT-MIB');
+        $carrier = SnmpQuery::cache()->walk('XF-RADIOLINK-RLT-MIB::xfCarrierTermDistinguishedName')->pluck();
         foreach ($data as $index => $entry) {
             $sensors[] = new WirelessSensor(
-                'rate',
+                WirelessSensorType::Rate,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.193.81.3.4.5.1.3.1.13.' . $index,
                 'ericsson-6600',
                 $index,
-                'Rate: ' . $carrier[$index]['xfCarrierTermDistinguishedName'],
+                'Rate: ' . ($carrier[$index] ?? ''),
                 null,
                 1000,
                 1
@@ -85,21 +93,24 @@ class Ericsson6600 extends OS implements
         return $sensors;
     }
 
-    public function discoverWirelessFrequency()
+    /**
+     * @return WirelessSensor[]
+     */
+    public function discoverWirelessFrequency(): array
     {
         $sensors = [];
 
         $data_tx = snmpwalk_cache_oid($this->getDeviceArray(), 'xfRFBaseTxFrequency', [], 'XF-RADIOLINK-PTP-RADIO-MIB');
         $data_rx = snmpwalk_cache_oid($this->getDeviceArray(), 'xfRFBaseRxFrequency', [], 'XF-RADIOLINK-PTP-RADIO-MIB');
-        $ifname = $this->getCacheTable('ifName', 'IF-MIB');
+        $ifname = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
         foreach ($data_tx as $index => $entry) {
             $sensors[] = new WirelessSensor(
-                'frequency',
+                WirelessSensorType::Frequency,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.193.81.3.4.3.1.2.1.1.' . $index,
                 'ericsson-6600',
                 $index . 'tx',
-                'TX Frequency: ' . $ifname[$index]['ifName'],
+                'TX Frequency: ' . ($ifname[$index] ?? ''),
                 null,
                 1,
                 1000
@@ -107,12 +118,12 @@ class Ericsson6600 extends OS implements
         }
         foreach ($data_rx as $index => $entry) {
             $sensors[] = new WirelessSensor(
-                'frequency',
+                WirelessSensorType::Frequency,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.193.81.3.4.3.1.2.1.2.' . $index,
                 'ericsson-6600',
                 $index . 'rx',
-                'RX Frequency: ' . $ifname[$index]['ifName'],
+                'RX Frequency: ' . ($ifname[$index] ?? ''),
                 null,
                 1,
                 1000
@@ -122,31 +133,34 @@ class Ericsson6600 extends OS implements
         return $sensors;
     }
 
-    public function discoverWirelessPower()
+    /**
+     * @return WirelessSensor[]
+     */
+    public function discoverWirelessPower(): array
     {
         $sensors = [];
 
         $data_tx = snmpwalk_cache_oid($this->getDeviceArray(), 'xfRfCurrentOutputPower', [], 'XF-RADIOLINK-PTP-RADIO-MIB');
         $data_rx = snmpwalk_cache_oid($this->getDeviceArray(), 'xfRfCurrentInputPower', [], 'XF-RADIOLINK-PTP-RADIO-MIB');
-        $ifname = $this->getCacheTable('ifName', 'IF-MIB');
+        $ifname = SnmpQuery::cache()->walk('IF-MIB::ifName')->pluck();
         foreach ($data_tx as $index => $entry) {
             $sensors[] = new WirelessSensor(
-                'power',
+                WirelessSensorType::Power,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.193.81.3.4.3.1.8.1.3.' . $index,
                 'ericsson-6600',
                 $index . 'tx',
-                'Output power: ' . $ifname[$index]['ifName'],
+                'Output power: ' . ($ifname[$index] ?? ''),
             );
         }
         foreach ($data_rx as $index => $entry) {
             $sensors[] = new WirelessSensor(
-                'power',
+                WirelessSensorType::Power,
                 $this->getDeviceId(),
                 '.1.3.6.1.4.1.193.81.3.4.3.1.8.1.7.' . $index,
                 'ericsson-6600',
                 $index . 'rx',
-                'Input power: ' . $ifname[$index]['ifName'],
+                'Input power: ' . ($ifname[$index] ?? ''),
                 null,
                 1,
                 10

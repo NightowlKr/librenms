@@ -33,7 +33,7 @@ use Minishlink\WebPush\VAPID;
 
 class ComposerHelper
 {
-    public static function postRootPackageInstall(Event $event)
+    public static function postRootPackageInstall(Event $event): void
     {
         if (! file_exists('.env')) {
             self::setPermissions();
@@ -41,7 +41,7 @@ class ComposerHelper
         }
     }
 
-    public static function postInstall(Event $event)
+    public static function postInstall(Event $event): void
     {
         if (! file_exists('.env')) {
             self::setPermissions();
@@ -50,7 +50,7 @@ class ComposerHelper
         self::populateEnv();
     }
 
-    public static function preUpdate(Event $event)
+    public static function preUpdate(Event $event): void
     {
         if (! getenv('FORCE')) {
             echo "Running composer update is not advisable.  Please run composer install to update instead.\n";
@@ -66,60 +66,113 @@ class ComposerHelper
 
     public static function addPlugin(string $package, ?string $version = null): int
     {
-        $package = escapeshellarg($package . ($version ? ":$version" : null));
-
-        $cmds = [
-            'COMPOSER=composer.plugins.json ' . PHP_BINARY . " ./scripts/composer_wrapper.php require --no-update $package",
-        ];
-
-        return self::exec($cmds);
+        return self::execComposerCommand(
+            ['require', '--no-update', $package . ($version ? ":$version" : '')],
+            ['COMPOSER' => self::getPluginsFile()],
+        );
     }
 
     public static function addPackage(string $package, ?string $version = null): int
     {
-        $package = escapeshellarg($package . ($version ? ":$version" : null));
+        self::prepareComposerFile();
 
-        $cmds = [
-            'FORCE=1 ' . PHP_BINARY . " ./scripts/composer_wrapper.php require --update-no-dev $package",
-        ];
-
-        return self::exec($cmds);
+        return self::execComposerCommand(
+            ['require', '--update-no-dev', $package . ($version ? ":$version" : '')],
+            ['FORCE' => 1],
+        );
     }
 
     public static function removePlugin(string $package): int
     {
-        $package = escapeshellarg($package);
-
-        $cmds = [
-            'COMPOSER=composer.plugins.json ' . PHP_BINARY . " ./scripts/composer_wrapper.php remove --no-update $package",
-        ];
-
-        return self::exec($cmds);
+        return self::execComposerCommand(
+            ['remove', '--no-update', $package],
+            ['COMPOSER' => self::getPluginsFile()],
+        );
     }
 
     public static function removePackage(string $package): int
     {
-        $package = escapeshellarg($package);
+        self::prepareComposerFile();
 
-        $cmds = [
-            'FORCE=1 ' . PHP_BINARY . " ./scripts/composer_wrapper.php remove --update-no-dev $package",
-        ];
+        return self::execComposerCommand(
+            ['remove', '--update-no-dev', $package],
+            ['FORCE' => 1],
+        );
+    }
 
-        return self::exec($cmds);
+    /**
+     * Install all packages listed in the plugins file
+     */
+    public static function installPlugins(): int
+    {
+        $packages = [];
+        foreach (self::getPlugins() as $package => $version) {
+            $packages[] = "$package:$version";
+        }
+
+        if (empty($packages)) {
+            return 0;
+        }
+
+        self::prepareComposerFile();
+
+        return self::execComposerCommand(
+            ['require', '--update-no-dev', ...$packages],
+            ['FORCE' => 1],
+        );
     }
 
     public static function getPlugins(): array
     {
-        $plugins = is_file('composer.plugins.json') ?
-            json_decode(file_get_contents('composer.plugins.json'), true) : [];
+        $file = self::getPluginsFile();
+
+        $plugins = is_file($file) && is_readable($file) ?
+            json_decode((string) file_get_contents($file), true) : [];
 
         return $plugins['require'] ?? [];
     }
 
     /**
+     * The file that records the packages added by plugin:add
+     */
+    public static function getPluginsFile(): string
+    {
+        // Not cwd-relative: also reached from the web UI, where cwd is the
+        // document root. Not base_path(): this class runs as a composer script.
+        return getenv('LIBRENMS_COMPOSER_PLUGINS') ?: self::installDir() . '/composer.plugins.json';
+    }
+
+    /**
+     * When composer is pointed at another composer.json with the COMPOSER
+     * environment variable, start it from the one LibreNMS ships.
+     */
+    private static function prepareComposerFile(): void
+    {
+        $file = getenv('COMPOSER');
+        if (! $file || is_file($file)) {
+            return;
+        }
+
+        $dir = dirname($file);
+        if (! is_dir($dir)) {
+            mkdir($dir, 0775, true);
+        }
+
+        copy(self::installDir() . '/composer.json', $file);
+
+        $lock = pathinfo($file, PATHINFO_EXTENSION) === 'json' ? substr($file, 0, -4) . 'lock' : $file . '.lock';
+        copy(self::installDir() . '/composer.lock', $lock);
+    }
+
+    private static function installDir(): string
+    {
+        return (string) realpath(__DIR__ . '/..');
+    }
+
+    /**
      * Initially populate .env file
      */
-    private static function populateEnv()
+    private static function populateEnv(): void
     {
         $config = [
             'db_host' => '',
@@ -133,8 +186,9 @@ class ComposerHelper
             'group' => '',
         ];
 
-        if (file_exists('config.php')) {
-            @include 'config.php';
+        $config_file = realpath('config.php');
+        if ($config_file !== false) {
+            @include $config_file;
         }
 
         try {
@@ -155,31 +209,54 @@ class ComposerHelper
                 'VAPID_PUBLIC_KEY' => $vapid['publicKey'],
                 'VAPID_PRIVATE_KEY' => $vapid['privateKey'],
             ]);
-        } catch (FileWriteFailedException $exception) {
-            echo $exception->getMessage() . PHP_EOL;
+        } catch (FileWriteFailedException $fileWriteFailedException) {
+            echo $fileWriteFailedException->getMessage() . PHP_EOL;
         }
     }
 
-    private static function setPermissions()
+    private static function setPermissions(): void
     {
-        $permissions_cmds = [
-            'setfacl -R -m g::rwx rrd/ logs/ storage/ bootstrap/cache/',
-            'setfacl -d -m g::rwx rrd/ logs/ storage/ bootstrap/cache/',
-        ];
+        $dirs = implode(' ', array_map(
+            fn (string $dir): string => escapeshellarg(self::installDir() . "/$dir"),
+            ['rrd', 'logs', 'storage', 'bootstrap/cache'],
+        ));
 
-        self::exec($permissions_cmds);
+        // -P: leave data directories that are symlinks alone, they can point outside the install directory
+        self::exec([
+            "setfacl -P -R -m g::rwx $dirs",
+            "setfacl -P -d -m g::rwx $dirs",
+        ]);
     }
 
     /**
      * Run a command or array of commands and echo the command and output
      *
-     * @param  string|array  $cmds
+     * @param  string[]  $cmds
      */
-    private static function exec($cmds): int
+    private static function exec(array $cmds): int
     {
-        $cmd = "set -v\n" . implode(PHP_EOL, (array) $cmds);
+        $cmd = "set -v\n" . implode(PHP_EOL, $cmds);
         passthru($cmd, $result_code);
 
         return $result_code;
+    }
+
+    /**
+     * @param  string[]  $command
+     * @param  array<string, string|int|float>  $env
+     */
+    private static function execComposerCommand(array $command, array $env = []): int
+    {
+        $cli = [];
+        foreach ($env as $key => $value) {
+            $cli[] = $key . '=' . escapeshellarg((string) $value);
+        }
+        $cli[] = PHP_BINARY;
+        $cli[] = escapeshellarg(self::installDir() . '/scripts/composer_wrapper.php');
+        foreach ($command as $word) {
+            $cli[] = escapeshellarg($word);
+        }
+
+        return self::exec([implode(' ', $cli)]);
     }
 }

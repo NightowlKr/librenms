@@ -28,6 +28,7 @@ namespace App\Polling\Measure;
 
 use Illuminate\Support\Collection;
 
+/** @extends Collection<string, MeasurementSummary> */
 class MeasurementCollection extends Collection
 {
     public function getTotalCount(): int
@@ -77,7 +78,7 @@ class MeasurementCollection extends Collection
      */
     private function sumStat(string $method)
     {
-        return $this->reduce(function ($sum, $measurement) use ($method) {
+        return $this->reduce(function ($sum, $measurement) use ($method): float|int|array {
             $sum += $measurement->$method();
 
             return $sum;

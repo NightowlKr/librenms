@@ -133,7 +133,7 @@ class Number
     {
         if (preg_match('/^([\d.]+)\s?([kKMGTPEZY]?)(i?)([bB]\w*)?$/', $formatted, $matches)) {
             [, $number, $magnitude, $baseIndicator] = $matches;
-            $base = $baseIndicator == 'i' ? 1024 : 1000;
+            $base = $baseIndicator === 'i' ? 1024 : 1000;
             $exponent = ['k' => 1, 'K' => 1, 'M' => 2, 'G' => 3, 'T' => 4, 'P' => 5, 'E' => 6, 'Z' => 7, 'Y' => 8];
 
             return self::cast($number) * $base ** ($exponent[$magnitude] ?? 0);
@@ -188,9 +188,6 @@ class Number
     /**
      * Cast string to int or float.
      * Returns 0 if string is not numeric
-     *
-     * @param  mixed  $number
-     * @return float|int
      */
     public static function cast(mixed $number): float|int
     {
@@ -228,8 +225,6 @@ class Number
      *
      * @param  int|float  $part
      * @param  int|float  $total
-     * @param  int  $precision
-     * @return float
      */
     public static function calculatePercent($part, $total, int $precision = 2): float
     {
@@ -280,7 +275,6 @@ class Number
      *
      * @param  int|null  $value  The value to correct
      * @param  int|null  $max  an upper bounds on the corrected value
-     * @return int|null
      *
      * @throws UncorrectableNegativeException
      */
@@ -344,12 +338,9 @@ class Number
             $used_percent = static::calculatePercent($used, $total, $precision);
         }
 
-        // fill available if it is missing
-        if ($available === null) {
-            $available = $used_is_null
-                ? $total * (1 - ($used_percent / 100))
-                : $total - $used;
-        }
+        $available ??= $used_is_null
+            ? $total * (1 - ($used_percent / 100))
+            : $total - $used;
 
         // return nicely formatted values
         return [
@@ -372,5 +363,61 @@ class Number
         }
 
         return $percent;
+    }
+
+    /**
+     * Calculate a rate from a counter (uint32 or unit64) that could possibly overflow.
+     *
+     * This is using string input for the values to handle possible uint64 values.
+     */
+    public static function calculateRate(string $prevValue, string $currValue, float $prevTime, float $currTime, ?int $bitSize = null): float
+    {
+        if ($currTime <= $prevTime) {
+            throw new InvalidArgumentException('Current time must be greater than previous time');
+        }
+
+        if (! ctype_digit($prevValue) || ! ctype_digit($currValue)) {
+            throw new InvalidArgumentException("Counter values must be non-negative integers ($prevValue, $currValue)");
+        }
+
+        // Auto-detect bit size based on both values
+        if ($bitSize === null) {
+            $uint32Max = (string) IntegerType::Uint32->maxValue();
+            $bitSize = (strlen($prevValue) > 10 || strcmp($prevValue, $uint32Max) > 0 ||
+                strlen($currValue) > 10 || strcmp($currValue, $uint32Max) > 0) ? 64 : 32;
+        }
+        $maxValue = (string) ($bitSize === 32 ? IntegerType::Uint32->maxValue() : IntegerType::Uint64->maxValue());
+        $timeInterval = $currTime - $prevTime;
+
+        if (extension_loaded('gmp')) {
+            $prev = gmp_init($prevValue);
+            $curr = gmp_init($currValue);
+            $diff = gmp_cmp($curr, $prev) >= 0
+                ? gmp_sub($curr, $prev)
+                : gmp_add(gmp_sub(gmp_init($maxValue), $prev), gmp_add($curr, 1));
+
+            return (float) gmp_strval($diff) / $timeInterval;
+        }
+
+        if (extension_loaded('bcmath')) {
+            $diff = bccomp($currValue, $prevValue) >= 0
+                ? bcsub($currValue, $prevValue)
+                : bcadd(bcsub($maxValue, $prevValue), bcadd($currValue, '1'));
+
+            return (float) bcdiv($diff, (string) $timeInterval, 10);
+        }
+
+        // Fallback to float with precision check
+        $prev = (float) $prevValue;
+        $curr = (float) $currValue;
+        $max = (float) $maxValue;
+
+        if ($bitSize === 64 && ($prev > PHP_FLOAT_MAX || $curr > PHP_FLOAT_MAX)) {
+            trigger_error('Possible precision loss with 64-bit counter using float', E_USER_WARNING);
+        }
+
+        $diff = $curr >= $prev ? $curr - $prev : ($max - $prev) + $curr + 1;
+
+        return $diff / $timeInterval;
     }
 }

@@ -3,6 +3,9 @@ type: storage
 group: unix
 text: 'QNAP TurboNAS'
 ifXmcbc: true
+sensors:
+    sources:
+        lm-sensors: true
 over:
     - { graph: device_processor, text: 'Processor Usage' }
     - { graph: device_mempool, text: 'Memory Usage' }
@@ -14,7 +17,6 @@ discovery:
     -
         sysDescr: Linux TS-
         snmpget:
-            oid: entPhysicalMfgName.1
-            mib: ENTITY-MIB
+            oid: ENTITY-MIB::entPhysicalMfgName.1
             op: starts
             value: 'QNAP Systems'
