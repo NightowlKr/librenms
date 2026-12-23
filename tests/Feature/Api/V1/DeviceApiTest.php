@@ -121,6 +121,98 @@ final class DeviceApiTest extends DBTestCase
         $this->getJson('/api/v1/devices?filter[isMonitored][gt]=false')->assertStatus(400);
     }
 
+    public function testFilterByDeviceGroupMembership(): void
+    {
+        $groupA = DeviceGroup::factory()->create();
+        $groupB = DeviceGroup::factory()->create();
+        $onlyA = Device::factory()->create(['version' => 'v7.2.1']);
+        $both = Device::factory()->create(['version' => 'v7.0.15']);
+        $onlyB = Device::factory()->create(['version' => 'v7.0.15']);
+        $neither = Device::factory()->create();
+
+        $groupA->devices()->attach([$onlyA->device_id, $both->device_id]);
+        $groupB->devices()->attach([$both->device_id, $onlyB->device_id]);
+        $this->actingAsAdmin();
+
+        $a = $groupA->id;
+        $b = $groupB->id;
+        $onlyAId = (string) $onlyA->device_id;
+        $bothId = (string) $both->device_id;
+        $onlyBId = (string) $onlyB->device_id;
+        $neitherId = (string) $neither->device_id;
+        $url = "/api/v1/devices?filter[id][in]=$onlyAId,$bothId,$onlyBId,$neitherId";
+        $ids = fn (string $filter): array => array_column($this->getJson("$url&$filter")->assertOk()->json('data'), 'id');
+
+        $this->assertSame([$onlyAId, $bothId], $ids("filter[deviceGroupId]=$a"));
+        $this->assertSame([$onlyAId, $bothId], $ids("filter[deviceGroupId][eq]=$a"));
+        $this->assertSame([$onlyAId, $bothId, $onlyBId], $ids("filter[deviceGroupId][in]=$a,$b"));
+        $this->assertSame([$onlyAId, $bothId, $onlyBId], $ids("filter[deviceGroupId][in][]=$a&filter[deviceGroupId][in][]=$b"));
+        $this->assertSame([$onlyBId, $neitherId], $ids("filter[deviceGroupId][neq]=$a"));
+        $this->assertSame([$neitherId], $ids("filter[deviceGroupId][not_in]=$a,$b"));
+        $this->assertSame([$neitherId], $ids('filter[deviceGroupId][is_empty]=true'));
+        $this->assertSame([$onlyAId, $bothId, $onlyBId], $ids('filter[deviceGroupId][is_not_empty]=true'));
+        $this->assertSame([$bothId], $ids("filter[deviceGroupId][eq]=$a&filter[osVersion][contains]=v7.0"));
+        $this->assertSame([$onlyAId], $ids("filter[deviceGroupId][eq]=$a&filter[deviceGroupId][neq]=$b"));
+
+        $this->getJson("$url&filter[deviceGroupId][in]=$a,$b&page[size]=1&page[number]=2")
+            ->assertOk()
+            ->assertJsonPath('meta.page.total', 3)
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $bothId);
+    }
+
+    public function testDeviceGroupFilterRejectsInvalidValuesAndOperators(): void
+    {
+        $this->actingAsAdmin();
+
+        foreach ([
+            '[gt]=1',
+            '[contains]=1',
+            '[eq]=0',
+            '[eq]=-1',
+            '[eq]=invalid',
+            '[eq]=',
+            '[eq]=1%20OR%201%3D1',
+            '[in]=1,invalid',
+            '[not_in]=1,',
+        ] as $filter) {
+            $this->getJson("/api/v1/devices?filter[deviceGroupId]$filter")->assertStatus(400);
+        }
+    }
+
+    public function testDeviceGroupFilterRequiresGroupViewPermission(): void
+    {
+        $device = Device::factory()->create();
+        $group = DeviceGroup::factory()->create();
+        $group->devices()->attach($device);
+        $user = User::factory()->create();
+        foreach (['api.access', 'device.view'] as $permission) {
+            $user->givePermissionTo(Permission::findOrCreate($permission));
+        }
+        $user->devicesOwned()->attach($device->device_id);
+        Sanctum::actingAs($user);
+
+        $this->getJson('/api/v1/devices')->assertOk();
+        foreach (['eq', 'neq', 'in', 'not_in', 'is_empty', 'is_not_empty'] as $operator) {
+            $this->getJson("/api/v1/devices?filter[deviceGroupId][$operator]=$group->id")->assertForbidden();
+        }
+    }
+
+    public function testDeviceGroupFilterOnlyListsAccessibleDevices(): void
+    {
+        $visible = Device::factory()->create();
+        $hidden = Device::factory()->create();
+        $group = DeviceGroup::factory()->create();
+        $group->devices()->attach([$visible->device_id, $hidden->device_id]);
+        $this->actingAsUserOf($visible);
+
+        $this->getJson("/api/v1/devices?filter[deviceGroupId]=$group->id")
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('meta.page.total', 1)
+            ->assertJsonPath('data.0.id', (string) $visible->device_id);
+    }
+
     public function testSparseFieldsets(): void
     {
         $device = Device::factory()->create();

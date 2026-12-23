@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Api\V1;
 
+use App\Http\Resources\Api\V1\Fields\DeviceGroupIdField;
 use App\Http\Resources\Api\V1\Fields\Field;
 use App\Models\Device;
 use Illuminate\Http\Request;
@@ -53,6 +54,14 @@ class DeviceResource extends JsonApiResource
             Field::attribute('lastDiscoveryDuration', 'last_discovered_timetaken'),
             Field::attribute('createdAt', 'inserted')->sortable(),
         ];
+    }
+
+    /**
+     * @return array<string, Field>
+     */
+    public function filters(): array
+    {
+        return [...parent::filters(), 'deviceGroupId' => new DeviceGroupIdField('deviceGroupId')];
     }
 
     /**

@@ -99,7 +99,7 @@ paths:
         Returns the devices visible to the token's user. Supported filter fields are
         `id`, `search`, `location`, `displayName`, `hostname`, `systemName`, `isUp`,
         `deviceType`, `os`, `osVersion`, `osFeatures`, `hardware`, `isMonitored`,
-        `isIgnored`, and `isAlertingEnabled`.
+        `isIgnored`, `isAlertingEnabled`, and `deviceGroupId`.
       parameters: &deviceCollectionParameters
         - $ref: '#/components/parameters/DeviceFields'
         - $ref: '#/components/parameters/LocationFields'
@@ -107,6 +107,7 @@ paths:
         - $ref: '#/components/parameters/DeviceSort'
         - $ref: '#/components/parameters/SearchContains'
         - $ref: '#/components/parameters/FilterOs'
+        - $ref: '#/components/parameters/FilterDeviceGroupId'
         - $ref: '#/components/parameters/PageNumber'
         - $ref: '#/components/parameters/PageSize'
       responses:
@@ -871,6 +872,25 @@ components:
       schema: { type: string, maxLength: 255 }
       examples:
         default: { value: ios, x-disabled: true }
+    FilterDeviceGroupId:
+      name: filter[deviceGroupId][eq]
+      in: query
+      description: |
+        Match devices belonging to a device group. Requires device group view permission.
+        IDs must be positive integers. Supported operators:
+
+        - `eq` (or `filter[deviceGroupId]=1`): member of the specified group.
+        - `neq`: not a member of the specified group.
+        - `in`: member of any listed group, with comma-separated IDs.
+        - `not_in`: not a member of any listed group, including ungrouped devices.
+        - `is_empty`: no device group membership; the value is ignored.
+        - `is_not_empty`: at least one device group membership; the value is ignored.
+
+        A device belonging to multiple matching groups is returned only once.
+        This filter can be combined with other supported device filters.
+      schema: { type: integer, minimum: 1 }
+      examples:
+        default: { value: 1, x-disabled: true }
     FilterDevice:
       name: filter[device]
       in: query
